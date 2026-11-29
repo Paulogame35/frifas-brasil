@@ -17,6 +17,9 @@ assert.doesNotMatch(events, /href="(?:evento-o-oculto-free-fire-outubro-2026|o-o
 assert.match(home, /<div class="contentGrid">\s*<a class="newsCard reveal currentLead"[^>]*href="storm-arena-ffws-novembro-2026\.html"/, 'latest verified Storm Arena coverage must lead the homepage source order');
 assert.match(news, /Storm Arena começou no Free Fire: veja os recursos e o calendário do FFWS/, 'news listing must include the latest verified campaign');
 assert.match(sitemap, /storm-arena-ffws-novembro-2026\.html<\/loc>/, 'new Storm Arena article must be discoverable in the sitemap');
+assert.match(home, /const availableCategories=new Set\(cards\.map\(card=>card\.dataset\.homeCategory\)\)/, 'homepage discovery must identify categories represented by featured stories');
+assert.match(home, /if\(category!=='todos'&&!availableCategories\.has\(category\)\)chip\.hidden=true/, 'homepage must hide category filters with no featured stories');
+assert.match(home, /placeholder="Buscar nos destaques…"/, 'homepage search scope must be clear');
 
 assert.equal(fs.existsSync('halloween.html'), false, 'expired seasonal landing page must stay removed');
 assert.doesNotMatch(sitemap, /https:\/\/frifasbrasil\.com\.br\/halloween\.html/, 'expired seasonal landing page must stay out of the sitemap');

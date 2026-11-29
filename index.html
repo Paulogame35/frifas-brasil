@@ -5,10 +5,10 @@
 <section class="homeDiscover" aria-label="Encontre notícias para ler">
   <div class="homeDiscoverIntro">
     <span class="homeDiscoverEyebrow">ENCONTRE SUA PRÓXIMA LEITURA</span>
-    <p>Escolha um assunto ou pesquise uma novidade do Free Fire.</p>
+    <p>Filtre as matérias em destaque por assunto ou pesquise entre elas.</p>
   </div>
   <div class="homeDiscoverControls">
-    <div class="homeFilterChips" role="group" aria-label="Filtrar notícias por assunto">
+    <div class="homeFilterChips" role="group" aria-label="Filtrar matérias em destaque por assunto">
       <button class="homeFilterChip is-active" type="button" data-home-filter="todos" aria-pressed="true">Todas</button>
       <button class="homeFilterChip" type="button" data-home-filter="eventos" aria-pressed="false">Eventos</button>
       <button class="homeFilterChip" type="button" data-home-filter="campeonatos" aria-pressed="false">Campeonatos</button>
@@ -17,8 +17,8 @@
     </div>
     <label class="homeSearchBox">
       <span class="homeSearchIcon" aria-hidden="true">⌕</span>
-      <span class="homeVisuallyHidden">Pesquisar nas notícias</span>
-      <input id="homeNewsSearch" type="search" autocomplete="off" placeholder="Buscar notícia, evento ou atualização…">
+      <span class="homeVisuallyHidden">Pesquisar nas matérias em destaque</span>
+      <input id="homeNewsSearch" type="search" autocomplete="off" placeholder="Buscar nos destaques…">
       <button class="homeSearchClear" type="button" aria-label="Limpar pesquisa" hidden>×</button>
     </label>
   </div>
@@ -107,6 +107,11 @@
     return 'outros';
   }
   cards.forEach(card=>{card.dataset.homeCategory=categoryOf(card);});
+  const availableCategories=new Set(cards.map(card=>card.dataset.homeCategory));
+  chips.forEach(chip=>{
+    const category=chip.dataset.homeFilter||'todos';
+    if(category!=='todos'&&!availableCategories.has(category))chip.hidden=true;
+  });
   function render(){
     const term=search.value.trim().toLocaleLowerCase('pt-BR');
     let visible=0;
