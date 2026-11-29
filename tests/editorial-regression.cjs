@@ -7,7 +7,6 @@ const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
 const news = fs.readFileSync('noticias.html', 'utf8');
 const championships = fs.readFileSync('campeonatos.html', 'utf8');
 const ffws = fs.readFileSync('ffws-global-finals-2026-bangkok-novembro.html', 'utf8');
-const seasonalArchive = fs.readFileSync('halloween.html', 'utf8');
 
 assert.doesNotMatch(home, /halloween-teaser|O Oculto|evento-o-oculto|halloween\.html/i, 'homepage must not promote expired seasonal content');
 for (const [name, page] of [['homepage', home], ['news', news], ['events', events]]) {
@@ -19,11 +18,8 @@ assert.match(home, /<div class="contentGrid">\s*<a class="newsCard reveal curren
 assert.match(news, /Storm Arena começou no Free Fire: veja os recursos e o calendário do FFWS/, 'news listing must include the latest verified campaign');
 assert.match(sitemap, /storm-arena-ffws-novembro-2026\.html<\/loc>/, 'new Storm Arena article must be discoverable in the sitemap');
 
-assert.ok(fs.existsSync('halloween.html'), 'legacy seasonal URL must remain available for compatibility');
-assert.match(seasonalArchive, /name="robots" content="noindex,follow"/, 'retired seasonal landing page must not remain indexed');
-assert.match(seasonalArchive, /Arquivo de eventos anteriores/, 'retired page must become a neutral archive notice');
-assert.doesNotMatch(seasonalArchive, /halloween-special\.css|halloween-page|halloween-hero|O Oculto chegou/i, 'retired page must not load seasonal presentation');
-assert.doesNotMatch(sitemap, /https:\/\/frifasbrasil\.com\.br\/halloween\.html/, 'retired seasonal landing page must be removed from sitemap');
+assert.equal(fs.existsSync('halloween.html'), false, 'expired seasonal landing page must stay removed');
+assert.doesNotMatch(sitemap, /https:\/\/frifasbrasil\.com\.br\/halloween\.html/, 'expired seasonal landing page must stay out of the sitemap');
 
 for (const path of [
   'evento-o-oculto-free-fire-outubro-2026.html',
