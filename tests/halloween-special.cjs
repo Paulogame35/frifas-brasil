@@ -10,6 +10,6 @@ assert.equal(fs.existsSync('halloween.html'), false, 'expired seasonal landing p
 for (const [name, page] of [['homepage', home], ['news', news], ['events', events]]) {
   assert.doesNotMatch(page, /halloween\\.html/i, name + ' must not link to the retired seasonal landing page');
 }
-assert.doesNotMatch(sitemap, /https:\\/\\/frifasbrasil\\.com\\.br\\/halloween\\.html/i, 'retired seasonal landing page must stay out of the sitemap');
+assert.equal(sitemap.includes('https://frifasbrasil.com.br/halloween.html'), false, 'retired seasonal landing page must stay out of the sitemap');
 assert.ok(fs.existsSync('evento-o-oculto-free-fire-outubro-2026.html'), 'historical event article remains available');
 console.log('Retired Halloween route and sitemap checks passed.');
