@@ -27,5 +27,28 @@ const fs=require('node:fs');
  // Multiple message writes cannot share a single throttle update.
  await env.withSecurityRulesDisabled(async c=>{await deleteDoc(doc(c.firestore(),'chatLimits','alice'));});
  const x=doc(collection(a,'chatMessages')),y=doc(collection(a,'chatMessages')),batch=writeBatch(a);batch.set(x,msg());batch.set(y,msg());batch.set(doc(a,'chatLimits','alice'),{messageId:x.id,lastSentAt:serverTimestamp()});await assertFails(batch.commit());
+ // Site rating: authenticated one-vote-per-account, private vote records, public aggregate.
+ const ratingBatch=writeBatch(a);
+ ratingBatch.set(doc(a,'siteRatings','alice'),{uid:'alice',rating:5,createdAt:serverTimestamp()});
+ ratingBatch.set(doc(a,'siteRatingStats','global'),{ratingCount:1,ratingSum:5,updatedAt:serverTimestamp()});
+ await assertSucceeds(ratingBatch.commit());
+ await assertSucceeds(getDoc(doc(guest,'siteRatingStats','global')));
+ await assertSucceeds(getDoc(doc(a,'siteRatings','alice')));
+ await assertFails(getDoc(doc(guest,'siteRatings','alice')));
+ await assertFails(getDocs(collection(b,'siteRatings')));
+ await assertFails(setDoc(doc(a,'siteRatings','alice'),{uid:'alice',rating:1,createdAt:serverTimestamp()}));
+ const duplicateBatch=writeBatch(a);
+ duplicateBatch.set(doc(a,'siteRatings','alice'),{uid:'alice',rating:4,createdAt:serverTimestamp()});
+ duplicateBatch.update(doc(a,'siteRatingStats','global'),{ratingCount:2,ratingSum:9,updatedAt:serverTimestamp()});
+ await assertFails(duplicateBatch.commit());
+ const invalidBatch=writeBatch(b);
+ invalidBatch.set(doc(b,'siteRatings','bob'),{uid:'bob',rating:6,createdAt:serverTimestamp()});
+ invalidBatch.update(doc(b,'siteRatingStats','global'),{ratingCount:2,ratingSum:11,updatedAt:serverTimestamp()});
+ await assertFails(invalidBatch.commit());
+ const validSecond=writeBatch(b);
+ validSecond.set(doc(b,'siteRatings','bob'),{uid:'bob',rating:4,createdAt:serverTimestamp()});
+ validSecond.update(doc(b,'siteRatingStats','global'),{ratingCount:2,ratingSum:9,updatedAt:serverTimestamp()});
+ await assertSucceeds(validSecond.commit());
+ await assertFails(setDoc(doc(guest,'siteRatings','guest'),{uid:'guest',rating:5,createdAt:serverTimestamp()}));
  console.log('PASS: server cooldown, atomic writes, duplicate reports, privacy, ownership, validation and multi-message bypass.');await env.cleanup();
 })().catch(e=>{console.error(e);process.exitCode=1});
