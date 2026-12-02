@@ -1,8 +1,9 @@
 const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
 const {doc,collection,collectionGroup,query,orderBy,getDocs,setDoc,getDoc,deleteDoc,writeBatch,serverTimestamp,Timestamp}=require('firebase/firestore');
 const fs=require('node:fs');
+let testEnvironment;
 (async()=>{
- const env=await initializeTestEnvironment({projectId:'demo-frifas',firestore:{host:'127.0.0.1',port:8080,rules:fs.readFileSync(__dirname+'/firestore.rules','utf8')}});
+ const env=testEnvironment=await initializeTestEnvironment({projectId:'demo-frifas',firestore:{host:'127.0.0.1',port:8080,rules:fs.readFileSync(__dirname+'/firestore.rules','utf8')}});
  const a=env.authenticatedContext('alice').firestore(),b=env.authenticatedContext('bob').firestore(),owner=env.authenticatedContext('zslxVPC5TOhFVefTSGqYAxjI6Xi1').firestore(),guest=env.unauthenticatedContext().firestore(),mod=env.authenticatedContext('mod1').firestore();
  const msg=(uid='alice')=>({uid,displayName:'Teste',photoData:'',text:'Olá',createdAt:serverTimestamp()});
  function send(db,uid='alice',extra={}){const ref=doc(collection(db,'chatMessages')),batch=writeBatch(db);batch.set(ref,{...msg(uid),...extra});batch.set(doc(db,'chatLimits',uid),{messageId:ref.id,lastSentAt:serverTimestamp()});return {ref,run:()=>batch.commit()};}
@@ -50,5 +51,5 @@ const fs=require('node:fs');
  validSecond.update(doc(b,'siteRatingStats','global'),{ratingCount:2,ratingSum:9,updatedAt:serverTimestamp()});
  await assertSucceeds(validSecond.commit());
  await assertFails(setDoc(doc(guest,'siteRatings','guest'),{uid:'guest',rating:5,createdAt:serverTimestamp()}));
- console.log('PASS: server cooldown, atomic writes, duplicate reports, privacy, ownership, validation and multi-message bypass.');await env.cleanup();
-})().catch(e=>{console.error(e);process.exitCode=1});
+ console.log('PASS: server cooldown, atomic writes, duplicate reports, privacy, ownership, validation and multi-message bypass.');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(testEnvironment) await testEnvironment.cleanup();});
