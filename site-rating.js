@@ -217,3 +217,4 @@ onAuthStateChanged(auth, user => {
   console.error("Falha ao verificar a sessão para avaliações:", error);
   status.textContent = "Não foi possível verificar sua conta neste momento.";
 });
+
