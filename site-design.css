@@ -1,4 +1,4 @@
-/* FRIFAS BRASIL v5 — sistema visual compartilhado
+/* FRIFAS BRASIL v6 — sistema visual premium compartilhado
    Camada de acabamento aplicada às páginas públicas sem substituir os estilos funcionais.
 */
 :root{
@@ -9,8 +9,8 @@
   --surface3:#1c2430;
   --text:#f3f5f8;
   --muted:#a5adba;
-  --accent:#ffb323;
-  --accent-strong:#e99a08;
+  --accent:#d8b36a;
+  --accent-strong:#b98b3f;
   --line:#29313d;
   --content:1180px;
   --radius:16px;
@@ -25,14 +25,14 @@ body{
   text-rendering:optimizeLegibility;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:rgba(255,179,35,.28);color:#fff}
+::selection{background:rgba(216,179,106,.28);color:#fff}
 a{transition:color .18s ease,border-color .18s ease,background-color .18s ease}
 button,input,select,textarea{font-family:inherit}
 img,video,iframe{max-width:100%}
 .container,.pageHeroInner,.footerInner{width:min(var(--content),calc(100% - 40px))}
 .siteHeader{
   height:70px;
-  background:rgba(11,13,17,.94);
+  background:rgba(17,17,17,.97);
   border-bottom:1px solid rgba(255,255,255,.07);
   box-shadow:0 8px 28px rgba(0,0,0,.12);
   backdrop-filter:blur(18px);
@@ -72,7 +72,7 @@ img,video,iframe{max-width:100%}
   box-shadow:0 8px 26px rgba(0,0,0,.14);
 }
 .newsCard:hover,.newsItem:hover,.eventFeature:hover,.upcomingCard:hover{
-  border-color:rgba(255,179,35,.42);
+  border-color:rgba(216,179,106,.42);
   box-shadow:0 16px 38px rgba(0,0,0,.25);
 }
 .newsContent,.newsBody{gap:10px}
@@ -168,4 +168,51 @@ footer{background:#090b0f;border-top-color:rgba(255,255,255,.08)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* FRIFAS BRASIL v6 — acabamento premium global */
+:root{
+  --frifas-gold:#d8b36a;
+  --frifas-gold-light:#f0d69d;
+  --frifas-black:#111111;
+  --frifas-panel:#14171d;
+  --frifas-panel-soft:#191e26;
+  --frifas-border:rgba(216,179,106,.18);
+}
+body{background:#0a0b0e}
+.siteHeader{background:#111111;border-bottom-color:var(--frifas-border)}
+.siteHeader .brand img{filter:drop-shadow(0 3px 12px rgba(216,179,106,.08))}
+.pageHero{background:radial-gradient(ellipse at 78% 0%,rgba(216,179,106,.09),transparent 42%),linear-gradient(180deg,#14171d 0%,#0a0b0e 100%)}
+.pageHero .kicker,.pageHero .eyebrow{color:var(--frifas-gold-light)}
+.newsCard,.newsItem,.compactNews,.eventFeature,.upcomingCard,.champCard,.guideCard,.aboutCard{
+  border-color:rgba(255,255,255,.085);
+  background:linear-gradient(145deg,#191d24 0%,#111419 100%);
+  box-shadow:0 12px 32px rgba(0,0,0,.2);
+}
+.newsCard:hover,.newsItem:hover,.eventFeature:hover,.upcomingCard:hover,.champCard:hover,.guideCard:hover{
+  border-color:var(--frifas-border);
+  transform:translateY(-2px);
+}
+.newsContent small,.newsBody small,.tag,.eyebrow,.kicker{color:var(--frifas-gold)}
+.primary,.btn.primary,.homeHeroPrimary{background:linear-gradient(135deg,#f0d69d 0%,#c49a51 100%);color:#17130c}
+.primary:hover,.btn.primary:hover,.homeHeroPrimary:hover{box-shadow:0 10px 28px rgba(216,179,106,.2)}
+.secondary,.btn.secondary{border-color:rgba(216,179,106,.35)}
+.secondary:hover,.btn.secondary:hover{border-color:var(--frifas-gold);color:var(--frifas-gold-light)}
+.appSidebar{background:linear-gradient(180deg,#17191e 0%,#101216 100%);border-right-color:var(--frifas-border)}
+.appSidebar .desktopNav a.active{color:#f0d69d;background:rgba(216,179,106,.12);border-color:rgba(216,179,106,.28)}
+.appSidebarToggle{background:#191b20;border-color:rgba(216,179,106,.25)}
+.appSidebarToggle:hover,.appSidebarToggle[aria-expanded="true"]{color:#f0d69d;border-color:var(--frifas-gold)}
+.siteSearchTrigger{border-color:rgba(216,179,106,.2)}
+.siteSearchTrigger:hover,.siteSearchTrigger[aria-expanded="true"]{color:var(--frifas-gold-light);border-color:var(--frifas-gold)}
+.siteSearchPanel{background:#15181e;border-color:var(--frifas-border)}
+.siteSearchControls button{background:linear-gradient(135deg,#f0d69d,#c49a51);color:#17130c}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:#f0d69d}
+footer{background:#090a0d}
+.footerLinks a:hover{color:var(--frifas-gold-light)}
+@media(hover:hover){
+  .newsCard,.newsItem,.compactNews,.eventFeature,.upcomingCard,.champCard,.guideCard{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .newsCard:hover,.newsItem:hover,.eventFeature:hover,.upcomingCard:hover,.champCard:hover,.guideCard:hover{transform:none}
 }
