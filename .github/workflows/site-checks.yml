@@ -46,3 +46,12 @@ jobs:
         run: node tests/championship-status.cjs
       - name: Test responsive layout and mobile navigation
         run: node tests/mobile-layout.cjs
+      - name: Set up Java for Firestore emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Firebase rules test dependencies
+        run: npm install --no-save --package-lock=false firebase @firebase/rules-unit-testing firebase-tools
+      - name: Test Firestore security rules in emulator
+        run: ./node_modules/.bin/firebase emulators:exec --only firestore --project demo-frifas --config firebase/firebase.json "node firebase/rules-test.cjs"
