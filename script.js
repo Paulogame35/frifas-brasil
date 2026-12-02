@@ -616,7 +616,7 @@ document.querySelectorAll('img').forEach(img=>{
   if(document.querySelector('script[data-frifas-site-rating]'))return;
   const module=document.createElement('script');
   module.type='module';
-  module.src='/site-rating.js?v=20261202-v1';
+  module.src='/site-rating.js?v=20261202-v2';
   module.dataset.frifasSiteRating='true';
   document.body.appendChild(module);
 })();
