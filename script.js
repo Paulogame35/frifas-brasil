@@ -1,11 +1,17 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
-(function loadMobileExperienceStyles(){
-  if(document.querySelector('link[data-mobile-ux]')) return;
-  const link=document.createElement('link');
-  link.rel='stylesheet';
-  link.href='/mobile-ux.css?v=20261202-v6';
-  link.dataset.mobileUx='true';
-  document.head.appendChild(link);
+(function loadSharedExperienceStyles(){
+  const styles=[
+    ['data-site-design','/site-design.css?v=20261202-v7'],
+    ['data-mobile-ux','/mobile-ux.css?v=20261202-v7']
+  ];
+  styles.forEach(([marker,href])=>{
+    if(document.querySelector('link['+marker+']'))return;
+    const link=document.createElement('link');
+    link.rel='stylesheet';
+    link.href=href;
+    link.setAttribute(marker,'true');
+    document.head.appendChild(link);
+  });
 })();
 
 const standardNavItems=[
@@ -603,3 +609,14 @@ document.querySelectorAll('img').forEach(img=>{
 })();
 
 
+
+
+/* Carrega o módulo de avaliação pública sem bloquear a navegação principal. */
+(function loadSiteRating(){
+  if(document.querySelector('script[data-frifas-site-rating]'))return;
+  const module=document.createElement('script');
+  module.type='module';
+  module.src='/site-rating.js?v=20261202-v1';
+  module.dataset.frifasSiteRating='true';
+  document.body.appendChild(module);
+})();
