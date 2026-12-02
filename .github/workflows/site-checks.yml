@@ -8,6 +8,7 @@ on:
       - audit-adsense-reset-2026-10-26
       - fix/editorial-refresh-and-event-status-2026-11-11
       - 'redesign/**'
+      - 'feature/**'
 
 permissions:
   contents: read
