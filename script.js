@@ -3,7 +3,7 @@
   if(document.querySelector('link[data-mobile-ux]')) return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href='/mobile-ux.css?v=20261125-v5';
+  link.href='/mobile-ux.css?v=20261202-v6';
   link.dataset.mobileUx='true';
   document.head.appendChild(link);
 })();
@@ -101,7 +101,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261125-v5';
+    css.href='/app-sidebar.css?v=20261202-v6';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -196,7 +196,7 @@ function normalizeMenu(menu){
   if(document.querySelector('link[data-frifas-design-system]'))return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href='/site-design.css?v=20261125-v5';
+  link.href='/site-design.css?v=20261202-v6';
   link.dataset.frifasDesignSystem='true';
   document.head.appendChild(link);
 })();
