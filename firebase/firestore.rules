@@ -114,6 +114,44 @@ service cloud.firestore {
     && !exists(/databases/$(database)/documents/chatReports/$(request.resource.data.messageId)/reporters/$(uid))
     && getAfter(/databases/$(database)/documents/chatReports/$(request.resource.data.messageId)/reporters/$(uid)).data.createdAt == request.time;
   }
+  // Aggregate is public; individual votes remain private and immutable.
+  match /siteRatings/{uid} {
+   allow get: if own(uid);
+   allow list: if false;
+   allow create: if own(uid)
+    && request.resource.data.keys().hasAll(['uid','rating','createdAt'])
+    && request.resource.data.keys().hasOnly(['uid','rating','createdAt'])
+    && request.resource.data.uid == request.auth.uid
+    && request.resource.data.rating is int
+    && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+    && request.resource.data.createdAt == request.time;
+   allow update, delete: if false;
+  }
+  match /siteRatingStats/{statsId} {
+   allow get: if statsId == 'global';
+   allow list: if false;
+   allow create: if signedIn() && statsId == 'global'
+    && request.resource.data.keys().hasAll(['ratingCount','ratingSum','updatedAt'])
+    && request.resource.data.keys().hasOnly(['ratingCount','ratingSum','updatedAt'])
+    && request.resource.data.ratingCount == 1
+    && request.resource.data.ratingSum is int
+    && request.resource.data.ratingSum >= 1 && request.resource.data.ratingSum <= 5
+    && request.resource.data.updatedAt == request.time
+    && getAfter(/databases/$(database)/documents/siteRatings/$(request.auth.uid)).data.uid == request.auth.uid
+    && getAfter(/databases/$(database)/documents/siteRatings/$(request.auth.uid)).data.createdAt == request.time
+    && getAfter(/databases/$(database)/documents/siteRatings/$(request.auth.uid)).data.rating == request.resource.data.ratingSum;
+   allow update: if signedIn() && statsId == 'global'
+    && request.resource.data.keys().hasAll(['ratingCount','ratingSum','updatedAt'])
+    && request.resource.data.keys().hasOnly(['ratingCount','ratingSum','updatedAt'])
+    && request.resource.data.ratingCount is int
+    && request.resource.data.ratingCount == resource.data.ratingCount + 1
+    && request.resource.data.ratingSum is int
+    && request.resource.data.ratingSum == resource.data.ratingSum + getAfter(/databases/$(database)/documents/siteRatings/$(request.auth.uid)).data.rating
+    && request.resource.data.updatedAt == request.time
+    && getAfter(/databases/$(database)/documents/siteRatings/$(request.auth.uid)).data.uid == request.auth.uid
+    && getAfter(/databases/$(database)/documents/siteRatings/$(request.auth.uid)).data.createdAt == request.time;
+   allow delete: if false;
+  }
   match /editorialPosts/{postId} {
    allow get, list: if isOwner() || resource.data.published == true;
    allow create, update: if isOwner()
