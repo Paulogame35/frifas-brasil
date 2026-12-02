@@ -16,6 +16,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -55,4 +56,5 @@ jobs:
       - name: Install Firebase rules test dependencies
         run: npm install --no-save --package-lock=false firebase @firebase/rules-unit-testing firebase-tools
       - name: Test Firestore security rules in emulator
-        run: ./node_modules/.bin/firebase emulators:exec --only firestore --project demo-frifas --config firebase/firebase.json "node firebase/rules-test.cjs"
+        timeout-minutes: 8
+        run: timeout 360s ./node_modules/.bin/firebase --debug emulators:exec --only firestore --project demo-frifas --config firebase/firebase.json "node firebase/rules-test.cjs"
