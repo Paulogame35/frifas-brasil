@@ -8,11 +8,10 @@ O site é publicado como um projeto estático no GitHub Pages. Por compatibilida
 
 - `assets/img/`: imagens e artes locais do portal.
 - `firebase/`: configuração e regras do Firebase/Firestore.
-- `tests/`: verificações automatizadas de links, interface, autenticação, chat e campeonatos.
+- `tests/`: verificações automatizadas de links, interface e conteúdo editorial do portal de notícias.
 - `.github/workflows/`: validação e publicação contínua.
 - `docs/`: documentação técnica e decisões de organização.
 - CSS global: `style.css`, `home-polish.css`, `mobile-ux.css` e `app-sidebar.css`.
-- CSS de áreas específicas: `auth.css` e `perfil.css`.
 - JavaScript compartilhado: `script.js`; módulos de recursos específicos ficam em arquivos separados.
 
 ## Regras de manutenção
@@ -22,8 +21,8 @@ O site é publicado como um projeto estático no GitHub Pages. Por compatibilida
 3. Não inserir estilos extensos em novas páginas; preferir as folhas globais ou uma folha específica de componente.
 4. Toda página pública precisa de título, descrição, canonical correto, navegação funcional e layout responsivo.
 5. Imagens editoriais devem ser locais, ter texto alternativo e dimensões declaradas quando possível.
-6. Não remover recursos de conta, comunidade, moderação ou campeonatos sem decisão explícita.
-7. Rodar os testes de links/mídia, JavaScript, editorial, autenticação, chat, perfil, eventos e responsividade antes de publicar.
+6. As áreas aposentadas (conta, comunidade, moderação, campeonatos, eventos, guias e Premium) foram removidas na limpeza de 2026-12-09 por decisão explícita do responsável pelo portal; não recriar essas páginas nem seus testes sem uma nova decisão explícita. O widget de avaliação do portal também foi removido junto com as contas, pois dependia de login.
+7. Rodar os testes de links/mídia, JavaScript, editorial e responsividade antes de publicar.
 
 ## Camada visual v5
 

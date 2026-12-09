@@ -77,7 +77,7 @@ else:
  if 'http-equiv="refresh"' not in legacy.read_text().lower():errors.append('codigos.html: compatibility redirect missing refresh')
 for retired in ('codigos.html','codiguins-free-fire-outubro-2026.html'):
  if retired in (ROOT/'sitemap.xml').read_text():errors.append(f'sitemap.xml: retired URL remains: {retired}')
-for page in ('index.html','eventos.html','noticias.html','free-fire-controle-parental-13-outubro-2026.html'):
+for page in ('index.html','noticias.html','free-fire-controle-parental-13-outubro-2026.html'):
  soup=BeautifulSoup((ROOT/page).read_text(),'html.parser')
  for nav in soup.find_all('nav'):nav.decompose()
  if soup.find('a',href=lambda value:value and value in ('codigos.html','codiguins-free-fire-outubro-2026.html')):
@@ -88,7 +88,9 @@ if "'codigos.html','Codiguins'" in (ROOT/'script.js').read_text():
 # Validate that every public page uses the same cache-busted navigation runtime.
 global_script=(ROOT/'script.js').read_text()
 sidebar_css=(ROOT/'app-sidebar.css').read_text()
-sidebar_compat=(ROOT/'app-sidebar.js').read_text()
+# app-sidebar.js was removed in the 2026-12-09 cleanup: the sidebar is built only by script.js.
+if (ROOT/'app-sidebar.js').exists():
+ errors.append('app-sidebar.js: compatibility shim was removed and must stay removed')
 if global_script.count('function initUnifiedSidebar')!=1:
  errors.append('script.js: expected exactly one unified sidebar initializer')
 if 'cloneNode(true)' in global_script or 'function initAppSidebar' in global_script:
@@ -101,8 +103,7 @@ if "new URL('/index.html',location.origin)" not in global_script:
  errors.append('script.js: related-news fetch must use the domain root')
 if "searchSequence++" not in global_script:
  errors.append('script.js: cleared search input must cancel pending results')
-if "createElement('aside')" in sidebar_compat or "className = 'appSidebar'" in sidebar_compat:
- errors.append('app-sidebar.js: duplicate sidebar builder must be retired')
+
 if 'body.appSidebarOpen .appSidebar' not in sidebar_css or '@media(max-width:760px)' not in sidebar_css:
  errors.append('app-sidebar.css: responsive open-state rules missing')
 for page in ROOT.rglob('*.html'):

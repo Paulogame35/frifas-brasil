@@ -19,12 +19,19 @@ assert.doesNotMatch(news, /data-category="(?:eventos|campeonatos)"/, 'news catal
 assert.match(daybreak, /estreia global gratuita no YouTube em abril de 2027/i, 'Daybreak article must reflect the latest official announcement');
 assert.match(daybreak, /Kana Ichinose[\s\S]*Erika Menezes/, 'Daybreak article must include the disclosed Japanese and Brazilian voice cast');
 assert.match(ben10, /disponível até 29 de dezembro de 2026/, 'Ben 10 article must reflect the official availability window');
+// Retired areas keep only a redirect stub to noticias.html (noindex), so old
+// external links keep working instead of 404ing. They must not reappear in
+// the sitemap or in the navigation.
 for (const path of ['eventos.html','campeonatos.html','guias.html','comunidade.html','premium.html','login.html','cadastro.html','perfil.html','guia-seguranca-conta.html','guia-sensibilidade.html']) {
   const page = fs.readFileSync(path, 'utf8');
   assert.match(page, /name="robots" content="noindex,follow"/, path + ' must be excluded from indexing');
   assert.match(page, /http-equiv="refresh" content="0;url=noticias.html"/, path + ' must redirect to the news portal');
+  assert.doesNotMatch(sitemap, new RegExp(path.replace('.', '\\.') + '<\\/loc>'), path + ' must not remain in the sitemap');
 }
-for (const path of ['eventos.html','campeonatos.html','guias.html','comunidade.html','premium.html','login.html','cadastro.html','perfil.html','guia-seguranca-conta.html','guia-sensibilidade.html']) {
+// moderacao.html and redefinir-senha.html were removed in the 2026-12-09 cleanup
+// and must stay removed.
+for (const path of ['moderacao.html','redefinir-senha.html']) {
+  assert.equal(fs.existsSync(path), false, path + ' was removed in the cleanup and must stay removed');
   assert.doesNotMatch(sitemap, new RegExp(path.replace('.', '\\.') + '<\\/loc>'), path + ' must not remain in the sitemap');
 }
 assert.match(sitemap, /free-fire-ben-10-colaboracao-dezembro-2026\.html/, 'new Ben 10 report must be discoverable in the sitemap');
