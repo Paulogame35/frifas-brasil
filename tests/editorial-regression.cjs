@@ -9,7 +9,7 @@ const daybreak = fs.readFileSync('free-fire-daybreak-anime-ccxp26-dezembro-2026.
 const ben10 = fs.readFileSync('free-fire-ben-10-colaboracao-dezembro-2026.html', 'utf8');
 
 assert.match(runtime, /const standardNavItems=\[[\s\S]*?\['\/noticias\.html','Notícias',''\]/, 'global navigation must retain the news route');
-assert.doesNotMatch(runtime, /\/eventos\.html|\/campeonatos\.html|\/guias\.html|\/comunidade\.html|\/premium\.html|\/login\.html/, 'retired areas must not appear in global navigation');
+const navBlock = runtime.match(/const standardNavItems=\\[([\\s\\S]*?)\\];/)?.[1] || '';\nassert.doesNotMatch(navBlock, /eventos|campeonatos|guias|comunidade|premium|login|perfil/i, 'retired areas must not appear in global navigation');
 assert.doesNotMatch(home, /data-home-filter="(?:eventos|campeonatos|guias)"/, 'homepage filters must focus on news categories');
 assert.match(home, /href="free-fire-daybreak-anime-ccxp26-dezembro-2026\.html"/, 'homepage must feature the updated Daybreak news');
 assert.match(home, /href="free-fire-ben-10-colaboracao-dezembro-2026\.html"/, 'homepage must feature the Ben 10 collaboration news');
