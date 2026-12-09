@@ -215,15 +215,6 @@ async function shareArticle(){
 }
 document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 
-// Campeonatos: status e contagem regressiva calculados automaticamente pelo horário real.
-(()=>{const cards=[...document.querySelectorAll('.champCard[data-start]')];if(!cards.length)return;
-const fmt=n=>String(n).padStart(2,'0');
-function tick(){const now=Date.now();
-const upcoming=cards.find(c=>Number.isFinite(new Date(c.dataset.end).getTime())&&new Date(c.dataset.end).getTime()>now);const main=document.querySelector('#champMainStatus');if(main){if(!upcoming)main.textContent='TEMPORADA CONCLUÍDA';else{const s=new Date(upcoming.dataset.start).getTime(),e=new Date(upcoming.dataset.end).getTime();main.textContent=now>=s&&now<=e?'DENTRO DO PERÍODO PREVISTO':'PRÓXIMO JOGO PROGRAMADO'}}
-const box=document.querySelector('.champCountdown');if(box){const s=new Date(box.dataset.start).getTime(),e=new Date(box.dataset.end).getTime(),out=box.querySelector('[data-countdown]'),state=box.querySelector('[data-state]');if(!out||!state||!Number.isFinite(s)||!Number.isFinite(e))return;if(now<s){let d=s-now;const days=Math.floor(d/86400000);d%=86400000;const h=Math.floor(d/3600000);d%=3600000;const m=Math.floor(d/60000);out.textContent=(days?days+'d ':'')+fmt(h)+'h '+fmt(m)+'m';state.textContent='até o início'}else if(now<=e){out.textContent='PERÍODO PREVISTO';state.textContent='consulte os horários na fonte oficial'}else{out.textContent='ENCERRADO';state.textContent='aguardando próximo evento confirmado'}}}
-tick();setInterval(tick,30000)})();
-
-
 // Resiliência de imagens: evita ícone quebrado sem substituir conteúdo editorial por imagem incorreta.
 document.querySelectorAll('img').forEach(img=>{
   img.addEventListener('error',()=>{
@@ -296,7 +287,7 @@ document.querySelectorAll('img').forEach(img=>{
     panel.id='siteSearchPanel';
     trigger.setAttribute('aria-controls','siteSearchPanel');
     panel.setAttribute('aria-label','Busca no site');
-    panel.innerHTML='<form class="siteSearchForm" role="search"><label for="siteSearchInput">O que você procura?</label><div class="siteSearchControls"><input id="siteSearchInput" name="q" type="search" placeholder="Notícias, eventos, guias..." autocomplete="off" maxlength="120"><button type="submit">Buscar</button></div></form><p class="siteSearchHint">Pesquise notícias, atualizações, campeonatos e guias.</p><div class="siteSearchResults" aria-live="polite"></div>';
+    panel.innerHTML='<form class="siteSearchForm" role="search"><label for="siteSearchInput">O que você procura?</label><div class="siteSearchControls"><input id="siteSearchInput" name="q" type="search" placeholder="Notícias, atualizações, personagens..." autocomplete="off" maxlength="120"><button type="submit">Buscar</button></div></form><p class="siteSearchHint">Pesquise notícias, atualizações e colaborações de Free Fire.</p><div class="siteSearchResults" aria-live="polite"></div>';
     trigger.addEventListener('click',()=>{
       const opening=panel.hidden;
       if(opening)document.dispatchEvent(new Event('frifas:close-sidebar'));
@@ -326,7 +317,7 @@ document.querySelectorAll('img').forEach(img=>{
           const url=new URL(href,base);
           if(url.origin!==location.origin||!/^https?:$/.test(url.protocol))return;
           const path=url.pathname.split('/').pop()||'index.html';
-          if(!path.endsWith('.html')||['login.html','perfil.html','privacidade.html','termos.html'].includes(path))return;
+          if(!path.endsWith('.html')||['eventos.html','campeonatos.html','guias.html','comunidade.html','premium.html','login.html','cadastro.html','perfil.html','guia-seguranca-conta.html','guia-sensibilidade.html','privacidade.html','termos.html'].includes(path))return;
           const cleanTitle=title.replace(/\s+/g,' ').trim();
           if(cleanTitle.length<3)return;
           const key=url.pathname;
