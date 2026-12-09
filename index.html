@@ -66,7 +66,7 @@
   let activeFilter='todos';
   function categoryOf(card){
     const explicit=(card.dataset.category||'').toLowerCase();
-    if(['eventos','campeonatos','atualizacoes','guias'].includes(explicit))return explicit;
+    if(['atualizacoes','colaboracoes'].includes(explicit))return explicit;
     const text=(card.querySelector('.newsContent h3')?.textContent||'').toLowerCase();
     const href=(card.getAttribute('href')||'').toLowerCase();
     if(/guia|dica|configur|sensibilidade|controle-parental/.test(text+' '+href))return 'guias';
