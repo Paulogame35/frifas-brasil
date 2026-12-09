@@ -2,49 +2,32 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const home = fs.readFileSync('index.html', 'utf8');
-const events = fs.readFileSync('eventos.html', 'utf8');
-const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
 const news = fs.readFileSync('noticias.html', 'utf8');
-const championships = fs.readFileSync('campeonatos.html', 'utf8');
-const ffws = fs.readFileSync('ffws-global-finals-2026-bangkok-novembro.html', 'utf8');
+const runtime = fs.readFileSync('script.js', 'utf8');
+const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+const daybreak = fs.readFileSync('free-fire-daybreak-anime-ccxp26-dezembro-2026.html', 'utf8');
+const ben10 = fs.readFileSync('free-fire-ben-10-colaboracao-dezembro-2026.html', 'utf8');
 
-assert.doesNotMatch(home, /halloween-teaser|O Oculto|evento-o-oculto|halloween\.html/i, 'homepage must not promote expired seasonal content');
-for (const [name, page] of [['homepage', home], ['news', news], ['events', events]]) {
-  assert.doesNotMatch(page, /href="halloween.html"/i, name + ' must not link to the retired seasonal landing page');
+assert.match(runtime, /const standardNavItems=\[[\s\S]*?\['\/noticias\.html','Notícias',''\]/, 'global navigation must retain the news route');
+const navBlock = runtime.match(/const standardNavItems=\[([\s\S]*?)\];/)?.[1] || '';
+assert.doesNotMatch(navBlock, /eventos|campeonatos|guias|comunidade|premium|login|perfil/i, 'retired areas must not appear in global navigation');
+assert.doesNotMatch(home, /data-home-filter="(?:eventos|campeonatos|guias)"/, 'homepage filters must focus on news categories');
+assert.match(home, /href="free-fire-daybreak-anime-ccxp26-dezembro-2026\.html"/, 'homepage must feature the updated Daybreak news');
+assert.match(home, /href="free-fire-ben-10-colaboracao-dezembro-2026\.html"/, 'homepage must feature the Ben 10 collaboration news');
+assert.match(news, /href="free-fire-ben-10-colaboracao-dezembro-2026\.html"/, 'news catalogue must include Ben 10');
+assert.doesNotMatch(news, /data-category="(?:eventos|campeonatos)"/, 'news catalogue must not include event or championship categories');
+assert.match(daybreak, /estreia global gratuita no YouTube em abril de 2027/i, 'Daybreak article must reflect the latest official announcement');
+assert.match(daybreak, /Kana Ichinose[\s\S]*Erika Menezes/, 'Daybreak article must include the disclosed Japanese and Brazilian voice cast');
+assert.match(ben10, /disponível até 29 de dezembro de 2026/, 'Ben 10 article must reflect the official availability window');
+for (const path of ['eventos.html','campeonatos.html','guias.html','comunidade.html','premium.html','login.html','cadastro.html','perfil.html','guia-seguranca-conta.html','guia-sensibilidade.html']) {
+  const page = fs.readFileSync(path, 'utf8');
+  assert.match(page, /name="robots" content="noindex,follow"/, path + ' must be excluded from indexing');
+  assert.match(page, /http-equiv="refresh" content="0;url=noticias.html"/, path + ' must redirect to the news portal');
 }
-assert.doesNotMatch(news, /href="(?:evento-o-oculto-free-fire-outubro-2026|o-oculto-se-revela-agora-missoes-recompensas-outubro-2026)\.html"/i, 'current news listing must not promote expired O Oculto stories');
-assert.doesNotMatch(events, /href="(?:evento-o-oculto-free-fire-outubro-2026|o-oculto-se-revela-agora-missoes-recompensas-outubro-2026)\.html"/i, 'event agenda must not list expired O Oculto cards');
-assert.match(home, /<div class="contentGrid">\s*<a class="newsCard reveal currentLead"[^>]*href="storm-arena-ffws-novembro-2026\.html"/, 'latest verified Storm Arena coverage must lead the homepage source order');
-assert.match(news, /Storm Arena começou no Free Fire: veja os recursos e o calendário do FFWS/, 'news listing must include the latest verified campaign');
-assert.match(sitemap, /storm-arena-ffws-novembro-2026\.html<\/loc>/, 'new Storm Arena article must be discoverable in the sitemap');
-assert.match(home, /const availableCategories=new Set\(cards\.map\(card=>card\.dataset\.homeCategory\)\)/, 'homepage discovery must identify categories represented by featured stories');
-assert.match(home, /if\(category!=='todos'&&!availableCategories\.has\(category\)\)chip\.hidden=true/, 'homepage must hide category filters with no featured stories');
-assert.match(home, /placeholder="Buscar nos destaques…"/, 'homepage search scope must be clear');
-
-assert.equal(fs.existsSync('halloween.html'), false, 'expired seasonal landing page must stay removed');
-assert.doesNotMatch(sitemap, /https:\/\/frifasbrasil\.com\.br\/halloween\.html/, 'expired seasonal landing page must stay out of the sitemap');
-
-for (const path of [
-  'evento-o-oculto-free-fire-outubro-2026.html',
-  'o-oculto-se-revela-agora-missoes-recompensas-outubro-2026.html'
-]) {
-  assert.ok(fs.existsSync(path), 'historical article must be preserved: ' + path);
-  assert.ok(sitemap.includes('https://frifasbrasil.com.br/' + path), 'historical article must remain in sitemap: ' + path);
+for (const path of ['eventos.html','campeonatos.html','guias.html','comunidade.html','premium.html','login.html','cadastro.html','perfil.html','guia-seguranca-conta.html','guia-sensibilidade.html']) {
+  assert.doesNotMatch(sitemap, new RegExp(path.replace('.', '\\.') + '<\\/loc>'), path + ' must not remain in the sitemap');
 }
-assert.match(events, /state==='ended'\?'PERÍODO ENCERRADO'/, 'ended events must receive an accurate visual badge');
-assert.match(events, /badge\.dataset\.original/, 'original event labels must be preserved for non-ended states');
-assert.match(ffws, /FFWS Global Finals 2026: competição em andamento em Bangkok/, 'FFWS headline must reflect that the competition has started');
-assert.match(news, /FFWS Global Finals 2026 está em andamento em Bangkok/, 'news listing must use current FFWS status');
-assert.match(championships, /O Mundial começou em 6 de novembro/, 'championship page must use past tense for the start date');
-assert.match(ffws, /dateModified":"2026-11-13T00:00:00-03:00"/, 'FFWS structured modified date must match the editorial update');
-assert.match(sitemap, /ffws-global-finals-2026-bangkok-novembro\.html<\/loc>\s*<lastmod>2026-11-13<\/lastmod>/, 'FFWS sitemap lastmod must match the editorial update');
-const localDateMatch = events.match(/function localDate\(value\)\{[\s\S]*?\n  \}/);
-assert.ok(localDateMatch, 'event page must expose its date parser for regression testing');
-const localDate = new Function(`${localDateMatch[0]}; return localDate;`)();
-const parsedEventDate = localDate('2026-11-11');
-assert.ok(parsedEventDate instanceof Date && !Number.isNaN(parsedEventDate.getTime()), 'event filter must parse valid ISO dates');
-assert.equal(parsedEventDate.getFullYear(), 2026, 'event filter must preserve the year');
-assert.equal(parsedEventDate.getMonth(), 10, 'event filter must preserve the month');
-assert.equal(parsedEventDate.getDate(), 11, 'event filter must preserve the day');
-assert.equal(localDate('not-a-date'), null, 'event filter must reject invalid dates');
-console.log('Editorial regression checks passed: no seasonal promotion, neutral legacy route, archive preservation, current lead, event labels, FFWS metadata and sitemap.');
+assert.match(sitemap, /free-fire-ben-10-colaboracao-dezembro-2026\.html/, 'new Ben 10 report must be discoverable in the sitemap');
+assert.match(sitemap, /free-fire-daybreak-anime-ccxp26-dezembro-2026\.html/, 'updated Daybreak report must remain discoverable');
+assert.match(home, /FRIFAS BRASIL é um projeto independente/, 'homepage must retain independent-publisher identity');
+console.log('News-only portal regression checks passed: navigation, retired sections, latest verified stories and sitemap.');
