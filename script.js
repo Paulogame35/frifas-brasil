@@ -17,13 +17,8 @@
 const standardNavItems=[
   ['/index.html','Início',''],
   ['/noticias.html','Notícias',''],
-  ['/eventos.html','Eventos',''],
-  ['/campeonatos.html','Campeonatos',''],
-  ['/guias.html','Guias',''],
-  ['/comunidade.html','Comunidade',''],
-  ['/premium.html','Premium',''],
-  ['/contato.html','Ajuda',''],
-  ['/login.html','Entrar','navAuth']
+  ['/sobre.html','Sobre',''],
+  ['/contato.html','Contato','']
 ];
 
 function normalizeMenu(menu){
@@ -81,7 +76,7 @@ function normalizeMenu(menu){
   brand.className='appSidebarBrand';
   brand.append(document.createTextNode('FRIFAS BRASIL'));
   const subtitle=document.createElement('small');
-  subtitle.textContent='PORTAL DA COMUNIDADE';
+  subtitle.textContent='NOTÍCIAS DE FREE FIRE';
   brand.appendChild(subtitle);
   sidebarHeader.append(mark,brand);
   sidebar.appendChild(sidebarHeader);
