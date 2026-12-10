@@ -117,14 +117,7 @@ body.appSidebarOpen .appSidebar{
 }
 .appSidebar .desktopNav a[href="/index.html"]::before{content:"⌂"}
 .appSidebar .desktopNav a[href="/noticias.html"]::before{content:"▤"}
-.appSidebar .desktopNav a[href="/eventos.html"]::before{content:"▦"}
-.appSidebar .desktopNav a[href="/campeonatos.html"]::before{content:"♜"}
-.appSidebar .desktopNav a[href="/guias.html"]::before{content:"▧"}
-.appSidebar .desktopNav a[href="/comunidade.html"]::before{content:"◎"}
-.appSidebar .desktopNav a[href="/premium.html"]::before{content:"✦"}
 .appSidebar .desktopNav a[href="/contato.html"]::before{content:"ⓘ"}
-.appSidebar .desktopNav a[href="/login.html"]::before,
-.appSidebar .desktopNav a[href="/perfil.html"]::before{content:"♙"}
 .appSidebar .desktopNav a:hover,
 .appSidebar .desktopNav a:focus-visible{
   color:#fff;

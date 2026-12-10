@@ -91,7 +91,7 @@ function normalizeMenu(menu){
   footer.className='appSidebarFooter';
   const footerStrong=document.createElement('strong');
   footerStrong.textContent='FRIFAS BRASIL';
-  footer.append(footerStrong,document.createTextNode('Notícias, guias e comunidade'));
+  footer.append(footerStrong,document.createTextNode('Notícias e atualizações de Free Fire'));
   sidebar.appendChild(footer);
 
   const oldWrapper=header.querySelector('.mobileMenu');
@@ -317,7 +317,7 @@ document.querySelectorAll('img').forEach(img=>{
           const url=new URL(href,base);
           if(url.origin!==location.origin||!/^https?:$/.test(url.protocol))return;
           const path=url.pathname.split('/').pop()||'index.html';
-          if(!path.endsWith('.html')||['eventos.html','campeonatos.html','guias.html','comunidade.html','premium.html','login.html','cadastro.html','perfil.html','guia-seguranca-conta.html','guia-sensibilidade.html','privacidade.html','termos.html'].includes(path))return;
+          if(!path.endsWith('.html')||['privacidade.html','termos.html'].includes(path))return;
           const cleanTitle=title.replace(/\s+/g,' ').trim();
           if(cleanTitle.length<3)return;
           const key=url.pathname;
@@ -337,8 +337,8 @@ document.querySelectorAll('img').forEach(img=>{
             const href=loc.textContent.trim();
             const path=new URL(href,location.href).pathname.split('/').pop()||'index.html';
             if(items.has(new URL(href,location.href).pathname))return;
-            if(['index.html','noticias.html','guias.html','campeonatos.html','comunidade.html','contato.html','sobre.html','politica-editorial.html'].includes(path)){
-              const known={'index.html':'Início — FRIFAS BRASIL','noticias.html':'Notícias — FRIFAS BRASIL','guias.html':'Guias de Free Fire — FRIFAS BRASIL','campeonatos.html':'Campeonatos de Free Fire — FRIFAS BRASIL','comunidade.html':'Comunidade — FRIFAS BRASIL','contato.html':'Contato e ajuda — FRIFAS BRASIL','sobre.html':'Sobre o FRIFAS BRASIL','politica-editorial.html':'Política editorial — FRIFAS BRASIL'};
+            if(['index.html','noticias.html','contato.html','sobre.html','politica-editorial.html'].includes(path)){
+              const known={'index.html':'Início — FRIFAS BRASIL','noticias.html':'Notícias — FRIFAS BRASIL','contato.html':'Contato e ajuda — FRIFAS BRASIL','sobre.html':'Sobre o FRIFAS BRASIL','politica-editorial.html':'Política editorial — FRIFAS BRASIL'};
               add(href,known[path]||path.replace(/[-_]/g,' ').replace(/\.html$/i,''));
             }else{
               const readable=path.replace(/[-_]/g,' ').replace(/\.html$/i,'').replace(/\b\w/g,c=>c.toUpperCase());
@@ -347,7 +347,7 @@ document.querySelectorAll('img').forEach(img=>{
           });
         }catch(_){}
       })();
-      const pageTasks=['index.html','noticias.html','guias.html','campeonatos.html'].map(async path=>{
+      const pageTasks=['index.html','noticias.html'].map(async path=>{
         try{
           const response=await fetch(new URL('/'+path,location.origin).href,{cache:'force-cache'});
           if(!response.ok)return;
@@ -534,13 +534,3 @@ document.querySelectorAll('img').forEach(img=>{
 
 
 
-
-/* Carrega o módulo de avaliação pública sem bloquear a navegação principal. */
-(function loadSiteRating(){
-  if(document.querySelector('script[data-frifas-site-rating]'))return;
-  const module=document.createElement('script');
-  module.type='module';
-  module.src='/site-rating.js?v=20261202-v2';
-  module.dataset.frifasSiteRating='true';
-  document.body.appendChild(module);
-})();
