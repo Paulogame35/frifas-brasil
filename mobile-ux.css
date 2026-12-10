@@ -40,9 +40,7 @@ button, input, select, textarea { font: inherit; }
   .savedNewsTools button { width: 100%; }
   .newsFilters { min-width: 0; }
   .newsFilters input, .newsFilters select, .newsFilters button { box-sizing: border-box; width: 100%; }
-  .upcomingCard { grid-template-columns: 64px minmax(0,1fr); gap: 12px; padding: 16px; }
   .upcomingDate { width: 60px; height: 60px; }
-  .upcomingCard > :last-child { grid-column: 1 / -1; }
   :focus-visible { outline-offset: 3px; }
 }
 @media (max-width: 380px) {

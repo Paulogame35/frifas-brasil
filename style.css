@@ -54,20 +54,6 @@
 
 .upcomingSection{padding-top:20px}
 .upcomingTitle{margin-top:58px}
-.upcomingCard{
-  display:grid;
-  grid-template-columns:110px 1fr auto;
-  gap:24px;
-  align-items:center;
-  width:min(var(--content),100%);
-  margin:0 auto;
-  padding:24px;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:linear-gradient(135deg,#15120c,#101216);
-  transition:.2s ease;
-}
-.upcomingCard:hover{border-color:#ffb00055;transform:translateY(-2px)}
 .upcomingDate{
   width:92px;height:92px;border-radius:14px;
   display:grid;place-content:center;text-align:center;
@@ -80,15 +66,11 @@
 .upcomingCopy p{margin:0;color:var(--muted);line-height:1.65}
 .upcomingArrow{font-size:30px;color:var(--accent)}
 @media(max-width:760px){
- .upcomingCard{grid-template-columns:76px 1fr;gap:16px;padding:18px}
  .upcomingDate{width:68px;height:68px}
  .upcomingDate b{font-size:30px}
  .upcomingArrow{display:none}
  .upcomingCopy h3{font-size:23px}
 }
-
-.eventFeature{display:grid;grid-template-columns:minmax(360px,1fr) 1fr;width:min(var(--content),100%);margin:auto;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);transition:.2s}
-.eventFeature:hover{border-color:#ffb00055;transform:translateY(-2px)}
 .eventImage{aspect-ratio:16/9;background:#0b0d10}
 .eventImage img{width:100%;height:100%;display:block;object-fit:cover}
 .eventInfo{padding:32px;display:flex;flex-direction:column;justify-content:center}
@@ -107,7 +89,7 @@
 .tournamentDate b{font-size:54px;line-height:.9;color:var(--accent)}.tournamentDate span{margin-top:8px;font-size:12px;font-weight:900;letter-spacing:2px}
 .calendarGrid{width:min(var(--content),100%);margin:16px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .calendarCard{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}.calendarCard small{color:var(--muted);font-size:10px;font-weight:900;letter-spacing:1.3px}.calendarCard b{font-size:18px}.calendarCard span{color:var(--muted);font-size:13px}.calendarCard.next{border-color:#ffb00055}.calendarCard.next small{color:var(--accent)}
-@media(max-width:860px){.eventFeature{grid-template-columns:1fr}.tournamentHero{grid-template-columns:1fr}.tournamentDate{width:100px;height:100px}.calendarGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.tournamentHero{grid-template-columns:1fr}.tournamentDate{width:100px;height:100px}.calendarGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.calendarGrid{grid-template-columns:1fr}.eventInfo{padding:24px}.tournamentHero{padding:24px}}
 
 /* Institutional and legal pages */
@@ -134,15 +116,9 @@
 
 /* Content cards */
 .guideGrid{width:min(var(--content),100%);margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.guideCard{min-height:250px;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);display:flex;flex-direction:column;transition:.2s}
-.guideCard:hover{border-color:#ffb00055;transform:translateY(-2px)}
-.guideCard span{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:1.5px}
-.guideCard h2{font-size:clamp(24px,2.5vw,34px);line-height:1.08;letter-spacing:-1.2px;margin:14px 0 10px}
-.guideCard p{color:var(--muted);line-height:1.7;margin:0 0 22px}
-.guideCard strong{color:var(--accent);margin-top:auto}
 
 @media(max-width:900px){.guideGrid{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.guideGrid{grid-template-columns:1fr}.guideCard{min-height:0}}
+@media(max-width:620px){.guideGrid{grid-template-columns:1fr}}
 
 
 /* Community */
@@ -596,9 +572,9 @@ img[src*="arma-"][src$="-oficial.png"]{object-fit:contain!important;background:#
 .champPage{background:radial-gradient(circle at 70% 12%,rgba(255,176,0,.07),transparent 26%),var(--bg)}
 .champSection{display:grid;gap:22px}.champTop{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:6px}.champTop h2{margin:7px 0 8px;font-size:clamp(27px,4vw,42px)}.champTop p{max-width:760px;color:var(--muted);line-height:1.65}.champLive{flex:0 0 auto;padding:9px 13px;border:1px solid rgba(255,176,0,.25);border-radius:999px;background:rgba(255,176,0,.08);color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.08em}
 .champCountdown{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px;border:1px solid rgba(255,176,0,.22);border-radius:18px;background:linear-gradient(120deg,rgba(255,176,0,.1),rgba(255,255,255,.025))}.champCountdown small{display:block;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.12em}.champCountdown strong{display:block;margin:6px 0;font-size:21px}.champCountdown span{color:var(--muted);font-size:13px}.countdownClock{text-align:right}.countdownClock b{display:block;font-size:clamp(25px,4vw,38px);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.countdownClock small{margin-top:5px;color:var(--muted);letter-spacing:0}
-.champGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.champCard{min-height:190px;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);display:flex;flex-direction:column}.champCard.champFeatured{border-color:rgba(255,176,0,.28);background:linear-gradient(145deg,rgba(255,176,0,.07),rgba(255,255,255,.02))}.champCardTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.champPill{padding:6px 9px;border-radius:999px;background:#242831;color:#b7bdc7;font-size:9px;font-weight:900;letter-spacing:.08em}.champPill.live{background:rgba(70,209,122,.12);color:#65dc8d}.champPill.done{background:rgba(255,255,255,.06);color:#7e8793}.champCard time{color:var(--muted);font-size:11px;font-weight:800}.champCard h3{margin:22px 0 8px;font-size:21px}.champCard p{margin:0;color:var(--muted);line-height:1.55;font-size:13px}.champCard a{margin-top:auto;padding-top:15px;color:var(--accent);font-weight:900;font-size:12px}
+.champGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.champPill{padding:6px 9px;border-radius:999px;background:#242831;color:#b7bdc7;font-size:9px;font-weight:900;letter-spacing:.08em}.champPill.live{background:rgba(70,209,122,.12);color:#65dc8d}.champPill.done{background:rgba(255,255,255,.06);color:#7e8793}
 .champTeams{padding-top:8px}.teamChips{display:flex;flex-wrap:wrap;gap:8px}.teamChips span{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);font-size:12px;font-weight:800;color:#d9dde3}
-@media(max-width:720px){.champTop,.champCountdown{align-items:flex-start;flex-direction:column}.countdownClock{text-align:left}.champGrid{grid-template-columns:1fr}.champCountdown{padding:19px}.champCard{min-height:170px}}
+@media(max-width:720px){.champTop,.champCountdown{align-items:flex-start;flex-direction:column}.countdownClock{text-align:left}.champGrid{grid-template-columns:1fr}.champCountdown{padding:19px}}
 
 /* Polimento visual global — 03/10/2026 */
 :root{--surface:#111419;--surface2:#171a20;--line:#252a31;--radius:16px}
@@ -2461,7 +2437,6 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 
 
 /* Oculta links antigos de Codiguins enquanto caches do site são atualizados. */
-.siteHeader nav a[href="codigos.html"] { display: none !important; }
 
 
 /* FRIFAS BRASIL — renovação global de interface | 16 nov 2026 */
