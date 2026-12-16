@@ -7,6 +7,8 @@ const runtime = fs.readFileSync('script.js', 'utf8');
 const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
 const daybreak = fs.readFileSync('free-fire-daybreak-anime-ccxp26-dezembro-2026.html', 'utf8');
 const ben10 = fs.readFileSync('free-fire-ben-10-colaboracao-dezembro-2026.html', 'utf8');
+const ob56 = fs.readFileSync('free-fire-ob56-notas-atualizacao-dezembro-2026.html', 'utf8');
+const newYear = fs.readFileSync('free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-2026.html', 'utf8');
 
 assert.match(runtime, /const standardNavItems=\[[\s\S]*?\['\/noticias\.html','Notícias',''\]/, 'global navigation must retain the news route');
 const navBlock = runtime.match(/const standardNavItems=\[([\s\S]*?)\];/)?.[1] || '';
