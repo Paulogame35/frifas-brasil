@@ -7,6 +7,8 @@ const runtime = fs.readFileSync('script.js', 'utf8');
 const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
 const daybreak = fs.readFileSync('free-fire-daybreak-anime-ccxp26-dezembro-2026.html', 'utf8');
 const ben10 = fs.readFileSync('free-fire-ben-10-colaboracao-dezembro-2026.html', 'utf8');
+const ob56 = fs.readFileSync('free-fire-ob56-notas-atualizacao-dezembro-2026.html', 'utf8');
+const newYear = fs.readFileSync('free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-2026.html', 'utf8');
 
 assert.match(runtime, /const standardNavItems=\[[\s\S]*?\['\/noticias\.html','Notícias',''\]/, 'global navigation must retain the news route');
 const navBlock = runtime.match(/const standardNavItems=\[([\s\S]*?)\];/)?.[1] || '';
@@ -15,6 +17,13 @@ assert.doesNotMatch(home, /data-home-filter="(?:eventos|campeonatos|guias)"/, 'h
 assert.match(home, /href="free-fire-daybreak-anime-ccxp26-dezembro-2026\.html"/, 'homepage must feature the updated Daybreak news');
 assert.match(home, /href="free-fire-ben-10-colaboracao-dezembro-2026\.html"/, 'homepage must feature the Ben 10 collaboration news');
 assert.match(news, /href="free-fire-ben-10-colaboracao-dezembro-2026\.html"/, 'news catalogue must include Ben 10');
+assert.match(home, /href="free-fire-ob56-notas-atualizacao-dezembro-2026\.html"/, 'homepage must feature the OB56 update');
+assert.match(home, /href="free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-2026\.html"/, 'homepage must feature the year-end game update');
+assert.match(news, /href="free-fire-ob56-notas-atualizacao-dezembro-2026\.html"/, 'news catalogue must include OB56');
+assert.match(news, /href="free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-2026\.html"/, 'news catalogue must include the year-end update');
+assert.doesNotMatch(news, /newsAgenda|Eventos e previsões|Campeonatos|data-category="eventos"/i, 'catalogue must contain only game-news categories and no retired agenda section');
+assert.match(ob56, /Notas da Atualização OB56/, 'OB56 article must cite the official patch notes');
+assert.match(newYear, /16 de dezembro de 2026 e 5 de janeiro de 2027/, 'year-end article must reflect the official availability window');
 assert.doesNotMatch(news, /data-category="(?:eventos|campeonatos)"/, 'news catalogue must not include event or championship categories');
 assert.match(daybreak, /estreia global gratuita no YouTube em abril de 2027/i, 'Daybreak article must reflect the latest official announcement');
 assert.match(daybreak, /Kana Ichinose[\s\S]*Erika Menezes/, 'Daybreak article must include the disclosed Japanese and Brazilian voice cast');
@@ -36,5 +45,7 @@ for (const path of ['moderacao.html','redefinir-senha.html']) {
 }
 assert.match(sitemap, /free-fire-ben-10-colaboracao-dezembro-2026\.html/, 'new Ben 10 report must be discoverable in the sitemap');
 assert.match(sitemap, /free-fire-daybreak-anime-ccxp26-dezembro-2026\.html/, 'updated Daybreak report must remain discoverable');
+assert.match(sitemap, /free-fire-ob56-notas-atualizacao-dezembro-2026\.html/, 'OB56 article must be discoverable');
+assert.match(sitemap, /free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-2026\.html/, 'year-end article must be discoverable');
 assert.match(home, /FRIFAS BRASIL é um projeto independente/, 'homepage must retain independent-publisher identity');
 console.log('News-only portal regression checks passed: navigation, retired sections, latest verified stories and sitemap.');
