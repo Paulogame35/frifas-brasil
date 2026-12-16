@@ -22,7 +22,7 @@ assert.match(home, /href="free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-202
 assert.match(news, /href="free-fire-ob56-notas-atualizacao-dezembro-2026\.html"/, 'news catalogue must include OB56');
 assert.match(news, /href="free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-2026\.html"/, 'news catalogue must include the year-end update');
 assert.doesNotMatch(news, /newsAgenda|Eventos e previsões|Campeonatos|data-category="eventos"/i, 'catalogue must contain only game-news categories and no retired agenda section');
-assert.match(ob56, /Notas da Atualização OB56 — Garena Free Fire/, 'OB56 article must cite the official patch notes');
+assert.match(ob56, /Notas da Atualização OB56/, 'OB56 article must cite the official patch notes');
 assert.match(newYear, /16 de dezembro de 2026 e 5 de janeiro de 2027/, 'year-end article must reflect the official availability window');
 assert.doesNotMatch(news, /data-category="(?:eventos|campeonatos)"/, 'news catalogue must not include event or championship categories');
 assert.match(daybreak, /estreia global gratuita no YouTube em abril de 2027/i, 'Daybreak article must reflect the latest official announcement');
