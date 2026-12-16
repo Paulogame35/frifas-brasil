@@ -2,14 +2,15 @@
 
 **Portal independente de notícias sobre Free Fire.**
 
-O **FRIFAS BRASIL** publica notícias, atualizações e novidades do jogo em português, com foco em informação clara, apuração responsável e conteúdo editorial original.
+O **FRIFAS BRASIL** publica notícias e atualizações do Free Fire em português, com foco em informação clara, apuração responsável, fontes identificáveis e conteúdo editorial original.
 
 ## Conteúdo do portal
 
 - Notícias e anúncios oficiais de Free Fire
-- Atualizações do jogo e mudanças relevantes
+- Notas de atualização e mudanças de jogabilidade
+- Novidades de personagens, mapas e modos
 - Colaborações e novidades da franquia
-- Reportagens com identificação de fontes e status da informação
+- Reportagens com fontes identificáveis, datas e status da informação
 
 ## Compromisso editorial
 
