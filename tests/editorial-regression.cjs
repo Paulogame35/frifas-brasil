@@ -48,4 +48,14 @@ assert.match(sitemap, /free-fire-daybreak-anime-ccxp26-dezembro-2026\.html/, 'up
 assert.match(sitemap, /free-fire-ob56-notas-atualizacao-dezembro-2026\.html/, 'OB56 article must be discoverable');
 assert.match(sitemap, /free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-2026\.html/, 'year-end article must be discoverable');
 assert.match(home, /FRIFAS BRASIL é um projeto independente/, 'homepage must retain independent-publisher identity');
+const privacy = fs.readFileSync('privacidade.html', 'utf8');
+const terms = fs.readFileSync('termos.html', 'utf8');
+assert.match(privacy, /Última atualização: 16 de dezembro de 2026/, 'privacy policy must show its current review date');
+assert.doesNotMatch(privacy, /exclusão da conta|funcionamento da conta/, 'privacy policy must not describe account features that the portal does not offer');
+assert.match(privacy, /não oferece contas de usuário/, 'privacy policy must accurately describe the news-only portal');
+assert.match(terms, /Última atualização: 16 de dezembro de 2026/, 'terms must show their current review date');
+assert.match(ob56, /Muralha de Gel/, 'OB56 article must explain the new protective structure');
+assert.match(ob56, /dois jogadores/, 'OB56 article must cover the two-player horse feature');
+assert.match(ob56, /12 acúmulos/, 'OB56 article must state the confirmed Frey skill cap');
+assert.match(newYear, /Ruínas da Alvorada[\s\S]*Gênese da Alvorada/, 'year-end article must identify the two featured legendary sets');
 console.log('News-only portal regression checks passed: navigation, retired sections, latest verified stories and sitemap.');
