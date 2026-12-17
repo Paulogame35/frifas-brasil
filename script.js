@@ -91,7 +91,7 @@ function normalizeMenu(menu){
   footer.className='appSidebarFooter';
   const footerStrong=document.createElement('strong');
   footerStrong.textContent='FRIFAS BRASIL';
-  footer.append(footerStrong,document.createTextNode('Notícias de Free Fire'));
+  footer.append(footerStrong,document.createTextNode('Notícias e atualizações de Free Fire'));
   sidebar.appendChild(footer);
 
   const oldWrapper=header.querySelector('.mobileMenu');

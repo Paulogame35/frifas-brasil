@@ -1,7 +1,7 @@
 {
   "name": "FRIFAS BRASIL",
   "short_name": "FRIFAS",
-  "description": "Notícias, atualizações, eventos, campeonatos e guias de Free Fire.",
+  "description": "Notícias, atualizações e novidades verificadas de Free Fire.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
