@@ -1,7 +1,7 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261221-v12'],
+    ['data-site-design','/site-design.css?v=20261221-v13'],
     ['data-mobile-ux','/mobile-ux.css?v=20261216-v8']
   ];
   styles.forEach(([marker,href])=>{
@@ -185,15 +185,6 @@ function normalizeMenu(menu){
   window.__FRIFAS_SIDEBAR_READY__=true;
 })();
 
-(function loadSharedDesignSystem(){
-  if(document.querySelector('link[data-frifas-design-system]'))return;
-  const link=document.createElement('link');
-  link.rel='stylesheet';
-  link.href='/site-design.css?v=20261221-v12';
-  link.dataset.frifasDesignSystem='true';
-  document.head.appendChild(link);
-})();
-
 async function shareArticle(){
   const data={title:document.title,text:'Veja esta matéria no FRIFAS BRASIL',url:location.href};
   try{
@@ -286,10 +277,10 @@ document.querySelectorAll('img').forEach(img=>{
       fetch(new URL('/index.html',location.origin).href,{cache:'force-cache'}).then(response=>response.ok?response.text():'').then(html=>{
         if(!html)return;
         const doc=new DOMParser().parseFromString(html,'text/html');
-        const cards=[...doc.querySelectorAll('.newsCard[href]')].map(card=>({
+        const cards=[...doc.querySelectorAll('.portalCard[href],.portalLead[href]')].map(card=>({
           href:card.getAttribute('href'),
-          title:card.querySelector('h2,h3,h4')?.textContent?.trim()||'',
-          description:card.querySelector('p')?.textContent?.trim()||''
+          title:card.querySelector('.portalCardTitle,.portalLeadTitle,h2,h3,h4')?.textContent?.trim()||'',
+          description:card.querySelector('.portalCardText,.portalLeadText,p')?.textContent?.trim()||''
         })).filter(item=>item.href&&item.title&&!item.href.endsWith(currentPath));
         cards.sort((a,b)=>{
           const score=item=>keywords.reduce((sum,word)=>sum+((item.title+' '+item.description).toLowerCase().includes(word)?1:0),0);
@@ -340,20 +331,6 @@ document.querySelectorAll('img').forEach(img=>{
   });
 })();
 
-// Integração opcional com Plausible. Nenhum rastreador novo é carregado por padrão.
-// Para ativar, definir window.FRIFAS_ANALYTICS = { domain: 'frifasbrasil.com.br' }
-// antes deste bloco e revisar consentimento/política de privacidade aplicáveis.
-(function optionalPrivacyFriendlyAnalytics(){
-  const config = window.FRIFAS_ANALYTICS;
-  if (!config || typeof config.domain !== 'string' || !/^[a-z0-9.-]+$/i.test(config.domain)) return;
-  if (document.querySelector('script[data-frifas-analytics]')) return;
-  const script = document.createElement('script');
-  script.defer = true;
-  script.src = 'https://plausible.io/js/script.js';
-  script.dataset.domain = config.domain;
-  script.dataset.frifasAnalytics = 'true';
-  document.head.appendChild(script);
-})();
 
 
 // FRIFAS BRASIL — padrão editorial próprio e apresentação consistente.
@@ -444,4 +421,43 @@ document.querySelectorAll('img').forEach(img=>{
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
     else start();
   }catch(_){}
+})();
+
+/* Ajudante FRIFAS: respostas prontas do próprio site, sem chave, sem custo e sem enviar dados.
+   Não é uma IA generativa: é um ajudante de perguntas frequentes que indica matérias do portal. */
+(function frifasHelper(){
+  if(window.__FRIFAS_HELPER__||!document.body)return;
+  window.__FRIFAS_HELPER__=true;
+  const answers={
+    ultimas:'As matérias mais recentes ficam no topo da <a href="/noticias.html">página de notícias</a>, em ordem cronológica. A mais nova agora é <a href="/queda-livre-pro-natal-free-fire-dezembro-2026.html">Queda Livre pro Natal</a>.',
+    ob56:'A atualização OB56 está explicada em <a href="/free-fire-ob56-notas-atualizacao-dezembro-2026.html">Free Fire OB56: veja as principais novidades</a>, com as mudanças em Bermuda e os ajustes de personagens.',
+    passe:'O Passe Booyah de dezembro é a <a href="/passe-booyah-fruit-frenzy-feira-fatal-dezembro-2026.html">Feira Fatal</a>, com Banan Ana e Melan Silvio, até 31 de dezembro de 2026.',
+    oficial:'Cada matéria mostra o selo <strong>ANÚNCIO OFICIAL</strong> quando a informação veio da Garena, ou <strong>INFORMAÇÃO REPORTADA</strong> quando veio de fonte especializada. Veja a <a href="/politica-editorial.html">política editorial</a>.',
+    contato:'Para correções, sugestões e dúvidas, use a <a href="/contato.html">página de contato</a>. O FRIFAS BRASIL é independente e não tem afiliação oficial com a Garena.'
+  };
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='frifasHelperBtn';btn.textContent='💬 Ajudante FRIFAS';
+  btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-expanded','false');
+  const panel=document.createElement('section');
+  panel.className='frifasHelper';panel.hidden=true;panel.setAttribute('role','dialog');
+  panel.setAttribute('aria-label','Ajudante FRIFAS, perguntas frequentes do site');
+  panel.innerHTML='<button type="button" class="frifasHelperClose" aria-label="Fechar ajudante">×</button>'
+    +'<h2>Ajudante FRIFAS</h2><p>Sou um ajudante simples do próprio site: respondo perguntas frequentes e indico as matérias certas. Não envio seus dados para nenhum serviço.</p>'
+    +'<div class="frifasHelperQs">'
+    +'<button type="button" data-q="ultimas">Quais são as notícias mais novas?</button>'
+    +'<button type="button" data-q="ob56">O que mudou na OB56?</button>'
+    +'<button type="button" data-q="passe">Qual é o Passe Booyah de dezembro?</button>'
+    +'<button type="button" data-q="oficial">Como sei se é oficial ou reportado?</button>'
+    +'<button type="button" data-q="contato">Como falo com o FRIFAS?</button></div>'
+    +'<div class="frifasHelperAnswer" aria-live="polite">Toque numa pergunta que eu respondo aqui.</div>';
+  document.body.append(btn,panel);
+  const answer=panel.querySelector('.frifasHelperAnswer');
+  const setOpen=open=>{panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(open)panel.querySelector('.frifasHelperClose').focus();};
+  btn.addEventListener('click',()=>setOpen(panel.hidden));
+  panel.querySelector('.frifasHelperClose').addEventListener('click',()=>{setOpen(false);btn.focus();});
+  panel.addEventListener('click',event=>{
+    const q=event.target.closest('[data-q]');
+    if(q&&answers[q.dataset.q])answer.innerHTML=answers[q.dataset.q];
+  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){setOpen(false);btn.focus();}});
 })();

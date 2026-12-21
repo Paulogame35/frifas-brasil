@@ -286,3 +286,57 @@ footer::before{top:-7px;animation-delay:1s}
 .sectionTitle{margin-bottom:20px}
 @media (min-width:981px){.homeEditorial .contentGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.homeEditorial .newsCard.currentLead:first-child{grid-column:1/-1}.homeEditorial .newsCard.currentLead:first-child .newsVisual img{aspect-ratio:21/9}}
 @media (max-width:760px){.homeHero{border-radius:18px}.homeHeroCopy{padding:24px 20px}.homeHeroStamp{display:none}.contentGrid{gap:14px}.homeEditorial .newsContent{padding:18px}.homeEditorial .newsContent h3{font-size:22px}.homeDiscover{margin-bottom:16px}.section,.aboutSection{padding:44px 0}img{max-width:100%;height:auto}.homeHeroArtwork img,.homeEditorial .newsVisual img{height:100%}}
+
+/* FRIFAS BRASIL — home portal de games + ajudante leve (21/12/2026) */
+.portalHome{padding-bottom:56px}
+.portalTop{padding-top:clamp(20px,4vw,40px)}
+.portalMasthead{max-width:820px;margin-bottom:22px}
+.portalKicker{margin:0 0 8px;color:var(--natal-gold);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.portalMasthead h1{margin:0;font-size:clamp(2rem,5.2vw,3.6rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.portalMasthead p:last-child{color:#ccd3f5;line-height:1.7;font-size:clamp(1rem,1.6vw,1.12rem)}
+.portalLeadGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:18px;align-items:stretch}
+.portalLead{position:relative;display:block;overflow:hidden;border-radius:20px;border:1px solid rgba(255,210,63,.45);min-height:420px;color:#fff;text-decoration:none;background:#171d47}
+.portalLead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portalLeadShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,38,.05) 35%,rgba(10,14,38,.94) 100%)}
+.portalLeadBody{position:absolute;left:0;right:0;bottom:0;display:grid;gap:8px;padding:clamp(20px,3.4vw,34px)}
+.portalLeadTitle{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:850;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.portalLeadText{color:#e6eaff;line-height:1.6;max-width:640px}
+.portalMeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#dfe4ff}
+.portalMeta b{background:var(--natal-red);color:#fff;border:1px solid rgba(255,210,63,.7);border-radius:999px;padding:4px 10px}
+.portalStatus{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--natal-gold)}
+.portalSide{display:grid;gap:10px;align-content:start;background:linear-gradient(160deg,#1d2560,#12173c);border:1px solid rgba(140,150,255,.35);border-radius:20px;padding:18px}
+.portalSide h2{margin:0 0 2px;font-size:1.15rem;letter-spacing:-.02em}
+.portalSideItem{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;padding:8px;border-radius:14px;background:rgba(255,255,255,.04)}
+.portalSideItem:hover{background:rgba(255,255,255,.09)}
+.portalSideItem img{width:96px;height:54px;object-fit:cover;border-radius:10px;display:block}
+.portalSideItem small{display:block;color:var(--natal-gold);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.portalSideItem strong{font-size:.94rem;line-height:1.3}
+.portalAll{color:#ff8f9a;font-weight:800;text-decoration:none;padding:6px 8px}
+.portalSection{padding-top:clamp(34px,5vw,54px)}
+.portalSectionHead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px;border-bottom:2px solid rgba(255,210,63,.35);padding-bottom:12px}
+.portalSectionHead h2{margin:0;font-size:clamp(1.55rem,3.4vw,2.3rem);letter-spacing:-.035em}
+.portalSectionHead a{color:#ff8f9a;font-weight:800;text-decoration:none;white-space:nowrap}
+.portalGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.portalGridSmall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.portalCard{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid rgba(140,150,255,.32);background:linear-gradient(160deg,#202861,#151b45);color:#fff;text-decoration:none}
+.portalCard:hover{border-color:var(--natal-red)}
+.portalCardMedia img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#232a5c}
+.portalCardBody{display:grid;gap:8px;padding:16px;align-content:start}
+.portalCardTitle{font-size:1.08rem;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.portalCardText{color:#ccd3f5;font-size:.92rem;line-height:1.6}
+.portalTrust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.portalTrust div{background:rgba(255,255,255,.045);border:1px solid rgba(140,150,255,.28);border-radius:16px;padding:18px}
+.portalTrust p{color:#ccd3f5;line-height:1.65;margin:8px 0 0}
+.portalTrust a{color:#7deffc}
+.frifasHelperBtn{position:fixed;right:16px;bottom:16px;z-index:900;border:1px solid rgba(255,210,63,.75);background:linear-gradient(135deg,var(--natal-red),var(--natal-red-dark));color:#fff;font-weight:850;border-radius:999px;padding:13px 18px;box-shadow:0 10px 26px rgba(0,0,0,.4);cursor:pointer}
+.frifasHelper{position:fixed;right:16px;bottom:72px;z-index:901;width:min(360px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:#141a3d;border:1px solid rgba(255,210,63,.5);border-radius:18px;padding:18px;color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.frifasHelper[hidden]{display:none}
+.frifasHelper h2{margin:0 32px 6px 0;font-size:1.1rem}
+.frifasHelper p{color:#ccd3f5;line-height:1.6;font-size:.92rem}
+.frifasHelperClose{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer}
+.frifasHelperQs{display:grid;gap:8px;margin:14px 0}
+.frifasHelperQs button{text-align:left;border:1px solid rgba(140,150,255,.45);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:11px 12px;font-weight:700;cursor:pointer}
+.frifasHelperAnswer{background:rgba(30,158,90,.14);border:1px solid rgba(30,158,90,.5);border-radius:12px;padding:12px;line-height:1.65;font-size:.94rem}
+.frifasHelperAnswer a{color:#7deffc;font-weight:800}
+@media(max-width:980px){.portalLeadGrid{grid-template-columns:1fr}.portalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.portalGridSmall{grid-template-columns:repeat(2,minmax(0,1fr))}.portalTrust{grid-template-columns:1fr}}
+@media(max-width:640px){.portalGrid,.portalGridSmall{grid-template-columns:1fr}.portalLead{min-height:360px}.portalSideItem{grid-template-columns:84px 1fr}.portalSideItem img{width:84px;height:48px}.portalSectionHead{align-items:start;flex-direction:column;gap:6px}.frifasHelperBtn{right:12px;bottom:12px;padding:12px 15px}.frifasHelper{right:12px;bottom:64px}}
