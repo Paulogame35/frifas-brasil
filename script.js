@@ -1,7 +1,7 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261221-v10'],
+    ['data-site-design','/site-design.css?v=20261221-v11'],
     ['data-mobile-ux','/mobile-ux.css?v=20261216-v8']
   ];
   styles.forEach(([marker,href])=>{
@@ -189,7 +189,7 @@ function normalizeMenu(menu){
   if(document.querySelector('link[data-frifas-design-system]'))return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href='/site-design.css?v=20261221-v10';
+  link.href='/site-design.css?v=20261221-v11';
   link.dataset.frifasDesignSystem='true';
   document.head.appendChild(link);
 })();
@@ -406,3 +406,34 @@ document.querySelectorAll('img').forEach(img=>{
 
 
 
+
+/* FRIFAS BRASIL — neve caindo do tema de Natal (leve, sem biblioteca) */
+(function initNatalSnow(){
+  if(window.__FRIFAS_NATAL_SNOW__)return;
+  window.__FRIFAS_NATAL_SNOW__=true;
+  try{
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const start=()=>{
+      if(!document.body||document.querySelector('.natalSnow'))return;
+      const layer=document.createElement('div');
+      layer.className='natalSnow';
+      layer.setAttribute('aria-hidden','true');
+      const total=window.innerWidth<760?26:48;
+      for(let i=0;i<total;i++){
+        const flake=document.createElement('span');
+        const size=2+Math.random()*4;
+        flake.style.left=(Math.random()*100)+'vw';
+        flake.style.width=size+'px';
+        flake.style.height=size+'px';
+        flake.style.opacity=(0.45+Math.random()*0.55).toFixed(2);
+        flake.style.setProperty('--sway',((Math.random()*56)-28).toFixed(0)+'px');
+        flake.style.animationDuration=(7+Math.random()*8).toFixed(1)+'s';
+        flake.style.animationDelay=(-Math.random()*14).toFixed(1)+'s';
+        layer.appendChild(flake);
+      }
+      document.body.appendChild(layer);
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+    else start();
+  }catch(_){}
+})();
