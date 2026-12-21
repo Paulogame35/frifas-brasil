@@ -1,7 +1,7 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261221-v11'],
+    ['data-site-design','/site-design.css?v=20261221-v12'],
     ['data-mobile-ux','/mobile-ux.css?v=20261216-v8']
   ];
   styles.forEach(([marker,href])=>{
@@ -189,7 +189,7 @@ function normalizeMenu(menu){
   if(document.querySelector('link[data-frifas-design-system]'))return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href='/site-design.css?v=20261221-v11';
+  link.href='/site-design.css?v=20261221-v12';
   link.dataset.frifasDesignSystem='true';
   document.head.appendChild(link);
 })();
@@ -407,31 +407,39 @@ document.querySelectorAll('img').forEach(img=>{
 
 
 
-/* FRIFAS BRASIL — neve caindo do tema de Natal (leve, sem biblioteca) */
+/* FRIFAS BRASIL — neve de Natal leve (otimizada 21/12/2026: poucos flocos, pausa em aba oculta, nada em aparelho fraco/economia de dados) */
 (function initNatalSnow(){
   if(window.__FRIFAS_NATAL_SNOW__)return;
   window.__FRIFAS_NATAL_SNOW__=true;
   try{
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(navigator.connection&&navigator.connection.saveData)return;
+    const weak=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
     const start=()=>{
       if(!document.body||document.querySelector('.natalSnow'))return;
       const layer=document.createElement('div');
       layer.className='natalSnow';
       layer.setAttribute('aria-hidden','true');
-      const total=window.innerWidth<760?26:48;
+      const mobile=window.innerWidth<760;
+      const total=weak?(mobile?6:12):(mobile?10:24);
+      const frag=document.createDocumentFragment();
       for(let i=0;i<total;i++){
         const flake=document.createElement('span');
-        const size=2+Math.random()*4;
+        const size=2+Math.random()*3;
         flake.style.left=(Math.random()*100)+'vw';
         flake.style.width=size+'px';
         flake.style.height=size+'px';
-        flake.style.opacity=(0.45+Math.random()*0.55).toFixed(2);
-        flake.style.setProperty('--sway',((Math.random()*56)-28).toFixed(0)+'px');
-        flake.style.animationDuration=(7+Math.random()*8).toFixed(1)+'s';
+        flake.style.opacity=(0.4+Math.random()*0.5).toFixed(2);
+        flake.style.setProperty('--sway',((Math.random()*36)-18).toFixed(0)+'px');
+        flake.style.animationDuration=(9+Math.random()*7).toFixed(1)+'s';
         flake.style.animationDelay=(-Math.random()*14).toFixed(1)+'s';
-        layer.appendChild(flake);
+        frag.appendChild(flake);
       }
+      layer.appendChild(frag);
       document.body.appendChild(layer);
+      document.addEventListener('visibilitychange',()=>{
+        layer.classList.toggle('natalPaused',document.hidden);
+      });
     };
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
     else start();
