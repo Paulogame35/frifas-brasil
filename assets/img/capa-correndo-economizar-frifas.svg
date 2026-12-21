@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="CORRENDO PARA ECONOMIZAR — arte editorial FRIFAS BRASIL">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c2d12"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffd23f" stop-opacity=".45"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1030" cy="170" r="420" fill="url(#glow)"/>
+<path d="M0 720 L520 0 H760 L240 720Z" fill="#ffffff" opacity=".05"/>
+<path d="M0 640 L1280 470 V720 H0Z" fill="#000000" opacity=".18"/>
+<circle cx="1010" cy="215" r="42" fill="#fff"/><path d="M990 265 L920 370 L1010 430 L970 560 M920 370 L820 430 M990 300 L1100 350 M1010 430 L1130 500" stroke="#ffd23f" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M700 300 h130 M670 390 h150 M700 480 h120" stroke="#fb923c" stroke-width="16" stroke-linecap="round"/>
+<rect x="76" y="64" width="14" height="46" fill="#ffd23f"/>
+<text x="106" y="98" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" letter-spacing="5">FRIFAS BRASIL</text>
+<rect x="76" y="150" width="190" height="48" rx="24" fill="#ffd23f"/>
+<text x="171" y="183" text-anchor="middle" fill="#141414" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="2">EVENTO</text>
+<text x="76" y="330" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="900" letter-spacing="1">CORRENDO PARA</text><text x="76" y="416" fill="#ffd23f" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="900" letter-spacing="1">ECONOMIZAR</text>
+<text x="80" y="520" fill="#eef2ff" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600">Evento encerrado em 16 de outubro</text>
+<rect x="78" y="548" width="200" height="10" rx="5" fill="#fb923c"/>
+<text x="78" y="678" fill="#ffffff" opacity=".85" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">frifasbrasil.com.br · arte editorial</text>
+</svg>

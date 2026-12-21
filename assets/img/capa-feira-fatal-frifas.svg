@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="FEIRA FATAL — arte editorial FRIFAS BRASIL">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14532d"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffd23f" stop-opacity=".45"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1030" cy="170" r="420" fill="url(#glow)"/>
+<path d="M0 720 L520 0 H760 L240 720Z" fill="#ffffff" opacity=".05"/>
+<path d="M0 640 L1280 470 V720 H0Z" fill="#000000" opacity=".18"/>
+<circle cx="920" cy="400" r="120" fill="#ffd23f"/><path d="M920 285 q10-70 80-85 q-5 70-80 85Z" fill="#4ade80"/><path d="M920 290 q-5-45 25-75" stroke="#78350f" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="1085" cy="470" r="82" fill="#facc15"/><path d="M1085 392 q8-50 60-62 q-4 52-60 62Z" fill="#4ade80"/><circle cx="880" cy="365" r="14" fill="#111"/><circle cx="960" cy="365" r="14" fill="#111"/><path d="M885 425 q35 30 70 0" stroke="#111" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="76" y="64" width="14" height="46" fill="#ffd23f"/>
+<text x="106" y="98" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" letter-spacing="5">FRIFAS BRASIL</text>
+<rect x="76" y="150" width="296" height="48" rx="24" fill="#ffd23f"/>
+<text x="224" y="183" text-anchor="middle" fill="#141414" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="2">PASSE BOOYAH</text>
+<text x="76" y="330" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">FEIRA</text><text x="76" y="430" fill="#ffd23f" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">FATAL</text>
+<text x="80" y="548" fill="#eef2ff" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600">Banan Ana e Melan Silvio em dezembro</text>
+<rect x="78" y="576" width="200" height="10" rx="5" fill="#4ade80"/>
+<text x="78" y="678" fill="#ffffff" opacity=".85" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">frifasbrasil.com.br · arte editorial</text>
+</svg>

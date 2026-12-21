@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="O OCULTO SE REVELA — arte editorial FRIFAS BRASIL">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#581c87"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#a78bfa" stop-opacity=".45"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1030" cy="170" r="420" fill="url(#glow)"/>
+<path d="M0 720 L520 0 H760 L240 720Z" fill="#ffffff" opacity=".05"/>
+<path d="M0 640 L1280 470 V720 H0Z" fill="#000000" opacity=".18"/>
+<path d="M730 360 Q970 170 1210 360 Q970 550 730 360Z" fill="#f8fafc"/><circle cx="970" cy="360" r="105" fill="#a78bfa"/><circle cx="970" cy="360" r="48" fill="#0f172a"/><circle cx="995" cy="335" r="15" fill="#fff"/>
+<rect x="76" y="64" width="14" height="46" fill="#a78bfa"/>
+<text x="106" y="98" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" letter-spacing="5">FRIFAS BRASIL</text>
+<rect x="76" y="150" width="190" height="48" rx="24" fill="#a78bfa"/>
+<text x="171" y="183" text-anchor="middle" fill="#141414" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="2">EVENTO</text>
+<text x="76" y="330" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">O OCULTO</text><text x="76" y="430" fill="#a78bfa" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">SE REVELA</text>
+<text x="80" y="548" fill="#eef2ff" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600">Missões e recompensas de outubro</text>
+<rect x="78" y="576" width="200" height="10" rx="5" fill="#22d3ee"/>
+<text x="78" y="678" fill="#ffffff" opacity=".85" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">frifasbrasil.com.br · arte editorial</text>
+</svg>

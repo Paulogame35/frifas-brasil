@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="PODER DO ESCORPIÃO — arte editorial FRIFAS BRASIL">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2a0a2e"/><stop offset="1" stop-color="#9d174d"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#f472b6" stop-opacity=".45"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1030" cy="170" r="420" fill="url(#glow)"/>
+<path d="M0 720 L520 0 H760 L240 720Z" fill="#ffffff" opacity=".05"/>
+<path d="M0 640 L1280 470 V720 H0Z" fill="#000000" opacity=".18"/>
+<ellipse cx="950" cy="430" rx="130" ry="85" fill="#f472b6"/><path d="M1050 380 q130-30 110-150 q-8-55-60-70" stroke="#f472b6" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M1100 160 l55-45 M1100 160 l-60-20" stroke="#ffd23f" stroke-width="20" stroke-linecap="round"/><path d="M860 480 l-90 60 M900 505 l-60 80 M1020 505 l60 80 M1060 480 l90 60 M840 400 l-110-25 M840 400 l-95 45" stroke="#f472b6" stroke-width="24" stroke-linecap="round" fill="none"/><circle cx="820" cy="375" r="42" fill="#ffd23f"/><circle cx="745" cy="445" r="36" fill="#ffd23f"/>
+<rect x="76" y="64" width="14" height="46" fill="#f472b6"/>
+<text x="106" y="98" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" letter-spacing="5">FRIFAS BRASIL</text>
+<rect x="76" y="150" width="296" height="48" rx="24" fill="#f472b6"/>
+<text x="224" y="183" text-anchor="middle" fill="#141414" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="2">PASSE BOOYAH</text>
+<text x="76" y="330" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">PODER DO</text><text x="76" y="430" fill="#f472b6" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">ESCORPIÃO</text>
+<text x="80" y="548" fill="#eef2ff" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600">O passe reportado de novembro</text>
+<rect x="78" y="576" width="200" height="10" rx="5" fill="#ffd23f"/>
+<text x="78" y="678" fill="#ffffff" opacity=".85" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">frifasbrasil.com.br · arte editorial</text>
+</svg>
