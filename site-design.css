@@ -206,3 +206,52 @@ footer{background:#090a0d}
   .newsCard:hover,.newsItem:hover,.eventFeature:hover,.upcomingCard:hover,.champCard:hover,.guideCard:hover{transform:none}
 }
 
+/* FRIFAS BRASIL — tema vivo 21/12/2026 (pedido do Cesar: cor anterior fechada/esquisita) */
+:root{
+  --bg:#10142e; --surface:#1a1f45; --surface2:#232a5c; --surface3:#2b3470;
+  --text:#f7f8ff; --muted:#c3c9e8; --accent:#ff7a1a; --accent-strong:#ff5e00;
+  --line:rgba(140,150,255,.30);
+  --frifas-gold:#ffd23f; --frifas-gold-light:#ffe27a; --frifas-border:rgba(255,210,63,.35);
+}
+body{background:radial-gradient(circle at 85% -10%,rgba(255,122,26,.22),transparent 34%),radial-gradient(circle at 8% 0%,rgba(34,211,238,.16),transparent 30%),linear-gradient(180deg,#141a3d 0%,#10142e 55%,#0d1026 100%)!important;color:var(--text)}
+::selection{background:rgba(255,122,26,.45);color:#fff}
+.siteHeader{background:rgba(16,20,46,.92)!important;border-bottom:2px solid rgba(255,210,63,.45)!important}
+.pageHero{background:linear-gradient(135deg,#1d2560 0%,#3b1d6e 55%,#7a2a12 130%)!important;border-bottom:2px solid rgba(255,210,63,.35)}
+.pageHero p{color:#dfe4ff}
+.newsCard,.newsItem,.compactNews,.eventFeature,.upcomingCard,.aboutCard{background:linear-gradient(155deg,#232a5c 0%,#171d47 100%)!important;border:1px solid rgba(140,150,255,.35)!important;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.newsCard:hover,.newsItem:hover,.compactNews:hover{border-color:#ff7a1a!important;box-shadow:0 18px 42px rgba(255,94,0,.28)}
+.newsContent p,.newsBody p{color:#ccd3f5}
+.newsContent small,.newsBody small,.tag,.eyebrow,.kicker{color:#ffd23f!important}
+.newsContent strong,.newsBody strong,.sectionTitle>a,.aboutGrid a{color:#ff9a3d!important}
+.primary,.btn.primary,.homeHeroPrimary{background:linear-gradient(135deg,#ffd23f 0%,#ff7a1a 100%)!important;color:#241100!important}
+.primary:hover,.btn.primary:hover,.homeHeroPrimary:hover{box-shadow:0 12px 30px rgba(255,122,26,.45)}
+.secondary,.btn.secondary{border-color:rgba(34,211,238,.55)}
+.secondary:hover,.btn.secondary:hover{border-color:#22d3ee;color:#7deffc}
+.aboutSection{background:linear-gradient(180deg,#171d47,#10142e)!important}
+footer{background:#0b0e24!important;border-top:2px solid rgba(255,210,63,.30)}
+.footerLinks a:hover{color:#ffd23f}
+.appSidebar{background:linear-gradient(180deg,#1d2560 0%,#12173c 100%)!important}
+.appSidebar .desktopNav a.active{color:#ffd23f;background:rgba(255,122,26,.18);border-color:rgba(255,210,63,.45)}
+.articleBody p{color:#e2e6ff}
+.articleBody a,.sourceLink{color:#7deffc}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:#ffd23f}
+
+/* FRIFAS BRASIL — tema de Natal 21/12/2026 (pedido do Cesar: site como um Natal mesmo) */
+:root{--natal-red:#e63946;--natal-red-dark:#b91c2e;--natal-green:#1e9e5a;--natal-pine:#0f5132;--natal-gold:#ffd23f;--natal-snow:#ffffff}
+body{background:radial-gradient(circle at 85% -10%,rgba(230,57,70,.20),transparent 34%),radial-gradient(circle at 8% 0%,rgba(30,158,90,.18),transparent 30%),radial-gradient(circle at 50% 0%,rgba(255,210,63,.10),transparent 42%),linear-gradient(180deg,#101736 0%,#0e1230 55%,#0a0e26 100%)!important}
+.siteHeader{background:rgba(13,17,42,.94)!important;border-bottom:3px solid transparent!important;border-image:repeating-linear-gradient(90deg,var(--natal-red) 0 26px,var(--natal-gold) 26px 52px,var(--natal-green) 52px 78px,#fff 78px 104px) 1!important}
+.pageHero{background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.20) 0 2px,transparent 3px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 64% 78%,rgba(255,255,255,.14) 0 2px,transparent 3px),radial-gradient(circle at 30% 84%,rgba(255,255,255,.12) 0 2px,transparent 3px),linear-gradient(135deg,#14205c 0%,#3b1d6e 48%,#7a1220 100%)!important;border-bottom:3px solid var(--natal-gold)}
+.pageHero .kicker,.pageHero .eyebrow{color:var(--natal-gold)!important}
+.newsCard,.newsItem,.compactNews,.eventFeature,.upcomingCard,.aboutCard{border:1px solid rgba(255,210,63,.38)!important}
+.newsCard:hover,.newsItem:hover,.compactNews:hover{border-color:var(--natal-red)!important;box-shadow:0 18px 42px rgba(230,57,70,.30)}
+.newsContent small,.newsBody small,.tag,.eyebrow,.kicker{color:var(--natal-gold)!important}
+.newsContent strong,.newsBody strong,.sectionTitle>a,.aboutGrid a{color:#ff8f9a!important}
+.primary,.btn.primary,.homeHeroPrimary{background:linear-gradient(135deg,var(--natal-red) 0%,var(--natal-red-dark) 55%,#7a1220 100%)!important;color:#fff!important;border:1px solid rgba(255,210,63,.65)!important}
+.primary:hover,.btn.primary:hover,.homeHeroPrimary:hover{box-shadow:0 12px 30px rgba(230,57,70,.50)}
+.secondary,.btn.secondary{border-color:rgba(30,158,90,.70)!important}
+.secondary:hover,.btn.secondary:hover{border-color:var(--natal-green)!important;color:#7be8ab!important}
+footer{background:#0a0e26!important;border-top:3px solid transparent;border-image:repeating-linear-gradient(90deg,var(--natal-green) 0 26px,var(--natal-gold) 26px 52px,var(--natal-red) 52px 78px,#fff 78px 104px) 1}
+.footerLinks a:hover{color:var(--natal-gold)}
+.appSidebar{background:linear-gradient(180deg,#14205c 0%,#0d2b1d 130%)!important}
+.appSidebar .desktopNav a.active{color:var(--natal-gold);background:rgba(230,57,70,.20);border-color:rgba(255,210,63,.50)}
+::selection{background:rgba(230,57,70,.55);color:#fff}
