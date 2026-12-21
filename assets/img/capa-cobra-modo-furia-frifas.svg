@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="COBRA: MODO FÚRIA — arte editorial FRIFAS BRASIL">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a2e05"/><stop offset="1" stop-color="#3f6212"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#a3e635" stop-opacity=".45"/><stop offset="1" stop-color="#a3e635" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1030" cy="170" r="420" fill="url(#glow)"/>
+<path d="M0 720 L520 0 H760 L240 720Z" fill="#ffffff" opacity=".05"/>
+<path d="M0 640 L1280 470 V720 H0Z" fill="#000000" opacity=".18"/>
+<path d="M800 540 q220 60 300-40 q75-95-40-140 q-110-42-90-130 q15-70 105-75" stroke="#a3e635" stroke-width="58" fill="none" stroke-linecap="round"/><circle cx="1085" cy="155" r="48" fill="#a3e635"/><circle cx="1070" cy="142" r="9" fill="#111"/><path d="M1128 160 h55 M1183 160 l28-22 M1183 160 l28 22" stroke="#fde047" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="76" y="64" width="14" height="46" fill="#a3e635"/>
+<text x="106" y="98" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" letter-spacing="5">FRIFAS BRASIL</text>
+<rect x="76" y="150" width="254" height="48" rx="24" fill="#a3e635"/>
+<text x="203" y="183" text-anchor="middle" fill="#141414" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="2">LOJA PRIME</text>
+<text x="76" y="330" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">COBRA:</text><text x="76" y="430" fill="#a3e635" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">MODO FÚRIA</text>
+<text x="80" y="548" fill="#eef2ff" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600">Conjunto de outubro na Loja Prime</text>
+<rect x="78" y="576" width="200" height="10" rx="5" fill="#fde047"/>
+<text x="78" y="678" fill="#ffffff" opacity=".85" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">frifasbrasil.com.br · arte editorial</text>
+</svg>

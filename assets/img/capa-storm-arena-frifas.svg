@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="STORM ARENA — arte editorial FRIFAS BRASIL">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#082f49"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1030" cy="170" r="420" fill="url(#glow)"/>
+<path d="M0 720 L520 0 H760 L240 720Z" fill="#ffffff" opacity=".05"/>
+<path d="M0 640 L1280 470 V720 H0Z" fill="#000000" opacity=".18"/>
+<path d="M1010 120 L860 400 h105 L920 600 L1120 320 H1010Z" fill="#fb923c"/><path d="M730 250 q60-90 170-70 q40-70 140-45 q95 22 105 105 q75 15 60 85 q-12 60-95 60 H790 q-85 0-95-70 q-8-50 35-65Z" fill="#e2e8f0" opacity=".92"/>
+<rect x="76" y="64" width="14" height="46" fill="#38bdf8"/>
+<text x="106" y="98" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" letter-spacing="5">FRIFAS BRASIL</text>
+<rect x="76" y="150" width="233" height="48" rx="24" fill="#38bdf8"/>
+<text x="192" y="183" text-anchor="middle" fill="#141414" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="2">FFWS 2026</text>
+<text x="76" y="330" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">STORM</text><text x="76" y="430" fill="#38bdf8" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">ARENA</text>
+<text x="80" y="548" fill="#eef2ff" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600">Novidades e calendário do mundial</text>
+<rect x="78" y="576" width="200" height="10" rx="5" fill="#fb923c"/>
+<text x="78" y="678" fill="#ffffff" opacity=".85" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">frifasbrasil.com.br · arte editorial</text>
+</svg>

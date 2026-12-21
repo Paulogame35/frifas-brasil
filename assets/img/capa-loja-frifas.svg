@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="LOJA &amp; ITENS — FRIFAS BRASIL"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090b12"/><stop offset="1" stop-color="#151a28"/></linearGradient><radialGradient id="r"><stop stop-color="#ff8a3d" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient></defs><rect width="1280" height="720" fill="url(#g)"/><circle cx="1020" cy="180" r="430" fill="url(#r)"/><path d="M0 570 L1280 250 V720 H0Z" fill="#ff8a3d" opacity=".08"/><path d="M0 625 L1280 355" stroke="#ff8a3d" stroke-width="3" opacity=".55"/><text x="78" y="105" fill="#ff8a3d" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="6">FRIFAS BRASIL</text><text x="78" y="350" fill="#fff" font-family="Arial,sans-serif" font-size="82" font-weight="900">LOJA &amp; ITENS</text><text x="82" y="410" fill="#cbd0da" font-family="Arial,sans-serif" font-size="30">Novidades e rotações</text><rect x="78" y="470" width="170" height="8" rx="4" fill="#ff8a3d"/><text x="78" y="650" fill="#7f8795" font-family="Arial,sans-serif" font-size="20">frifasbrasil.com.br</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="LOJA E ITENS — arte editorial FRIFAS BRASIL">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2e1065"/><stop offset="1" stop-color="#9d174d"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#e879f9" stop-opacity=".45"/><stop offset="1" stop-color="#e879f9" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1030" cy="170" r="420" fill="url(#glow)"/>
+<path d="M0 720 L520 0 H760 L240 720Z" fill="#ffffff" opacity=".05"/>
+<path d="M0 640 L1280 470 V720 H0Z" fill="#000000" opacity=".18"/>
+<path d="M790 470 L830 250 L940 380 L980 210 L1030 380 L1130 250 L1170 470Z" fill="#e879f9" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="790" y="470" width="380" height="52" rx="14" fill="#ffd23f"/><circle cx="880" cy="420" r="17" fill="#fff"/><circle cx="980" cy="400" r="20" fill="#fff"/><circle cx="1080" cy="420" r="17" fill="#fff"/>
+<rect x="76" y="64" width="14" height="46" fill="#e879f9"/>
+<text x="106" y="98" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" letter-spacing="5">FRIFAS BRASIL</text>
+<rect x="76" y="150" width="190" height="48" rx="24" fill="#e879f9"/>
+<text x="171" y="183" text-anchor="middle" fill="#141414" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="2">LOJA</text>
+<text x="76" y="330" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">LOJA E</text><text x="76" y="430" fill="#e879f9" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">ITENS</text>
+<text x="80" y="548" fill="#eef2ff" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600">Skins, conjuntos e rotações</text>
+<rect x="78" y="576" width="200" height="10" rx="5" fill="#ffd23f"/>
+<text x="78" y="678" fill="#ffffff" opacity=".85" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">frifasbrasil.com.br · arte editorial</text>
+</svg>

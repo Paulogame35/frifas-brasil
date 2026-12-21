@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="MELHOR JOGO MOBILE — arte editorial FRIFAS BRASIL">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2a1a05"/><stop offset="1" stop-color="#92400e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffd23f" stop-opacity=".45"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1030" cy="170" r="420" fill="url(#glow)"/>
+<path d="M0 720 L520 0 H760 L240 720Z" fill="#ffffff" opacity=".05"/>
+<path d="M0 640 L1280 470 V720 H0Z" fill="#000000" opacity=".18"/>
+<path d="M860 170 h220 v70 q0 120-110 140 q-110-20-110-140Z" fill="#ffd23f"/><path d="M860 200 q-90 0-70 70 q15 55 95 45 M1080 200 q90 0 70 70 q-15 55-95 45" stroke="#ffd23f" stroke-width="26" fill="none"/><rect x="945" y="385" width="50" height="70" fill="#f59e0b"/><rect x="880" y="455" width="180" height="34" rx="10" fill="#ffd23f"/><path d="M970 230 l18 38 42 5-31 29 8 42-37-21-37 21 8-42-31-29 42-5Z" fill="#fff7d6"/>
+<rect x="76" y="64" width="14" height="46" fill="#ffd23f"/>
+<text x="106" y="98" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="900" letter-spacing="5">FRIFAS BRASIL</text>
+<rect x="76" y="150" width="190" height="48" rx="24" fill="#ffd23f"/>
+<text x="171" y="183" text-anchor="middle" fill="#141414" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="2">PRÊMIO</text>
+<text x="76" y="330" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">MELHOR JOGO</text><text x="76" y="430" fill="#ffd23f" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="1">MOBILE</text>
+<text x="80" y="548" fill="#eef2ff" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600">Free Fire vence no GamingonPhone 2026</text>
+<rect x="78" y="576" width="200" height="10" rx="5" fill="#f59e0b"/>
+<text x="78" y="678" fill="#ffffff" opacity=".85" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">frifasbrasil.com.br · arte editorial</text>
+</svg>
