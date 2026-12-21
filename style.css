@@ -1,12 +1,8 @@
 :root{--bg:#090a0c;--surface:#111318;--surface2:#15181d;--text:#f4f5f7;--muted:#9ba1aa;--accent:#ffb000;--line:#272b31;--content:1240px;--radius:14px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}.container{width:min(var(--content),calc(100% - 40px));margin:auto}.siteHeader{height:72px;position:sticky;top:0;z-index:50;background:#090a0cf2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.headerInner{width:min(var(--content),calc(100% - 40px));height:100%;margin:auto;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:baseline;gap:7px;white-space:nowrap;font-weight:900}.brand b{color:var(--accent);font-size:21px}.brand span{font-size:14px;letter-spacing:2px}#menuBtn{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:26px}nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:13px;font-weight:800}nav a{padding:26px 0 23px;color:#d4d7dc;position:relative}nav a:hover,nav a.active{color:#fff}nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}.eyebrow{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:2px}.btn{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:0 19px;border-radius:9px;font-weight:900}.primary{background:var(--accent);color:#111}.secondary{border:1px solid #3b3f46}.primary:hover{box-shadow:0 10px 30px #ffb00020}.secondary:hover{border-color:var(--accent);color:var(--accent)}.newsContent small{color:var(--muted);font-size:11px}.newsContent strong,.aboutGrid a,.sectionTitle>a{color:var(--accent)}.section,.aboutSection{padding:78px 0}.sectionTitle{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.sectionTitle h2,.aboutGrid h2{font-size:clamp(34px,4.5vw,52px);line-height:1.05;letter-spacing:-2px;margin:8px 0 0}.sectionTitle>a{font-weight:900}.contentGrid{display:grid;grid-template-columns:1.55fr .75fr;gap:16px}.newsCard{display:grid;grid-template-columns:280px 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);transition:.2s}.newsCard:hover{border-color:#ffb00055}.newsVisual{min-height:260px;background:linear-gradient(145deg,#1d170e,#0c0e11);display:grid;place-content:center;text-align:center}.newsVisual b{color:var(--accent);font-size:40px;letter-spacing:-2px}.newsVisual span{font-size:11px;font-weight:900;letter-spacing:3px}.newsContent{padding:30px;display:flex;flex-direction:column;justify-content:center}.newsContent h3{font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0}.newsContent p,.aboutGrid p{color:var(--muted);line-height:1.7}.aboutSection{border-top:1px solid var(--line);background:#0c0d10}.aboutGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:end}.aboutGrid p{font-size:18px;margin-top:0}.aboutGrid a{font-weight:900}.pageHero{padding:84px 0 58px;border-bottom:1px solid var(--line);background:#0c0d10}.pageHeroInner{width:min(var(--content),calc(100% - 40px));margin:auto}.pageHero h1{font-size:clamp(52px,7vw,84px);line-height:.95;letter-spacing:-4px;margin:12px 0 18px}.pageHero p{max-width:720px;color:#b7bcc4;font-size:18px;line-height:1.65}.statusDot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:7px;box-shadow:0 0 14px #ffb00060}.newsList{width:min(var(--content),100%);margin:auto}.newsItem{display:grid;grid-template-columns:280px 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}.newsThumb{min-height:210px;background:linear-gradient(145deg,#1b160d,#0b0d10);display:grid;place-content:center;text-align:center}.newsThumb b{font-size:38px;color:var(--accent);letter-spacing:-2px}.newsThumb span{font-size:10px;font-weight:900;letter-spacing:3px}.newsBody{padding:26px}.newsBody small{color:var(--accent);font-weight:900}.newsBody h2{font-size:clamp(28px,3vw,38px);letter-spacing:-1.5px;margin:10px 0}.newsBody p{color:var(--muted)}.newsBody strong{color:var(--accent)}.article{max-width:980px;margin:auto;padding:64px 20px 90px}.articleHead{max-width:800px;margin:auto}.back{display:inline-block;color:var(--muted);margin-bottom:26px}.tag{display:inline-block;padding:7px 9px;background:#2a210e;color:var(--accent);font-size:10px;font-weight:900}.articleHead h1{font-size:clamp(44px,6.5vw,72px);line-height:.96;letter-spacing:-3px;margin:16px 0}.lead{font-size:19px;line-height:1.65;color:#c5c9cf}.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:22px 0 34px}.articleCover{min-height:380px;margin-bottom:42px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#17140e,#0b0d10);display:grid;place-content:center;text-align:center}.articleCover b{color:var(--accent);font-size:clamp(44px,7vw,76px);letter-spacing:-3px}.articleCover span{display:block;font-size:14px;font-weight:900;letter-spacing:5px}.articleBody{max-width:740px;margin:auto}.articleBody p{font-size:18px;line-height:1.8;color:#c6cad0}.articleBody h2{font-size:30px;letter-spacing:-1px;margin-top:40px}.share{border-top:1px solid var(--line);padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.share button{border:0;border-radius:8px;background:var(--accent);color:#111;padding:12px 16px;font-weight:900}footer{border-top:1px solid var(--line);padding:42px 0}.footerInner{width:min(var(--content),calc(100% - 40px));margin:auto}.footerTop{display:flex;align-items:center;justify-content:space-between;gap:20px}.footerLinks{display:flex;gap:18px;font-size:13px;color:#c9cdd2}.footerInner p{max-width:760px;color:var(--muted);font-size:12px;line-height:1.7}.footerInner small{color:#6d737c}.reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}.reveal.visible{opacity:1;transform:none}@media(max-width:980px){nav{gap:13px;font-size:11px}.contentGrid,.aboutGrid{grid-template-columns:1fr}}@media(max-width:760px){.siteHeader{height:68px}.headerInner{width:100%;padding:0 18px}.brand b{font-size:19px}.brand span{font-size:12px}#menuBtn{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#0b0d10;border-bottom:1px solid var(--line);padding:10px 20px 18px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 20px 40px #000a}nav.open{display:flex}nav a{padding:13px 4px;border-bottom:1px solid #1f2328;font-size:14px}nav a.active:after{display:none}nav a.active{color:var(--accent)}.container{width:calc(100% - 36px)}.section,.aboutSection{padding:60px 0}.sectionTitle{align-items:flex-start;flex-direction:column}.sectionTitle h2,.aboutGrid h2{font-size:40px}.contentGrid{grid-template-columns:1fr}.newsCard,.newsItem{grid-template-columns:1fr}.newsVisual,.newsThumb{min-height:180px}.newsContent,.newsBody{padding:22px}.pageHero{padding:66px 0 46px}.pageHero h1{font-size:clamp(48px,14vw,66px);letter-spacing:-3px}.pageHero p{font-size:17px}.article{padding:44px 18px 70px}.articleCover{min-height:260px}.share{align-items:flex-start;flex-direction:column}.footerTop{align-items:flex-start;flex-direction:column}.footerLinks{flex-wrap:wrap}.reveal{transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1!important;transform:none!important;transition:none!important}}
 /* Home navigation cleanup: header is the single primary menu */
 
-
 .section:first-of-type{padding-top:72px}
 .footerTop{justify-content:flex-start}
-@media(max-width:760px){
-  
-}
 
 .newsList{display:grid;gap:14px}
 .sourceLink{color:var(--accent);font-weight:900}
@@ -120,22 +116,6 @@
 @media(max-width:900px){.guideGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.guideGrid{grid-template-columns:1fr}}
 
-
-/* Community */
-.communityIntro{width:min(var(--content),100%);margin:0 auto 26px}
-.communityIntro h2{max-width:850px;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-1.8px;margin:10px 0}
-.communityIntro p{max-width:760px;color:var(--muted);line-height:1.7}
-.communityGrid{width:min(1000px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.communityCard{min-height:220px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);display:flex;flex-direction:column;transition:.2s}
-.communityCard:hover{border-color:#ffb00055;transform:translateY(-2px)}
-.communityCard span{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:1.4px}
-.communityCard h2{font-size:26px;line-height:1.1;letter-spacing:-1px;margin:12px 0 8px}
-.communityCard p{color:var(--muted);line-height:1.65;margin:0 0 20px}
-.communityCard strong{color:var(--accent);margin-top:auto}
-
-@media(max-width:700px){.communityGrid{grid-template-columns:1fr;width:calc(100% - 32px)}}
-
-
 /* Featured article on the home page */
 .heroFeatured{padding:34px 0 24px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0c0d10,#090a0c)}
 .featuredCard{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);min-height:430px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);transition:.2s}
@@ -228,73 +208,15 @@
 
 /* FRIFAS Chat Global — 01/10/2026 */
 .globalChat{width:min(900px,calc(100% - 40px));margin:auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
-.chatTop{min-height:70px;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0d0f12}.chatTop>div{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:9px}.chatTop b{font-size:17px}.chatTop small{grid-column:2;color:var(--muted)}.chatLiveDot{width:9px;height:9px;border-radius:50%;background:#42d67d;box-shadow:0 0 0 4px #42d67d18}.chatProfileLink{color:var(--accent);font-size:13px;font-weight:900}
-.chatMessages{height:min(58vh,560px);min-height:380px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:#090b0e}.chatEmpty{margin:auto;color:var(--muted);text-align:center}
-.chatMessage{display:flex;gap:11px;align-items:flex-start}.chatAvatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;overflow:hidden;background:#191c22;border:1px solid #30353d}.chatAvatar img,.chatAvatar span{width:100%;height:100%;display:grid;place-items:center;object-fit:cover;color:var(--accent);font-weight:900}.chatBubble{min-width:0;max-width:78%;padding:10px 13px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:#14171c}.chatBubble>div{display:flex;align-items:center;gap:9px}.chatBubble b{font-size:13px;color:#f5f6f7}.chatBubble time{font-size:10px;color:var(--muted)}.chatBubble p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#d8dbe0;line-height:1.45}
-.chatGuest{padding:18px 20px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}.chatGuest a{color:var(--accent);font-weight:900}.chatForm{padding:14px 16px;border-top:1px solid var(--line);background:#0d0f12}.chatComposer{display:flex;gap:10px}.chatComposer textarea{flex:1;min-width:0;resize:none;border:1px solid #343941;border-radius:11px;background:#090b0e;color:#f4f5f7;padding:12px 14px;font:inherit;outline:none}.chatComposer textarea:focus{border-color:var(--accent)}.chatComposer button{border:0;border-radius:10px;background:var(--accent);color:#111;font-weight:900;padding:0 20px;cursor:pointer}.chatComposer button:disabled{opacity:.55}.chatMeta{display:flex;justify-content:space-between;gap:12px;margin-top:7px;color:var(--muted);font-size:11px}.chatStatus{min-height:16px;margin:4px 0 0;color:#ff8888;font-size:11px}
-@media(max-width:620px){.globalChat{width:calc(100% - 24px);border-radius:14px}.chatMessages{height:55vh;min-height:330px;padding:14px}.chatBubble{max-width:86%}.chatTop{padding:14px}.chatForm{padding:12px}.chatComposer button{padding:0 14px}.chatProfileLink{font-size:12px}}
+@media(max-width:620px){.globalChat{width:calc(100% - 24px);border-radius:14px}}
 
 /* Chat Global — experiência de mensageiro */
 .globalChat{max-width:760px;margin:0 auto;overflow:hidden}
-.chatMessages{height:min(62vh,620px);min-height:420px;overflow-y:auto;padding:18px 14px}
-.chatMessage{display:flex;align-items:flex-end;gap:8px;margin:9px 0}
-.chatMessage .chatBubble{max-width:76%;border-radius:16px 16px 16px 5px;padding:9px 12px}
-.chatMessage.chatMine{flex-direction:row-reverse}
-.chatMessage.chatMine .chatBubble{border-radius:16px 16px 5px 16px}
-.chatMessage.chatMine .chatAvatar{display:none}
-.chatBubble p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.chatBubble time{margin-left:7px;font-size:10px;opacity:.65}
-.chatDelete{margin-top:6px;padding:0;border:0;background:transparent;font:inherit;font-size:11px;cursor:pointer;opacity:.7}
-.chatForm{position:sticky;bottom:0;padding:10px}
-.chatComposer{display:flex;align-items:flex-end;gap:8px}
-.chatComposer textarea{min-height:44px;max-height:110px;resize:none;border-radius:22px;padding:11px 14px}
-.chatComposer button{min-width:72px;height:44px;border-radius:22px}
-@media(max-width:700px){.globalChat{border-radius:0}.chatMessages{height:58vh;min-height:360px;padding:12px 9px}.chatMessage .chatBubble{max-width:84%}.chatTop{position:sticky;top:0;z-index:2}}
-
-/* Chat Global — refinamento mobile */
-.chatTop{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:10px 14px}
-.chatTop>div{display:flex;align-items:center;gap:9px}
-.chatTitle{display:flex;flex-direction:column;gap:1px}
-.chatTitle small{display:block;font-size:11px;opacity:.72}
-.chatProfileLink{white-space:nowrap}
-.chatComposer{padding:2px}
-.chatComposer textarea{flex:1;margin:0}
-.chatComposer #chatSend{flex:0 0 44px;min-width:44px;width:44px;padding:0;font-size:20px;line-height:1}
-.chatMeta{padding:4px 8px 0}
+@media(max-width:700px){.globalChat{border-radius:0}}
 @media(max-width:700px){
   .section:has(.globalChat){padding-left:0;padding-right:0}
   .globalChat{width:100%;max-width:none}
-  .chatTop{min-height:56px;padding:8px 12px}
-  .chatMessages{height:calc(100dvh - 300px);min-height:390px}
-  .chatForm{padding:8px 9px 10px}
-  .chatProfileLink{font-size:12px}
 }
-
-/* Menu de ações da mensagem */
-.chatBubble{position:relative}
-.chatMenu{position:absolute;top:4px;right:5px;z-index:3}
-.chatMine .chatMenu{right:auto;left:5px}
-.chatMenu summary{list-style:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;cursor:pointer;font-size:19px;line-height:1;opacity:.62;user-select:none}
-.chatMenu summary::-webkit-details-marker{display:none}
-.chatMenu summary:hover{opacity:1}
-.chatMenu>div{position:absolute;right:0;top:28px;min-width:105px;padding:5px;border-radius:9px;z-index:5}
-.chatMine .chatMenu>div{right:auto;left:0}
-.chatMenu .chatDelete{display:block;width:100%;margin:0;padding:8px 10px;text-align:left;border-radius:7px;opacity:1}
-
-.chatOwnerBadge{display:inline-flex;align-items:center;margin-left:6px;padding:2px 6px;border:1px solid currentColor;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:.04em;vertical-align:middle}
-
-/* Correção do menu de ações das mensagens */
-.chatBubble{padding-right:38px}
-.chatMine .chatBubble{padding-left:38px;padding-right:12px}
-.chatMenu{top:5px;right:7px}
-.chatMine .chatMenu{right:auto;left:7px}
-.chatMenu summary{background:transparent;color:inherit}
-.chatMenu[open] summary{background:rgba(255,255,255,.08);opacity:1}
-.chatMenu>div{top:30px;right:0;min-width:118px;padding:5px;background:#1b1f25;border:1px solid #343a44;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.38);overflow:hidden}
-.chatMine .chatMenu>div{right:auto;left:0}
-.chatMenu .chatDelete{margin:0!important;padding:9px 11px!important;border:0!important;background:transparent!important;color:#ff7373!important;font-size:12px!important;font-weight:700;white-space:nowrap;cursor:pointer}
-.chatMenu .chatDelete:hover{background:rgba(255,255,255,.06)!important}
-
 
 /* Home: acabamento visual dos destaques e cards — sem alterações estruturais */
 .heroFeatured .featuredCard{
@@ -346,7 +268,6 @@
   }
 }
 
-
 /* Home: hierarquia editorial da seção Últimas novidades */
 .homeLatest{
   padding-top:64px;
@@ -393,7 +314,6 @@
   .homeLatest{padding-top:52px}
   .homeLatest .sectionTitle{margin-bottom:24px;padding-bottom:15px}
 }
-
 
 /* Header global: acabamento visual premium — estrutura e comportamento preservados */
 .siteHeader{
@@ -489,7 +409,6 @@
   }
 }
 
-
 /* Imagens editoriais: preservar armas, personagens e textos das artes completas. */
 .newsThumb.imageThumb img,.newsVisual.imageVisual img,.featuredImage img{
   object-fit:contain!important;object-position:center;background:#17191f;
@@ -506,67 +425,10 @@ img[src*="arma-"][src$="-oficial.png"]{object-fit:contain!important;background:#
 
 .newsThumb.imageThumb img[src$="tema-nove-caudas.png"],.newsVisual.imageVisual img[src$="tema-nove-caudas.png"]{object-fit:scale-down!important}
 .articleMedia img[src$="tema-nove-caudas.png"]{height:220px;object-fit:scale-down;background:#17191f}
-
-
-/* Chat Global 2026 — interface limpa, focada em conversa */
-.chatPage{background:radial-gradient(circle at 50% 0,rgba(255,176,0,.055),transparent 28%),var(--bg)}
-.chatStage{min-height:calc(100dvh - 72px);padding:32px 20px 46px;display:grid;place-items:start center}
 .globalChat{width:min(920px,100%);max-width:920px;height:min(780px,calc(100dvh - 150px));min-height:560px;margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:#101217;box-shadow:0 24px 80px rgba(0,0,0,.36);overflow:hidden}
-.chatTop{min-height:72px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(17,19,24,.94);backdrop-filter:blur(14px)}
-.chatChannel{display:flex!important;align-items:center!important;gap:12px!important}
-.chatHash{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:rgba(255,176,0,.1);border:1px solid rgba(255,176,0,.2);color:var(--accent);font-size:24px;font-weight:900}
-.chatTitle b{font-size:16px;letter-spacing:-.2px}
-.chatTitle small{display:flex;align-items:center;gap:6px;color:#8f96a1;opacity:1}
-.chatLiveDot{width:7px;height:7px;border-radius:50%;background:#46d17a;box-shadow:0 0 10px rgba(70,209,122,.35)}
-.chatProfileLink{padding:8px 11px;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#c9cdd3;font-size:12px;font-weight:800;transition:.2s}
-.chatProfileLink:hover{border-color:rgba(255,176,0,.35);color:var(--accent);background:rgba(255,176,0,.05)}
-.chatMessages{height:auto;min-height:0;padding:20px 18px 28px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#343943 transparent;background:linear-gradient(180deg,#0e1014,#0c0e12)}
-.chatMessage{align-items:flex-start;gap:11px;margin:0;padding:8px 7px;border-radius:10px}
-.chatMessage:hover{background:rgba(255,255,255,.025)}
-.chatMessage.chatMine{flex-direction:row}
-.chatMessage.chatMine .chatAvatar{display:grid}
-.chatAvatar{flex:0 0 38px;width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#242831;border:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:900;color:var(--accent)}
-.chatAvatar img{width:100%;height:100%;object-fit:cover}
-.chatMessage .chatBubble,.chatMessage.chatMine .chatBubble{max-width:min(720px,calc(100% - 52px));padding:0 34px 0 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#e7e9ed}
-.chatMessage.chatMine .chatBubble{padding-left:0;padding-right:34px}
-.chatBubble>div:first-child{min-height:20px;display:flex;align-items:baseline;gap:7px}
-.chatBubble b{font-size:13px;color:#f5f6f8}
-.chatBubble time{margin:0;color:#717985;font-size:10px;opacity:1}
-.chatBubble p{margin:2px 0 0;font-size:14px;line-height:1.5;color:#d7dae0}
-.chatOwnerBadge{margin-left:1px;padding:1px 5px;border:1px solid rgba(255,176,0,.28);background:rgba(255,176,0,.06);color:var(--accent);font-size:8px}
-.chatMenu{top:-2px;right:0}.chatMine .chatMenu{left:auto;right:0}
-.chatMenu summary{width:28px;height:28px;font-size:18px}
-.chatMenu>div,.chatMine .chatMenu>div{left:auto;right:0}
-.chatEmpty{margin:auto;color:#747c87;text-align:center;font-size:13px}
-.chatGuest{padding:18px;border-top:1px solid rgba(255,255,255,.08);background:#111318;color:#9da3ad;text-align:center;font-size:13px}
-.chatGuest a{color:var(--accent);font-weight:900}
-.chatForm{position:relative;bottom:auto;padding:12px 14px 14px;border-top:1px solid rgba(255,255,255,.08);background:#111318}
-.chatComposer{gap:9px;padding:4px 4px 4px 14px;border:1px solid #30353e;border-radius:14px;background:#191c22;transition:border-color .2s,box-shadow .2s}
-.chatComposer:focus-within{border-color:rgba(255,176,0,.48);box-shadow:0 0 0 3px rgba(255,176,0,.06)}
-.chatComposer textarea{min-height:42px;max-height:112px;padding:10px 0;border:0!important;outline:0!important;background:transparent!important;color:#f0f1f3;border-radius:0;font:14px/1.5 Arial,Helvetica,sans-serif}
-.chatComposer textarea::placeholder{color:#747b85}
-.chatComposer #chatSend{flex:0 0 42px;width:42px;height:42px;min-width:42px;border:0;border-radius:11px;background:var(--accent);color:#111;font-size:18px;font-weight:900;cursor:pointer;transition:transform .15s,filter .15s}
-.chatComposer #chatSend:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.chatComposer #chatSend:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.chatMeta{display:flex;justify-content:space-between;gap:12px;padding:7px 3px 0;color:#777f8a;font-size:10px}
-.chatHint{padding:2px 3px 0;color:#5f6670;font-size:10px}
-.chatStatus{min-height:0;margin:4px 3px 0;color:#d7a23d;font-size:11px}
 @media(max-width:700px){
- .chatStage{padding:0;display:block}
  .globalChat{width:100%;height:calc(100dvh - 68px);min-height:0;border:0;border-radius:0;box-shadow:none}
- .chatTop{min-height:60px;padding:9px 12px}
- .chatHash{width:34px;height:34px;border-radius:9px;font-size:21px}
- .chatMessages{height:auto;min-height:0;padding:14px 8px 20px}
- .chatMessage{gap:9px;padding:7px 5px}
- .chatAvatar{flex-basis:34px;width:34px;height:34px}
- .chatMessage .chatBubble,.chatMessage.chatMine .chatBubble{max-width:calc(100% - 43px)}
- .chatBubble p{font-size:14px}
- .chatForm{padding:9px 9px calc(9px + env(safe-area-inset-bottom))}
- .chatHint{display:none}
- .chatProfileLink{padding:7px 9px}
 }
-
-
 
 /* Campeonatos 2026 — painel dinâmico */
 .champPage{background:radial-gradient(circle at 70% 12%,rgba(255,176,0,.07),transparent 26%),var(--bg)}
@@ -590,8 +452,6 @@ nav{gap:7px}nav a{padding:10px 11px;border-radius:8px;color:#bfc4cc;transition:b
 .article{padding-top:54px}.articleHead h1{letter-spacing:-2.5px}.articleBody p{color:#c9cdd3}.articleMedia{box-shadow:0 16px 45px rgba(0,0,0,.12)}
 @media(max-width:980px){.homeEditorial .contentGrid{grid-template-columns:1fr}.homeEditorial .newsCard{grid-template-columns:250px minmax(0,1fr)}}
 @media(max-width:760px){.siteHeader{height:66px}.headerInner>.brand img{width:132px}nav{top:66px;padding:8px 14px 14px}nav a{padding:12px 8px;border-radius:7px}.heroFeatured{padding:22px 0 8px}.featuredImage{min-height:0}.featuredInfo{padding:23px!important}.homeEditorial{padding-top:46px}.homeEditorial .newsCard{grid-template-columns:1fr;min-height:0}.homeEditorial .newsVisual{aspect-ratio:16/9}.homeEditorial .newsVisual img{min-height:0}.homeEditorial .newsContent{padding:19px}.homeEditorial .newsContent h3{font-size:21px}.sectionIntro{font-size:13px}.sectionAction{margin-top:2px}}
-
-
 
 /* ESTABILIZAÇÃO E POLIMENTO 04/10/2026 */
 .reveal,.reveal.visible{opacity:1!important;transform:none!important;visibility:visible!important}
@@ -641,7 +501,6 @@ main,main section,.pageHero,.section,.newsList,.contentGrid,.newsItem,.newsCard,
 }
 @media(prefers-reduced-motion:reduce){.newsCard,.newsItem{transition:none!important;transform:none!important}}
 
-
 /* Estabilidade mobile e mídia — 07/10/2026 */
 html,body{min-height:100%;background:#090a0c}
 img{max-width:100%}
@@ -658,13 +517,11 @@ img{max-width:100%}
   .mobileMenu .mobileNav a{flex:0 0 auto}
 }
 
-
 /* Falha segura de mídia — mantém o card utilizável sem inventar/substituir a imagem editorial. */
 .imageLoadError{min-height:180px;background:linear-gradient(145deg,#17191f,#0b0d10);position:relative}
 .imageLoadError::after{content:"Imagem temporariamente indisponível";position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#9ba1aa;font-size:13px;font-weight:700}
 .mobileNav a.active{color:var(--accent)}
 .mobileNav a.active::after{display:none}
-
 
 /* FRIFAS BRASIL — identidade editorial 2026 */
 .frifasEditorialSeal{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:7px 10px;border:1px solid rgba(255,176,0,.28);border-radius:999px;background:rgba(255,176,0,.06);font-size:10px;letter-spacing:.08em}.frifasEditorialSeal span{font-weight:900;color:var(--accent)}.frifasEditorialSeal small{font-size:9px;font-weight:800;color:var(--muted)}
@@ -731,7 +588,6 @@ main{min-height:70vh}
  .homeEditorial .leadNews .newsContent{padding:21px}
  .homeEditorial .leadNews .newsContent h3{font-size:27px}
 }
-
 
 /* MENU MOBILE LATERAL — referência enviada pelo proprietário — 07/10/2026 */
 @media(max-width:760px){
@@ -829,32 +685,19 @@ main{min-height:70vh}
 .homeEditorial .leadNews .newsContent{padding:28px}
 .homeEditorial .newsContent h3{overflow-wrap:anywhere}
 .newsPeriod{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
-.newsFilters,.newsResults,.newsEmpty{width:min(1180px,calc(100% - 40px));margin:0 auto 22px}
-.newsFilters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:14px;align-items:end;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.newsFilters label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#c9cdd3}
-.newsFilters input,.newsFilters select,.newsFilters button{width:100%;min-height:46px;border:1px solid #3a404a;border-radius:8px;padding:10px 12px;background:#0b0d10;color:var(--text);font:inherit;font-size:14px}
-.newsFilters input{min-width:0}.newsFilters button{cursor:pointer;color:var(--accent)}
-.newsResults{font-size:13px;color:var(--muted)}
+.newsEmpty {width:min(1180px,calc(100% - 40px));margin:0 auto 22px}
 .newsEmpty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 .newsAgenda{padding-top:38px}.newsAgenda .sectionHead{padding-bottom:18px}
 .reveal{opacity:1;transform:none}
 [hidden]{display:none!important}
-.chatEmpty{max-width:460px;padding:28px 16px;color:#aab1bc;font-size:15px;line-height:1.7}
-.chatEmpty h2{color:var(--text);font-size:24px;margin:0 0 10px}
-.chatEmpty p{margin:0 0 12px}.chatEmpty a{color:var(--accent);text-decoration:underline}
-.globalChat.isEmpty{height:auto;min-height:0}.globalChat.isEmpty .chatMessages{min-height:280px;display:grid;place-items:center}
-.chatStage:has(.globalChat.isEmpty){min-height:0}
-@media(max-width:980px){.newsFilters{grid-template-columns:1fr 1fr}.newsFilters>div:first-child{grid-column:1/-1}}
+.globalChat.isEmpty{height:auto;min-height:0}
 @media(max-width:760px){
  .homeEditorial .newsCard,.homeEditorial .leadNews{grid-template-columns:1fr;min-height:0}
  .homeEditorial .newsVisual,.homeEditorial .leadNews .newsVisual{aspect-ratio:16/9;min-height:0;width:100%}
  .homeEditorial .leadNews .newsContent{padding:20px}
- .newsFilters{gap:12px;padding:16px}.newsFilters>button{grid-column:1/-1}
  .newsAgenda .sectionHead{width:calc(100% - 32px)}
- .globalChat.isEmpty{height:auto;min-height:0}.globalChat.isEmpty .chatMessages{min-height:260px}
- .chatStage:has(.globalChat.isEmpty){padding:18px 12px}.globalChat.isEmpty{border:1px solid var(--line);border-radius:14px}
+ .globalChat.isEmpty{height:auto;min-height:0}.globalChat.isEmpty{border:1px solid var(--line);border-radius:14px}
 }
-@media(max-width:380px){.newsFilters{grid-template-columns:1fr}.newsFilters>div{grid-column:1/-1}}
 
 .homeEditorial .newsContent{display:flex;flex-direction:column;justify-content:center}
 
@@ -872,17 +715,12 @@ main{scroll-margin-top:90px}img{max-width:100%}
 .relatedAll{display:inline-block;margin-top:20px;color:var(--accent);padding:10px 0}
 .newsVisual.imageVisual::after,.newsThumb.imageThumb::after,.frifasMediaBrand{display:none!important}
 .mobileMenu:not([open]) .mobileNav{display:none!important}
-@media(max-width:760px){.relatedGrid{grid-template-columns:1fr}.relatedGrid a{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}.relatedGrid span{font-size:14px;padding:12px}.relatedGrid img{height:auto}.articleHead h1{overflow-wrap:anywhere}.articleBody{min-width:0}.articleBody table{display:block;overflow-x:auto}.mobileNav a{min-height:44px}.newsFilters input{font-size:16px}}
+@media(max-width:760px){.relatedGrid{grid-template-columns:1fr}.relatedGrid a{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}.relatedGrid span{font-size:14px;padding:12px}.relatedGrid img{height:auto}.articleHead h1{overflow-wrap:anywhere}.articleBody{min-width:0}.articleBody table{display:block;overflow-x:auto}.mobileNav a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .eventPeriodNotice{display:block;max-width:100%;overflow-wrap:anywhere;margin:0 0 22px;padding:16px 20px;border:1px solid #6b5323;border-radius:10px;background:#211c12;color:#e9d6ae;font-size:14px;line-height:1.65}
 .eventPeriodNotice[data-state="ended"]{background:#20242b;border-color:#484f5b;color:#ccd1da}
-@media(max-width:760px){.champCountdown [data-countdown]{font-size:clamp(18px,5vw,32px);overflow-wrap:anywhere}.articleMedia img{height:auto}.article .relatedGrid{min-width:0}}
-
-/* Mensagens de conexão e períodos também nos cartões. */
-#chatConnection{padding:10px 16px;margin:0;overflow-wrap:anywhere}#chatRetry{margin:8px 16px;min-height:44px}.newsBody .eventPeriodNotice{display:block;margin:10px 0;padding:10px;font-size:13px}.chatBubble{min-width:0}.chatBubble p,.chatMeta,.sourceLink{overflow-wrap:anywhere}
-@media(max-width:760px){.newsFilters select,.chatComposer textarea{font-size:16px}.articleBody,.newsBody{overflow-wrap:anywhere}}
-
-
+@media(max-width:760px){.champCountdown [data-countdown]{font-size:clamp(18px,5vw,32px);overflow-wrap:anywhere}.articleMedia img{height:auto}.article .relatedGrid{min-width:0}}.newsBody .eventPeriodNotice{display:block;margin:10px 0;padding:10px;font-size:13px}.sourceLink {overflow-wrap:anywhere}
+@media(max-width:760px){.articleBody,.newsBody{overflow-wrap:anywhere}}
 
 /* FRIFAS BRASIL — ajuste focado em celulares, 14/10/2026.
    Todas as regras ficam limitadas a telas móveis; o layout desktop permanece intacto. */
@@ -901,13 +739,10 @@ main{scroll-margin-top:90px}img{max-width:100%}
   }
 
   .container,
-  .pageHeroInner,
-  .footerInner,
-  .newsList,
-  .newsFilters,
-  .newsResults,
-  .newsEmpty,
-  .communityGrid {
+.pageHeroInner,
+.footerInner,
+.newsList,
+.newsEmpty {
     min-width: 0;
     max-width: 100%;
   }
@@ -973,16 +808,15 @@ main{scroll-margin-top:90px}img{max-width:100%}
   }
 
   .newsCard,
-  .newsItem,
-  .compactNews,
-  .eventFeature,
-  .featuredCard,
-  .upcomingCard,
-  .tournamentHero,
-  .communityCard,
-  .guideCard,
-  .calendarCard,
-  .legalCard {
+.newsItem,
+.compactNews,
+.eventFeature,
+.featuredCard,
+.upcomingCard,
+.tournamentHero,
+.guideCard,
+.calendarCard,
+.legalCard {
     min-width: 0;
     max-width: 100%;
   }
@@ -1033,12 +867,10 @@ main{scroll-margin-top:90px}img{max-width:100%}
   }
 
   .btn,
-  .primary,
-  .secondary,
-  .legalButton,
-  .share button,
-  .newsFilters button,
-  #chatRetry {
+.primary,
+.secondary,
+.legalButton,
+.share button {
     min-height: 46px;
     touch-action: manipulation;
   }
@@ -1048,26 +880,6 @@ main{scroll-margin-top:90px}img{max-width:100%}
   textarea,
   button {
     max-width: 100%;
-  }
-
-  .newsFilters {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .newsFilters > div,
-  .newsFilters > div:first-child,
-  .newsFilters > button {
-    grid-column: 1 / -1;
-    min-width: 0;
-  }
-
-  .newsFilters input,
-  .newsFilters select,
-  .newsFilters button,
-  .chatComposer textarea {
-    width: 100%;
-    min-width: 0;
-    font-size: 16px;
   }
 
   .footerTop,
@@ -1102,23 +914,9 @@ main{scroll-margin-top:90px}img{max-width:100%}
     white-space: pre-wrap;
   }
 
-  .chatStage,
-  .globalChat,
-  .chatMessages,
-  .chatComposer,
-  .chatBubble {
+  .globalChat {
     min-width: 0;
     max-width: 100%;
-  }
-
-  .chatComposer {
-    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
-  }
-
-  .chatComposer textarea {
-    min-height: 48px;
-    max-height: 30dvh;
-    resize: vertical;
   }
 
   .mobileMenu .mobileNav a,
@@ -1130,12 +928,10 @@ main{scroll-margin-top:90px}img{max-width:100%}
 
 @media (max-width: 380px) {
   .container,
-  .pageHeroInner,
-  .footerInner,
-  .newsList,
-  .newsFilters,
-  .newsResults,
-  .newsEmpty {
+.pageHeroInner,
+.footerInner,
+.newsList,
+.newsEmpty {
     width: calc(100% - 24px);
   }
 
@@ -1199,7 +995,6 @@ main{scroll-margin-top:90px}img{max-width:100%}
   }
 }
 
-
 /* Ajustes de performance e estabilidade em telas móveis */
 img, picture, video, canvas, svg { max-width: 100%; }
 img { height: auto; }
@@ -1223,13 +1018,7 @@ img { height: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-
-
-
 .authorByline{margin:30px 0 22px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.authorByline strong{color:var(--text)}
-
-
-
 
 /* Menu mobile — painel compacto, organizado e acessível */
 @media (max-width: 760px) {
@@ -1369,7 +1158,6 @@ img { height: auto; }
     transition: none !important;
   }
 }
-
 
 /* FRIFAS BRASIL — acessibilidade, legibilidade e cartões editoriais */
 :root {
@@ -1533,7 +1321,6 @@ p { text-wrap: pretty; }
   .newsCard, .newsItem, .relatedGrid a { transition: none !important; }
 }
 
-
 /* 2026-10: estabilidade visual, leitura e desempenho em páginas longas */
 :root { color-scheme: dark; }
 img, video, iframe { max-width: 100%; }
@@ -1557,7 +1344,6 @@ button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity:
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-
 
 /* FRIFAS BRASIL: menu único responsivo, alinhado e sem links duplicados */
 .siteHeader{background:#111111;border-bottom:2px solid #ff4655;backdrop-filter:none}
@@ -1584,7 +1370,6 @@ button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity:
 .mobileNav a.navAuth{width:auto;align-self:flex-start;margin-top:12px;padding:9px 18px;border:1px solid #ff4655}
 }
 @media(prefers-reduced-motion:reduce){.mobileNav a.navAuth{transition:none}}
-
 
 /* Correção pós-revisão: garante menu visível no desktop e botão Entrar vermelho */
 @media (min-width: 761px) {
@@ -1756,7 +1541,6 @@ button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity:
  .siteHeader nav#nav:not(.mobileNav) a.navAuth{justify-content:center;margin-top:10px;padding:12px}
 }
 
-
 /* FIX MENU: mostrar somente a navegação adequada ao dispositivo. */
 @media(min-width:761px){
   .siteHeader .mobileMenu{display:none!important}
@@ -1774,7 +1558,6 @@ button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity:
   .siteHeader .mobileMenu>.mobileNav a{display:block;padding:13px 4px;border-bottom:1px solid #1f2328;font-size:14px;white-space:normal}
   .siteHeader .mobileMenu>.mobileNav a:last-child{border-bottom:0}
 }
-
 
 /* FRIFAS BRASIL — correção definitiva da navegação responsiva */
 .siteHeader{position:sticky;top:0;z-index:1000;overflow:visible!important}
@@ -1804,7 +1587,6 @@ button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity:
  .siteHeader .mobileMenu>.mobileNav{position:fixed;top:68px;right:14px;width:min(340px,calc(100vw - 28px))}
 }
 @media(prefers-reduced-motion:reduce){.siteHeader .mobileMenu,.siteHeader .mobileNav,.siteHeader .mobileNav a{transition:none!important}}
-
 
 /* Hotfix: menu deve abrir e exibir os links em telas móveis */
 @media screen and (max-width: 760px) {
@@ -1890,7 +1672,6 @@ button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity:
     white-space: nowrap !important;
   }
 }
-
 
 /* =========================================================
    FRIFAS BRASIL — camada de organização visual 2026
@@ -1999,7 +1780,6 @@ footer{background:#080a0d;border-top-color:#292e36}
   .homeEditorial .newsCard:hover .newsVisual img{transform:none}
 }
 
-
 /* =========================================================
    FRIFAS BRASIL — sistema visual compartilhado
    Camada final para harmonizar páginas públicas sem alterar
@@ -2024,16 +1804,13 @@ img{height:auto}
 button,input,select,textarea{font:inherit}
 button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--fb-accent);outline-offset:3px}
-:where(.section,.pageHero,.article,.chatStage,.champPage,.profileShell){min-width:0}
 :where(.pageHero,.aboutSection,.section){scroll-margin-top:88px}
 .pageHero{background:linear-gradient(135deg,rgba(255,176,0,.075),transparent 58%),#0d1015;border-bottom-color:var(--fb-border)}
 .pageHero p,.sectionIntro{color:var(--fb-muted)}
 :where(.sectionTitle h2,.sectionHead h2,.newsBody h2,.articleBody h2,.aboutGrid h2){text-wrap:balance}
-:where(.newsCard,.newsItem,.champCard,.globalChat,.chatMessages,.sourceNotice){border-color:var(--fb-border)}
 :where(.newsCard,.newsItem,.champCard){border-radius:var(--fb-radius)}
 :where(.newsCard,.newsItem,.champCard){box-shadow:0 8px 24px rgba(0,0,0,.12)}
 :where(.newsCard,.newsItem,.champCard):focus-within{border-color:rgba(255,176,0,.65)}
-:where(.btn,.share button,.chatForm button,.newsFilters button,.savedNewsTools button,.saveNewsButton){min-height:44px}
 :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea){max-width:100%;border-radius:10px}
 :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea):focus{border-color:var(--fb-accent)}
 :where(.footerInner,.pageHeroInner,.container){min-width:0}
@@ -2054,9 +1831,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .articleCover img{width:100%;height:100%;object-fit:cover}
   .share{align-items:stretch;flex-direction:column}
   .share button,.btn{max-width:100%}
-  .chatStage{width:calc(100% - 20px);min-width:0}
-  .chatForm,.chatComposer{min-width:0}
-  .chatComposer input,.chatComposer textarea{min-width:0}
 }
 @media(max-width:420px){
   .container,.pageHeroInner,.footerInner{width:calc(100% - 24px)}
@@ -2069,7 +1843,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-
 
 /* FRIFAS BRASIL — refinamento visual e acessibilidade (2026-10) */
 :root {
@@ -2143,7 +1916,6 @@ button, .btn, .sectionAction, .saveNewsButton {
   }
 }
 
-
 /* Acessibilidade e performance — preserva a paleta original FRIFAS BRASIL. */
 :focus-visible { outline: 3px solid var(--accent, #ffb000); outline-offset: 3px; }
 a, button, input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
@@ -2162,7 +1934,6 @@ img { height: auto; }
   .legalCard, .articleBody, .card, .newsCard { min-width: 0; overflow-wrap: anywhere; }
   input, select, textarea { max-width: 100%; }
 }
-
 
 /* Navegação alinhada à esquerda em computadores e celulares — 17/10/2026 */
 @media (min-width: 761px) {
@@ -2196,7 +1967,6 @@ img { height: auto; }
     margin-left: auto;
   }
 }
-
 
 /* FRIFAS BRASIL — tema violeta inspirado nas referências, aplicado globalmente */
 :root{--bg:#070610;--surface:#100d1b;--surface2:#171025;--text:#f7f3ff;--muted:#b6acc7;--accent:#d400ff;--line:#30213f;--content:1240px;--radius:16px}
@@ -2245,13 +2015,11 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 .frifasHeroBanner img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important}
 @media(max-width:760px){.frifasHeroBanner{margin-bottom:24px}.frifasHeroBanner img{height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}}
 
-
 /* Correção da arte principal das matérias: evita imagem gigante e mantém o layout responsivo. */
 .articleHeroArt{width:100%;max-width:980px;margin:0 auto 42px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
 .articleHeroArt img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:1200/630;object-fit:cover;object-position:center}
 .articleHeroArt figcaption{padding:10px 14px;color:var(--muted);font-size:12px;line-height:1.6;border-top:1px solid var(--line)}
 @media(max-width:760px){.articleHeroArt{margin-bottom:28px;border-radius:12px}.articleHeroArt img{aspect-ratio:16/9}}
-
 
 /* Correção mobile: cabeçalho fixo não pode deixar o conteúdo passar visualmente por trás. */
 .siteHeader {
@@ -2281,9 +2049,8 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
   }
 }
 
-
 /* FRIFAS BRASIL — revisão completa da página de notícias em telas pequenas (2026-10-19) */
-.newsFilters[hidden], .newsResults[hidden], .newsEmpty[hidden] { display:none !important; }
+.newsEmpty[hidden] { display:none !important; }
 .newsItemWrap[hidden], .newsItem[hidden] { display:none !important; }
 .newsItemWrap { min-width:0; }
 .newsItemWrap .newsItem { min-width:0; }
@@ -2294,10 +2061,6 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 .newsItem .newsBody p { line-height:1.7; }
 .newsAgenda { min-width:0; }
 .newsAgenda .sectionHead { width:min(1180px,calc(100% - 40px)); margin:0 auto; }
-.newsFilters label { display:block; margin-bottom:7px; color:var(--text); font-size:14px; font-weight:700; }
-.newsFilters input, .newsFilters select { width:100%; min-width:0; min-height:46px; padding:10px 12px; color:var(--text); background:var(--surface); border:1px solid var(--line); }
-.newsFilters button { min-height:46px; padding:10px 16px; border:1px solid var(--line); border-radius:10px; color:var(--text); background:var(--surface2); cursor:pointer; }
-.newsResults { color:var(--muted); font-size:14px; }
 .newsEmpty { color:var(--muted); }
 .saveNewsButton { max-width:100%; }
 .skipLink:focus { z-index:10001; }
@@ -2313,10 +2076,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
   .savedNewsTools { width:calc(100% - 28px); margin:0 auto 14px; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
   .savedNewsTools button { width:100%; min-height:46px; }
   #savedNewsHint { line-height:1.5; }
-  .newsFilters, .newsResults, .newsEmpty { width:calc(100% - 28px); margin:0 auto 16px; }
-  .newsFilters { grid-template-columns:minmax(0,1fr); gap:12px; padding:14px; }
-  .newsFilters > div:first-child { grid-column:auto; }
-  .newsFilters > button { grid-column:auto; width:100%; }
+  .newsEmpty { width:calc(100% - 28px); margin:0 auto 16px; }
   .newsList { width:calc(100% - 28px); padding:0; margin:0 auto; gap:14px; }
   .newsItemWrap { width:100%; margin:0 auto 14px; }
   .newsItem { width:100%; display:grid; grid-template-columns:minmax(0,1fr); }
@@ -2339,7 +2099,6 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
   .newsItem .newsBody { padding:15px; }
   .newsItem .newsBody h2 { font-size:22px; }
   .newsItem .newsBody p { font-size:14px; }
-  .newsFilters { padding:12px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .newsItem, .newsItemWrap, .saveNewsButton { transition:none !important; transform:none !important; }
@@ -2378,7 +2137,6 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 }
 @media(max-width:380px){.siteHeader .headerInner{width:calc(100% - 22px)}.siteHeader .brand img{width:112px}.siteHeader .mobileMenu>summary{width:44px;height:44px;min-width:44px;min-height:44px}.newsList{width:calc(100% - 22px)}.newsItem .newsBody{padding:15px}.newsItem .newsBody h2{font-size:22px}.newsItem .newsBody p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.newsItem,.newsItem .newsThumb img{transition:none!important}.newsItem:hover .newsThumb img{transform:none}}
-
 
 /* Navegação principal: menu completo no desktop e painel acessível em telas menores. */
 @media (min-width: 1001px) {
@@ -2435,9 +2193,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 /* Mantém o item Eventos oculto no menu móvel conforme o ajuste anterior. */
 .siteHeader .mobileNav a[href="eventos.html"] { display: none !important; }
 
-
 /* Oculta links antigos de Codiguins enquanto caches do site são atualizados. */
-
 
 /* FRIFAS BRASIL — renovação global de interface | 16 nov 2026 */
 :root{
@@ -2540,13 +2296,25 @@ a:hover{color:#ffd36b}
 .sectionTitle .eyebrow,.eyebrow{color:#ffd06a}
 .sectionIntro,.sectionTitle p{color:#aeb8c5}
 .newsList,.contentGrid,.guideGrid,.champGrid,.eventGrid{align-content:start}
-.newsCard,.newsItem,.guideCard,.champCard,.eventFeature,.eventCard,.premiumPlan,.globalChat,.profileCard,.panelCard{
+.newsCard,
+.newsItem,
+.guideCard,
+.champCard,
+.eventFeature,
+.eventCard,
+.globalChat,
+.panelCard {
   border:1px solid var(--line);
   border-radius:18px;
   background:linear-gradient(155deg,rgba(24,30,40,.98),rgba(13,17,24,.98));
   box-shadow:0 12px 34px rgba(0,0,0,.2);
 }
-.newsCard,.newsItem,.guideCard,.champCard,.eventFeature,.eventCard,.premiumPlan{
+.newsCard,
+.newsItem,
+.guideCard,
+.champCard,
+.eventFeature,
+.eventCard {
   transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
 .newsCard:hover,.newsItem:hover,.guideCard:hover,.champCard:hover,.eventFeature:hover,.eventCard:hover{
@@ -2591,7 +2359,9 @@ a:hover{color:#ffd36b}
 .articleMedia,.articleCover{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#10141b}
 .back{color:#c0c8d2}
 .tag{border:1px solid rgba(255,181,27,.22);border-radius:7px;background:rgba(255,181,27,.1);color:#ffd36b}
-.upcomingCard,.sourceNotice,.champTeams,.premiumNote{
+.upcomingCard,
+.sourceNotice,
+.champTeams {
   border:1px solid var(--line);
   border-radius:18px;
   background:linear-gradient(135deg,#171d27,#0f131a);
@@ -2610,12 +2380,7 @@ input,select,textarea{
 }
 input::placeholder,textarea::placeholder{color:#788493}
 input:focus,select:focus,textarea:focus{border-color:#ffb51b;box-shadow:0 0 0 3px rgba(255,181,27,.12)}
-.chatStage{min-height:calc(100vh - 210px);padding:clamp(24px,5vw,56px) 16px}
 .globalChat{overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.28)}
-.chatTop{background:linear-gradient(100deg,#191f29,#11161e);border-bottom:1px solid var(--line)}
-.chatMessages{background:rgba(8,11,16,.72)}
-.chatComposer{border:1px solid #394250;border-radius:14px;background:#0c1118}
-.chatComposer textarea{border:0;background:transparent;box-shadow:none}
 footer{
   margin-top:clamp(42px,7vw,88px);
   border-top:1px solid rgba(255,181,27,.2);
@@ -2635,7 +2400,6 @@ footer{
   .newsContent,.newsBody{padding:19px}
   .article{padding:38px 16px 66px}
   .articleBody p{font-size:1rem;line-height:1.82}
-  .chatStage{min-height:calc(100dvh - 170px);padding:18px 10px}
   .footerInner{padding-top:28px}
 }
 @media(hover:none){
@@ -2644,7 +2408,6 @@ footer{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
-
 
 /* FRIFAS BRASIL v3 — tipografia, legibilidade e acabamento global (25/11/2026). */
 :root {
@@ -2684,9 +2447,6 @@ img { max-width: 100%; }
   .sectionTitle { flex-wrap: wrap; }
   .homeHero { gap: 22px; }
   .homeHeroArtwork { min-width: 0; }
-  .homeDiscoverControls { min-width: 0; }
-  .homeFilterChips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 5px; }
-  .homeFilterChip { flex: 0 0 auto; }
   .contentGrid { grid-template-columns: minmax(0, 1fr) !important; }
   .newsCard { min-width: 0; }
   .newsContent { padding: 18px; }

@@ -246,27 +246,9 @@ body.appSidebarOpen .appSidebarBackdrop{
   .siteHeader .headerInner{gap:10px}
   .siteHeader .brand{flex:0 1 auto;min-width:0}
   .siteHeader .brand img{display:block;width:clamp(104px,34vw,136px);height:auto}
-  .siteHeader .siteSearchTrigger{
-    flex:0 1 auto;
-    max-width:116px;
-    margin-left:auto;
-    margin-right:54px;
-    padding-inline:10px;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-  }
-  .siteSearchPanel{
-    z-index:1100;
-    top:72px;
-    right:12px;
-    width:min(440px,calc(100vw - 24px));
-    max-height:calc(100dvh - 90px);
-  }
 }
 @media(max-width:360px){
   .siteHeader .brand img{width:102px}
-  .siteHeader .siteSearchTrigger{max-width:94px;margin-right:50px;font-size:12px}
   .appSidebarToggle{right:9px}
 }
 :where(.appSidebarToggle,.appSidebar a):focus-visible{

@@ -40,8 +40,6 @@ img,video,iframe{max-width:100%}
 .siteHeader .headerInner{width:min(var(--content),calc(100% - 40px));gap:18px}
 .siteHeader .brand img{display:block;width:clamp(112px,13vw,142px);height:auto;max-height:38px}
 .siteHeader .brand{flex-shrink:0}
-.siteHeader .siteSearchTrigger{border-radius:11px;background:#151a22;border-color:#303846}
-.siteHeader .siteSearchTrigger:hover{background:#202733}
 .pageHero{
   padding:clamp(48px,7vw,82px) 0 clamp(34px,5vw,56px);
   background:linear-gradient(180deg,#111720 0%,#0b0d11 100%);
@@ -121,9 +119,6 @@ footer{background:#090b0f;border-top-color:rgba(255,255,255,.08)}
 .footerInner p{line-height:1.8}
 .footerLinks a{color:#c2c9d3}
 .footerLinks a:hover{color:var(--accent)}
-.siteSearchPanel{border-color:#394352;background:#121720}
-.siteSearchResult{background:#171e28;border-color:#303a48}
-.siteSearchResult:hover{border-color:var(--accent)}
 .relatedGrid a{background:#151b24;border-color:#303846}
 .relatedGrid a:hover{background:#1c2430}
 .appSidebar{
@@ -159,7 +154,6 @@ footer{background:#090b0f;border-top-color:rgba(255,255,255,.08)}
   .articleBody h2{margin-top:32px}
   .footerTop{gap:14px}
   .footerLinks{gap:8px 14px}
-  .siteSearchPanel{top:74px;right:10px;width:calc(100vw - 20px)}
 }
 @media(max-width:380px){
   .container,.pageHeroInner,.footerInner{width:calc(100% - 24px)}
@@ -169,7 +163,6 @@ footer{background:#090b0f;border-top-color:rgba(255,255,255,.08)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-
 
 /* FRIFAS BRASIL v6 — acabamento premium global */
 :root{
@@ -203,10 +196,6 @@ body{background:#0a0b0e}
 .appSidebar .desktopNav a.active{color:#f0d69d;background:rgba(216,179,106,.12);border-color:rgba(216,179,106,.28)}
 .appSidebarToggle{background:#191b20;border-color:rgba(216,179,106,.25)}
 .appSidebarToggle:hover,.appSidebarToggle[aria-expanded="true"]{color:#f0d69d;border-color:var(--frifas-gold)}
-.siteSearchTrigger{border-color:rgba(216,179,106,.2)}
-.siteSearchTrigger:hover,.siteSearchTrigger[aria-expanded="true"]{color:var(--frifas-gold-light);border-color:var(--frifas-gold)}
-.siteSearchPanel{background:#15181e;border-color:var(--frifas-border)}
-.siteSearchControls button{background:linear-gradient(135deg,#f0d69d,#c49a51);color:#17130c}
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:#f0d69d}
 footer{background:#090a0d}
 .footerLinks a:hover{color:var(--frifas-gold-light)}
@@ -216,5 +205,4 @@ footer{background:#090a0d}
 @media(prefers-reduced-motion:reduce){
   .newsCard:hover,.newsItem:hover,.eventFeature:hover,.upcomingCard:hover,.champCard:hover,.guideCard:hover{transform:none}
 }
-
 
