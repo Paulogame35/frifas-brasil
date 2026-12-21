@@ -97,12 +97,10 @@ if 'cloneNode(true)' in global_script or 'function initAppSidebar' in global_scr
  errors.append('script.js: legacy duplicate menu implementation remains')
 if 'window.__FRIFAS_SIDEBAR_READY__=true' not in global_script:
  errors.append('script.js: unified sidebar readiness flag missing')
-if "new URL('/sitemap.xml',location.origin)" not in global_script:
- errors.append('script.js: search sitemap path must be domain-root relative')
+if 'siteSearch' in global_script or 'homeNewsSearch' in (ROOT/'index.html').read_text() or 'newsSearch' in (ROOT/'noticias.html').read_text():
+ errors.append('search feature was removed on 2026-12-16 and must stay removed')
 if "new URL('/index.html',location.origin)" not in global_script:
  errors.append('script.js: related-news fetch must use the domain root')
-if "searchSequence++" not in global_script:
- errors.append('script.js: cleared search input must cancel pending results')
 
 if 'body.appSidebarOpen .appSidebar' not in sidebar_css or '@media(max-width:760px)' not in sidebar_css:
  errors.append('app-sidebar.css: responsive open-state rules missing')
@@ -115,7 +113,7 @@ for page in ROOT.rglob('*.html'):
    errors.append(f'{page.relative_to(ROOT)}: shared header has no global script.js')
   elif len(shared)!=1:
    errors.append(f'{page.relative_to(ROOT)}: shared header loads script.js more than once')
-  elif not any('20261202-v7' in src for src in shared):
+  elif not any('20261216-v8' in src for src in shared):
    errors.append(f'{page.relative_to(ROOT)}: stale global navigation cache key')
 
 print(f'{links} local references; {scripts} inline scripts checked')
