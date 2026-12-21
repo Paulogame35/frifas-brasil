@@ -255,3 +255,21 @@ footer{background:#0a0e26!important;border-top:3px solid transparent;border-imag
 .appSidebar{background:linear-gradient(180deg,#14205c 0%,#0d2b1d 130%)!important}
 .appSidebar .desktopNav a.active{color:var(--natal-gold);background:rgba(230,57,70,.20);border-color:rgba(255,210,63,.50)}
 ::selection{background:rgba(230,57,70,.55);color:#fff}
+
+/* FRIFAS BRASIL — animações de Natal 21/12/2026 (pedido do Cesar: tem que ter animação) */
+@keyframes natalSnowFall{0%{transform:translate3d(0,-5vh,0)}50%{transform:translate3d(var(--sway,24px),52vh,0)}100%{transform:translate3d(calc(var(--sway,24px) * -1),108vh,0)}}
+.natalSnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4000}
+.natalSnow span{position:absolute;top:0;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.85);animation-name:natalSnowFall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes natalLightsTwinkle{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.45;filter:brightness(.75)}}
+.siteHeader::after,footer::before{content:"";position:absolute;left:0;right:0;height:8px;pointer-events:none;background-image:radial-gradient(circle at 6px 4px,var(--natal-red) 0 3px,transparent 4px),radial-gradient(circle at 32px 4px,var(--natal-gold) 0 3px,transparent 4px),radial-gradient(circle at 58px 4px,var(--natal-green) 0 3px,transparent 4px),radial-gradient(circle at 84px 4px,#fff 0 3px,transparent 4px);background-size:104px 8px;background-repeat:repeat-x;animation:natalLightsTwinkle 1.1s ease-in-out infinite}
+.siteHeader::after{bottom:-7px}
+footer{position:relative}
+footer::before{top:-7px;animation-delay:.55s}
+@keyframes natalGoldPulse{0%,100%{text-shadow:0 0 4px rgba(255,210,63,.35)}50%{text-shadow:0 0 14px rgba(255,210,63,.95),0 0 26px rgba(255,210,63,.45)}}
+.kicker,.eyebrow,.homeHeroEyebrow,.tag{animation:natalGoldPulse 2.4s ease-in-out infinite}
+@keyframes natalButtonGlow{0%,100%{box-shadow:0 0 0 rgba(230,57,70,0)}50%{box-shadow:0 0 22px rgba(230,57,70,.65),0 0 10px rgba(255,210,63,.45)}}
+.primary,.btn.primary,.homeHeroPrimary{animation:natalButtonGlow 2.6s ease-in-out infinite}
+@keyframes natalStarFly{0%{transform:translate(-8vw,10px) rotate(0deg) scale(1);opacity:0}8%{opacity:1}50%{transform:translate(46vw,-16px) rotate(180deg) scale(1.35)}92%{opacity:1}100%{transform:translate(102vw,8px) rotate(360deg) scale(1);opacity:0}}
+.homeHero,.pageHero{position:relative;overflow:hidden}
+.homeHero::after,.pageHero::after{content:"✦";position:absolute;top:18px;left:0;font-size:30px;line-height:1;color:var(--natal-gold);text-shadow:0 0 12px rgba(255,210,63,.95),0 0 30px rgba(255,210,63,.55);pointer-events:none;animation:natalStarFly 11s linear infinite;z-index:2}
+@media (prefers-reduced-motion:reduce){.natalSnow{display:none!important}.siteHeader::after,footer::before,.kicker,.eyebrow,.homeHeroEyebrow,.tag,.primary,.btn.primary,.homeHeroPrimary,.homeHero::after,.pageHero::after{animation:none!important}}
