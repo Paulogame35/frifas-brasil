@@ -340,3 +340,27 @@ footer::before{top:-7px;animation-delay:1s}
 .frifasHelperAnswer a{color:#7deffc;font-weight:800}
 @media(max-width:980px){.portalLeadGrid{grid-template-columns:1fr}.portalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.portalGridSmall{grid-template-columns:repeat(2,minmax(0,1fr))}.portalTrust{grid-template-columns:1fr}}
 @media(max-width:640px){.portalGrid,.portalGridSmall{grid-template-columns:1fr}.portalLead{min-height:360px}.portalSideItem{grid-template-columns:84px 1fr}.portalSideItem img{width:84px;height:48px}.portalSectionHead{align-items:start;flex-direction:column;gap:6px}.frifasHelperBtn{right:12px;bottom:12px;padding:12px 15px}.frifasHelper{right:12px;bottom:64px}}
+
+/* Correção home 21/12/2026: manchete sem texto cortado e cards alinhados no celular */
+.portalCardTitle,.portalSideItem strong{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.portalCardTitle{-webkit-line-clamp:3}
+.portalSideItem strong{-webkit-line-clamp:2}
+.portalCardText{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.portalLeadText{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:640px){
+  .portalHome{padding-bottom:104px}
+  .portalTop{padding-top:18px}
+  .portalMasthead{margin-bottom:16px}
+  .portalMasthead h1{font-size:clamp(1.75rem,8.4vw,2.2rem)}
+  .portalMasthead p:last-child{font-size:.98rem;line-height:1.55}
+  .portalLead{display:flex;flex-direction:column;min-height:0}
+  .portalLead img{position:static;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .portalLeadShade{display:none}
+  .portalLeadBody{position:static;padding:18px;background:linear-gradient(160deg,#1d2560,#12173c)}
+  .portalLeadTitle{font-size:clamp(1.35rem,6.4vw,1.7rem)}
+  .portalLeadText{-webkit-line-clamp:3;font-size:.96rem}
+  .portalSide{padding:14px}
+  .portalCardBody{padding:14px}
+  .portalSection{padding-top:30px}
+  .frifasHelperBtn{padding:11px 14px;font-size:.92rem}
+}
