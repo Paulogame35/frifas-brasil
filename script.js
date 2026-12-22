@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261202-v6';
+    css.href='/app-sidebar.css?v=20261221-v17';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
