@@ -1,7 +1,7 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261221-v20'],
+    ['data-site-design','/site-design.css?v=20261221-v21'],
     ['data-mobile-ux','/mobile-ux.css?v=20261216-v8']
   ];
   styles.forEach(([marker,href])=>{
@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261221-v20';
+    css.href='/app-sidebar.css?v=20261221-v21';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -421,4 +421,48 @@ document.querySelectorAll('img').forEach(img=>{
     if(q&&answers[q.dataset.q])answer.innerHTML=answers[q.dataset.q];
   });
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){setOpen(false);btn.focus();}});
+})();
+
+/* Polimento v21: compartilhar útil e progresso de leitura leve. */
+(function frifasPolishV21(){
+  const article=document.querySelector('article.article');
+  if(!article)return;
+  const progress=document.createElement('div');
+  progress.className='readingProgress';progress.setAttribute('aria-hidden','true');
+  const bar=document.createElement('span');progress.appendChild(bar);document.body.appendChild(progress);
+  let ticking=false;
+  const update=()=>{
+    ticking=false;
+    const rect=article.getBoundingClientRect();
+    const total=Math.max(1,article.offsetHeight-window.innerHeight);
+    const done=Math.min(1,Math.max(0,-rect.top/total));
+    bar.style.transform='scaleX('+done+')';
+  };
+  const request=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
+  addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});update();
+
+  const share=article.querySelector('.share');
+  if(!share||share.querySelector('.shareActions'))return;
+  const oldButton=share.querySelector('button');
+  const actions=document.createElement('div');actions.className='shareActions';
+  const whatsapp=document.createElement('button');whatsapp.type='button';whatsapp.className='shareWhats';whatsapp.textContent='WhatsApp';
+  whatsapp.addEventListener('click',()=>{
+    const text=encodeURIComponent(document.title+'\n'+location.href);
+    window.open('https://wa.me/?text='+text,'_blank','noopener,noreferrer');
+  });
+  const copy=document.createElement('button');copy.type='button';copy.textContent='Copiar link';
+  const feedback=document.createElement('span');feedback.className='shareFeedback';feedback.setAttribute('aria-live','polite');
+  copy.addEventListener('click',async()=>{
+    try{
+      if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(location.href);
+      else{
+        const temp=document.createElement('textarea');temp.value=location.href;temp.setAttribute('readonly','');
+        temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();
+        document.execCommand('copy');temp.remove();
+      }
+      feedback.textContent='Link copiado.';
+    }catch(_){feedback.textContent='Não consegui copiar agora. Copie o endereço da página.';}
+  });
+  if(oldButton){oldButton.textContent='Compartilhar';actions.appendChild(oldButton);}
+  actions.append(whatsapp,copy);share.append(actions,feedback);
 })();
