@@ -1,7 +1,7 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261221-v18'],
+    ['data-site-design','/site-design.css?v=20261221-v19'],
     ['data-mobile-ux','/mobile-ux.css?v=20261216-v8']
   ];
   styles.forEach(([marker,href])=>{
@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261221-v18';
+    css.href='/app-sidebar.css?v=20261221-v19';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -436,20 +436,20 @@ document.querySelectorAll('img').forEach(img=>{
     contato:'Para correções, sugestões e dúvidas, use a <a href="/contato.html">página de contato</a>. O FRIFAS BRASIL é independente e não tem afiliação oficial com a Garena.'
   };
   const btn=document.createElement('button');
-  btn.type='button';btn.className='frifasHelperBtn';btn.textContent='💬 Ajudante FRIFAS';
+  btn.type='button';btn.className='frifasHelperBtn';btn.textContent='💬 Precisa de ajuda?';
   btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-expanded','false');
   const panel=document.createElement('section');
   panel.className='frifasHelper';panel.hidden=true;panel.setAttribute('role','dialog');
   panel.setAttribute('aria-label','Ajudante FRIFAS, perguntas frequentes do site');
   panel.innerHTML='<button type="button" class="frifasHelperClose" aria-label="Fechar ajudante">×</button>'
-    +'<h2>Ajudante FRIFAS</h2><p>Sou um ajudante simples do próprio site: respondo perguntas frequentes e indico as matérias certas. Não envio seus dados para nenhum serviço.</p>'
+    +'<h2>E aí, posso ajudar?</h2><p>Sou o ajudante do FRIFAS: respondo as dúvidas mais comuns e te levo direto pra matéria certa. Sem cadastro e sem enviar seus dados pra ninguém.</p>'
     +'<div class="frifasHelperQs">'
     +'<button type="button" data-q="ultimas">Quais são as notícias mais novas?</button>'
     +'<button type="button" data-q="ob56">O que mudou na OB56?</button>'
     +'<button type="button" data-q="passe">Qual é o Passe Booyah de dezembro?</button>'
     +'<button type="button" data-q="oficial">Como sei se é oficial ou reportado?</button>'
     +'<button type="button" data-q="contato">Como falo com o FRIFAS?</button></div>'
-    +'<div class="frifasHelperAnswer" aria-live="polite">Toque numa pergunta que eu respondo aqui.</div>';
+    +'<div class="frifasHelperAnswer" aria-live="polite">Toca numa pergunta aí em cima que eu te respondo na hora.</div>';
   document.body.append(btn,panel);
   const answer=panel.querySelector('.frifasHelperAnswer');
   const setOpen=open=>{panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(open)panel.querySelector('.frifasHelperClose').focus();};

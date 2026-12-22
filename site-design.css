@@ -404,3 +404,13 @@ footer::before{top:-7px;animation-delay:1s}
   .urgentTrack{animation:none}
   .urgentClone{display:none}
 }
+
+/* Toque humano v19: menos template, mais portal feito por gente (leve, só CSS) */
+.portalKicker{letter-spacing:.04em;text-transform:none;font-weight:700}
+.portalSectionHead h2{position:relative;display:inline-block}
+.portalSectionHead h2::after{content:"";position:absolute;left:0;bottom:-4px;width:56%;height:5px;border-radius:99px;background:linear-gradient(90deg,#ff7a1a,#ffd23f);transform:rotate(-1deg)}
+.portalCard{border-radius:18px 18px 18px 6px}
+.portalCard:nth-child(even){border-radius:18px 18px 6px 18px}
+.portalStatus{transform:rotate(-1.2deg)}
+.portalTrust>div{border-top:3px dashed rgba(255,210,63,.55)}
+.urgentLabel{transform:rotate(-2deg)}
