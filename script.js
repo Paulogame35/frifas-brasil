@@ -1,7 +1,7 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261221-v19'],
+    ['data-site-design','/site-design.css?v=20261221-v20'],
     ['data-mobile-ux','/mobile-ux.css?v=20261216-v8']
   ];
   styles.forEach(([marker,href])=>{
@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261221-v19';
+    css.href='/app-sidebar.css?v=20261221-v20';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -384,45 +384,6 @@ document.querySelectorAll('img').forEach(img=>{
 
 
 
-/* FRIFAS BRASIL — neve de Natal leve (otimizada 21/12/2026: poucos flocos, pausa em aba oculta, nada em aparelho fraco/economia de dados) */
-(function initNatalSnow(){
-  if(window.__FRIFAS_NATAL_SNOW__)return;
-  window.__FRIFAS_NATAL_SNOW__=true;
-  try{
-    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    if(navigator.connection&&navigator.connection.saveData)return;
-    const weak=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
-    const start=()=>{
-      if(!document.body||document.querySelector('.natalSnow'))return;
-      const layer=document.createElement('div');
-      layer.className='natalSnow';
-      layer.setAttribute('aria-hidden','true');
-      const mobile=window.innerWidth<760;
-      const total=weak?(mobile?6:12):(mobile?10:24);
-      const frag=document.createDocumentFragment();
-      for(let i=0;i<total;i++){
-        const flake=document.createElement('span');
-        const size=2+Math.random()*3;
-        flake.style.left=(Math.random()*100)+'vw';
-        flake.style.width=size+'px';
-        flake.style.height=size+'px';
-        flake.style.opacity=(0.4+Math.random()*0.5).toFixed(2);
-        flake.style.setProperty('--sway',((Math.random()*36)-18).toFixed(0)+'px');
-        flake.style.animationDuration=(9+Math.random()*7).toFixed(1)+'s';
-        flake.style.animationDelay=(-Math.random()*14).toFixed(1)+'s';
-        frag.appendChild(flake);
-      }
-      layer.appendChild(frag);
-      document.body.appendChild(layer);
-      document.addEventListener('visibilitychange',()=>{
-        layer.classList.toggle('natalPaused',document.hidden);
-      });
-    };
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
-    else start();
-  }catch(_){}
-})();
-
 /* Ajudante FRIFAS: respostas prontas do próprio site, sem chave, sem custo e sem enviar dados.
    Não é uma IA generativa: é um ajudante de perguntas frequentes que indica matérias do portal. */
 (function frifasHelper(){
@@ -436,13 +397,13 @@ document.querySelectorAll('img').forEach(img=>{
     contato:'Para correções, sugestões e dúvidas, use a <a href="/contato.html">página de contato</a>. O FRIFAS BRASIL é independente e não tem afiliação oficial com a Garena.'
   };
   const btn=document.createElement('button');
-  btn.type='button';btn.className='frifasHelperBtn';btn.textContent='💬 Precisa de ajuda?';
+  btn.type='button';btn.className='frifasHelperBtn';btn.textContent='Ajuda rápida';
   btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-expanded','false');
   const panel=document.createElement('section');
   panel.className='frifasHelper';panel.hidden=true;panel.setAttribute('role','dialog');
   panel.setAttribute('aria-label','Ajudante FRIFAS, perguntas frequentes do site');
   panel.innerHTML='<button type="button" class="frifasHelperClose" aria-label="Fechar ajudante">×</button>'
-    +'<h2>E aí, posso ajudar?</h2><p>Sou o ajudante do FRIFAS: respondo as dúvidas mais comuns e te levo direto pra matéria certa. Sem cadastro e sem enviar seus dados pra ninguém.</p>'
+    +'<h2>Como posso ajudar?</h2><p>Sou o ajudante do FRIFAS: respondo as dúvidas mais comuns e te levo direto pra matéria certa. Sem cadastro e sem enviar seus dados pra ninguém.</p>'
     +'<div class="frifasHelperQs">'
     +'<button type="button" data-q="ultimas">Quais são as notícias mais novas?</button>'
     +'<button type="button" data-q="ob56">O que mudou na OB56?</button>'
