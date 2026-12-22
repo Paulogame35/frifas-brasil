@@ -117,7 +117,8 @@ body.appSidebarOpen .appSidebar{
 }
 .appSidebar .desktopNav a[href="/index.html"]::before{content:"⌂"}
 .appSidebar .desktopNav a[href="/noticias.html"]::before{content:"▤"}
-.appSidebar .desktopNav a[href="/contato.html"]::before{content:"ⓘ"}
+.appSidebar .desktopNav a[href="/sobre.html"]::before{content:"ⓘ"}
+.appSidebar .desktopNav a[href="/contato.html"]::before{content:"✉"}
 .appSidebar .desktopNav a:hover,
 .appSidebar .desktopNav a:focus-visible{
   color:#fff;
