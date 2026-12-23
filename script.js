@@ -466,3 +466,29 @@ document.querySelectorAll('img').forEach(img=>{
   if(oldButton){oldButton.textContent='Compartilhar';actions.appendChild(oldButton);}
   actions.append(whatsapp,copy);share.append(actions,feedback);
 })();
+
+// Aplicativo instalável: registra o service worker e oferece instalar
+// só quando o navegador confirma que dá (sem botão morto).
+(function(){
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
+ }
+ let deferred=null;
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();deferred=event;
+  const host=document.querySelector('.footerBottom');
+  if(!host||host.querySelector('.installAppBtn'))return;
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='installAppBtn';btn.textContent='Instalar aplicativo';
+  btn.addEventListener('click',async()=>{
+   if(!deferred)return;
+   deferred.prompt();
+   try{await deferred.userChoice;}catch(_){}
+   deferred=null;btn.remove();
+  });
+  host.appendChild(btn);
+ });
+ window.addEventListener('appinstalled',()=>{
+  const btn=document.querySelector('.installAppBtn');if(btn)btn.remove();deferred=null;
+ });
+})();

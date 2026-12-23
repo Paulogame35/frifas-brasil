@@ -1,3 +1,4 @@
+import json
 """Check local navigation, media and executable JavaScript without contacting accounts."""
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
@@ -113,9 +114,14 @@ for page in ROOT.rglob('*.html'):
    errors.append(f'{page.relative_to(ROOT)}: shared header has no global script.js')
   elif len(shared)!=1:
    errors.append(f'{page.relative_to(ROOT)}: shared header loads script.js more than once')
-  elif not any('20261221-v21' in src for src in shared):
+  elif not any('20261223-v22' in src for src in shared):
    errors.append(f'{page.relative_to(ROOT)}: stale global navigation cache key')
 
+manifest=json.loads((ROOT/'site.webmanifest').read_text())
+for icon in manifest.get('icons',[]):
+ if not (ROOT/icon['src']).exists():errors.append(f"site.webmanifest: icon missing {icon['src']}")
+if not (ROOT/'sw.js').exists() or 'serviceWorker' not in global_script:
+ errors.append('PWA: sw.js or service worker registration missing')
 print(f'{links} local references; {scripts} inline scripts checked')
 for error in errors:print(error)
 raise SystemExit(bool(errors))
