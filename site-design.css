@@ -345,3 +345,5 @@ body{font-size:16px;line-height:1.55}
   .articleBody th,.articleBody td{padding:10px 12px;white-space:normal}
 }
 @media(max-width:420px){.shareActions{grid-template-columns:1fr}}
+.installAppBtn{margin-left:auto;padding:8px 14px;border:1px solid rgba(255,122,0,.55);border-radius:999px;background:transparent;color:#ff8a1e;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.installAppBtn:hover{background:rgba(255,122,0,.12)}
