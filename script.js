@@ -492,3 +492,54 @@ document.querySelectorAll('img').forEach(img=>{
   const btn=document.querySelector('.installAppBtn');if(btn)btn.remove();deferred=null;
  });
 })();
+
+// FRIFAS BRASIL — categorias, contagem regressiva e WhatsApp em destaque (v23)
+(function frifasCategories(){
+  const bar=document.querySelector('.categoryFilter');
+  if(!bar)return;
+  const cards=[...document.querySelectorAll('.portalCard[data-category]')];
+  const count=bar.querySelector('.catCount');
+  const apply=filter=>{
+    let visible=0;
+    cards.forEach(card=>{const show=filter==='todas'||card.dataset.category===filter;card.hidden=!show;if(show)visible++;});
+    bar.querySelectorAll('.catBtn').forEach(btn=>{const active=btn.dataset.filter===filter;btn.classList.toggle('isActive',active);btn.setAttribute('aria-pressed',String(active));});
+    if(count)count.textContent=visible+(visible===1?' matéria':' matérias');
+  };
+  bar.addEventListener('click',event=>{
+    const btn=event.target.closest('.catBtn');if(!btn)return;
+    apply(btn.dataset.filter);
+    history.replaceState(null,'',btn.dataset.filter==='todas'?location.pathname:'#categoria='+btn.dataset.filter);
+  });
+  const fromHash=(location.hash.match(/categoria=([a-z-]+)/)||[])[1];
+  apply(['eventos','atualizacoes','loja-passe','geral'].includes(fromHash)?fromHash:'todas');
+})();
+(function frifasCountdown(){
+  const cards=[...document.querySelectorAll('.countdownCard[data-end]')];
+  if(!cards.length)return;
+  const fmt=ms=>{
+    const min=Math.floor(ms/60000),d=Math.floor(min/1440),h=Math.floor(min%1440/60),m=min%60;
+    if(d>0)return d+(d===1?' dia ':' dias ')+h+'h';
+    if(h>0)return h+'h '+String(m).padStart(2,'0')+'min';
+    return m+'min';
+  };
+  const tick=()=>{
+    const now=Date.now();let alive=0;
+    cards.forEach(card=>{
+      const start=card.dataset.start?Date.parse(card.dataset.start):0;
+      const end=Date.parse(card.dataset.end);
+      const timer=card.querySelector('.countdownTimer');
+      if(now>=end){card.hidden=true;return;}
+      alive++;card.hidden=false;
+      if(timer)timer.textContent=start&&now<start?'começa em '+fmt(start-now):'termina em '+fmt(end-now);
+    });
+    const section=document.querySelector('.countdownSection');
+    if(section)section.hidden=alive===0;
+  };
+  tick();setInterval(tick,30000);
+})();
+(function frifasWhatsAppFirst(){
+  const share=document.querySelector('article.article .share');
+  if(!share)return;
+  const whats=share.querySelector('.shareWhats');
+  if(whats){whats.textContent='Enviar no WhatsApp';const actions=share.querySelector('.shareActions');if(actions)actions.prepend(whats);}
+})();
