@@ -431,3 +431,10 @@ nav.footerCol{
 .nyUnit span{display:block;margin-top:5px;color:var(--muted-soft);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .nyDone{flex:1 1 100%;margin:0;font-size:1.15rem;font-weight:800;color:var(--accent)}
 @media(max-width:640px){.nyCard{padding:18px}.nyUnits{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.nyUnit{min-width:0}.nyUnit b{font-size:1.35rem}}
+
+/* Fogos da virada 2027 (v25) — celebração pontual, leve no celular */
+.nyPreview{margin-top:14px;background:transparent;border:1px solid rgba(255,122,26,.55);color:#ffb37a;border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.nyPreview:active{transform:scale(.98)}
+.nyFireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10002}
+.nyFireworksClose{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:10003;background:rgba(10,12,16,.85);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.nyPreview{transition:none}}
