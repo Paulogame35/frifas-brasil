@@ -1,8 +1,8 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261225-v24'],
-    ['data-mobile-ux','/mobile-ux.css?v=20261225-v24']
+    ['data-site-design','/site-design.css?v=20261225-v25'],
+    ['data-mobile-ux','/mobile-ux.css?v=20261225-v25']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261225-v24';
+    css.href='/app-sidebar.css?v=20261225-v25';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -551,11 +551,106 @@ document.querySelectorAll('img').forEach(img=>{
   const units={d:section.querySelector('[data-ny="d"]'),h:section.querySelector('[data-ny="h"]'),m:section.querySelector('[data-ny="m"]'),s:section.querySelector('[data-ny="s"]')};
   const box=section.querySelector('.nyUnits');
   const done=section.querySelector('.nyDone');
+  const previewBtn=section.querySelector('[data-ny-preview]');
   const pad=n=>String(n).padStart(2,'0');
+  const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fogos leves em canvas puro: sem biblioteca, partículas limitadas,
+  // para sozinho e respeita prefers-reduced-motion.
+  let fireworksStop=null;
+  const launchFireworks=durationMs=>{
+    if(reducedMotion||fireworksStop)return;
+    const canvas=document.createElement('canvas');
+    canvas.className='nyFireworks';
+    canvas.setAttribute('aria-hidden','true');
+    const close=document.createElement('button');
+    close.type='button';
+    close.className='nyFireworksClose';
+    close.textContent='Parar fogos ✕';
+    document.body.append(canvas,close);
+    const ctx=canvas.getContext('2d');
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    let W=0,H=0;
+    const resize=()=>{
+      W=window.innerWidth;H=window.innerHeight;
+      canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    };
+    resize();
+    window.addEventListener('resize',resize);
+    const colors=['#ff7a1a','#ffd23f','#ffffff','#ff4d6d','#2dd4bf','#ffb37a'];
+    const maxParticles=W<640?220:360;
+    const rockets=[],particles=[];
+    const started=performance.now();
+    let lastLaunch=0,raf=0,stopped=false;
+    const burst=(x,y)=>{
+      const color=colors[Math.floor(Math.random()*colors.length)];
+      const n=W<640?36:52;
+      for(let i=0;i<n&&particles.length<maxParticles;i++){
+        const angle=Math.random()*Math.PI*2;
+        const speed=1.2+Math.random()*3.4;
+        particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1,decay:.008+Math.random()*.012,color,size:1.4+Math.random()*1.8});
+      }
+    };
+    const frame=now=>{
+      if(stopped)return;
+      const elapsed=now-started;
+      ctx.clearRect(0,0,W,H);
+      if(elapsed<durationMs&&now-lastLaunch>420){
+        lastLaunch=now;
+        rockets.push({x:W*(.12+Math.random()*.76),y:H+6,vy:-(H*.011+Math.random()*3),targetY:H*(.16+Math.random()*.34),color:colors[Math.floor(Math.random()*colors.length)]});
+      }
+      for(let i=rockets.length-1;i>=0;i--){
+        const r=rockets[i];r.y+=r.vy;
+        ctx.globalAlpha=1;ctx.fillStyle=r.color;
+        ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,Math.PI*2);ctx.fill();
+        if(r.y<=r.targetY){burst(r.x,r.y);rockets.splice(i,1);}
+      }
+      for(let i=particles.length-1;i>=0;i--){
+        const p=particles[i];
+        p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=p.decay;
+        if(p.life<=0){particles.splice(i,1);continue;}
+        ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.color;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      if(elapsed>=durationMs&&!rockets.length&&!particles.length){stop();return;}
+      raf=requestAnimationFrame(frame);
+    };
+    const stop=()=>{
+      if(stopped)return;stopped=true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize',resize);
+      canvas.remove();close.remove();
+      fireworksStop=null;
+    };
+    fireworksStop=stop;
+    close.addEventListener('click',stop);
+    raf=requestAnimationFrame(frame);
+  };
+  if(previewBtn){
+    if(reducedMotion)previewBtn.hidden=true;
+    else previewBtn.addEventListener('click',()=>launchFireworks(6000));
+  }
+
+  let celebrated=false;
   const tick=()=>{
     const now=Date.now();
     if(now>=hideAfter){section.hidden=true;return;}
-    if(now>=target){if(box)box.hidden=true;if(done)done.hidden=false;return;}
+    if(now>=target){
+      if(box)box.hidden=true;
+      if(done)done.hidden=false;
+      if(previewBtn)previewBtn.hidden=true;
+      if(!celebrated){
+        celebrated=true;
+        // Quem já estava na página na virada vê a festa; quem abre no dia
+        // 1º vê uma vez por sessão, sem repetir a cada recarregamento.
+        let seen=false;
+        try{seen=sessionStorage.getItem('frifas-fogos-2027')==='1';sessionStorage.setItem('frifas-fogos-2027','1');}catch(e){}
+        if(!seen)launchFireworks(20000);
+      }
+      return;
+    }
     let rest=Math.floor((target-now)/1000);
     const d=Math.floor(rest/86400);rest%=86400;
     const h=Math.floor(rest/3600);rest%=3600;
