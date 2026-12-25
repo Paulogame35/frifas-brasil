@@ -29,12 +29,12 @@ assert.match(design, /nav\.footerCol\{[\s\S]*?position:static!important/, 'foote
 assert.match(design, /\.relatedGrid a\{display:grid!important;grid-template-columns:104px/, 'related cards must stay compact on mobile');
 assert.match(design, /content-visibility:visible!important/, 'mobile sections must not use estimated intrinsic heights');
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert.match(sw, /frifas-v26/, 'service worker cache version must be bumped with the fix');
+assert.match(sw, /frifas-v27/, 'service worker cache version must be bumped with the fix');
 assert.match(sw, /isCode/, 'css/js must be network-first so old CSS never mixes with new HTML');
 for (const page of ['index.html','noticias.html','loja-misteriosa-free-fire-furia-das-neves-dezembro-2026.html']) {
   const html = fs.readFileSync(page, 'utf8');
   assert.doesNotMatch(html, /capa-especial-frifas/, page + ' must not use the generic Especial cover');
-  assert.match(html, /site-design\.css\?v=20261225-v26/, page + ' must load the v26 stylesheet');
+  assert.match(html, /site-design\.css\?v=20261225-v27/, page + ' must load the v27 stylesheet');
 }
 
 // Fogos da virada 2027: leves, com prévia e respeito a reduced-motion.
@@ -57,4 +57,21 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
     assert.ok(html.includes('virada-suprema-ruinas-da-alvorada'), page + ' urgent strip/footer must include the latest article');
     assert.ok(!html.includes('INFORMAÇÃO REPORTADA'), page + ' badge must not shout in all caps');
   }
+}
+
+// Rodada 25/12/2026 (2): tempo de leitura, anterior/próxima, Leia também sem duplicado, 404 útil.
+{
+  const fs3 = require('fs');
+  const art = fs3.readFileSync('virada-suprema-ruinas-da-alvorada-free-fire-dezembro-2026.html', 'utf8');
+  assert.match(art, /\d+ min de leitura/, 'article must show honest reading time');
+  assert.match(art, /class="prevNext"/, 'article must link previous/next article');
+  const grid = art.match(/relatedGrid">([\s\S]*?)<\/div>/)[1];
+  const links = [...grid.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(links).size, 3, 'related must have 3 distinct articles');
+  assert.ok(!links.includes('noticias.html'), 'related must not use generic catalogue card');
+  const nf = fs3.readFileSync('404.html', 'utf8');
+  assert.match(nf, /errorLatest/, '404 must offer latest articles');
+  assert.match(nf, /virada-suprema-ruinas-da-alvorada/, '404 must link the latest article');
+  const design2 = fs3.readFileSync('site-design.css', 'utf8');
+  assert.match(design2, /:focus-visible/, 'visible keyboard focus required');
 }
