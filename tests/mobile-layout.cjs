@@ -29,12 +29,12 @@ assert.match(design, /nav\.footerCol\{[\s\S]*?position:static!important/, 'foote
 assert.match(design, /\.relatedGrid a\{display:grid!important;grid-template-columns:104px/, 'related cards must stay compact on mobile');
 assert.match(design, /content-visibility:visible!important/, 'mobile sections must not use estimated intrinsic heights');
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert.match(sw, /frifas-v25/, 'service worker cache version must be bumped with the fix');
+assert.match(sw, /frifas-v26/, 'service worker cache version must be bumped with the fix');
 assert.match(sw, /isCode/, 'css/js must be network-first so old CSS never mixes with new HTML');
 for (const page of ['index.html','noticias.html','loja-misteriosa-free-fire-furia-das-neves-dezembro-2026.html']) {
   const html = fs.readFileSync(page, 'utf8');
   assert.doesNotMatch(html, /capa-especial-frifas/, page + ' must not use the generic Especial cover');
-  assert.match(html, /site-design\.css\?v=20261225-v25/, page + ' must load the v25 stylesheet');
+  assert.match(html, /site-design\.css\?v=20261225-v26/, page + ' must load the v26 stylesheet');
 }
 
 // Fogos da virada 2027: leves, com prévia e respeito a reduced-motion.
@@ -47,3 +47,14 @@ assert.match(home, /data-ny-preview/, 'home must offer the fireworks preview');
 assert.match(home, /2027-01-01|Contagem regressiva para 2027/, 'home must keep the New Year countdown');
 
 console.log('Mobile layout checks passed: responsive breakpoints, safe areas, sidebar and news pages.');
+
+// Regressão 2026-12-25: faixa de últimas atualizada e sem símbolos decorativos.
+{
+  const fs2 = require('fs');
+  for (const page of ['index.html', 'sobre.html', 'contato.html', 'noticias.html']) {
+    const html = fs2.readFileSync(page, 'utf8');
+    assert.ok(!html.includes('⚡') && !html.includes('◆'), page + ' must not use decorative bolt/diamond symbols');
+    assert.ok(html.includes('virada-suprema-ruinas-da-alvorada'), page + ' urgent strip/footer must include the latest article');
+    assert.ok(!html.includes('INFORMAÇÃO REPORTADA'), page + ' badge must not shout in all caps');
+  }
+}
