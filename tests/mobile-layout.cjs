@@ -20,4 +20,21 @@ for (const page of ['index.html','noticias.html','free-fire-daybreak-anime-ccxp2
   assert.match(html, /class=["'][^"']*siteHeader/, page + ' must retain the shared site header');
   assert.match(html, /script\.js/, page + ' must load the shared navigation runtime');
 }
+
+// Regressão 25/12/2026: regra global antiga de nav sobrepunha o rodapé no
+// celular e o "Leia também" virava card gigante. A camada final precisa
+// resetar as colunas do rodapé e manter o card relacionado compacto.
+const design = fs.readFileSync('site-design.css', 'utf8');
+assert.match(design, /nav\.footerCol\{[\s\S]*?position:static!important/, 'footer columns must not inherit absolute nav positioning');
+assert.match(design, /\.relatedGrid a\{display:grid!important;grid-template-columns:104px/, 'related cards must stay compact on mobile');
+assert.match(design, /content-visibility:visible!important/, 'mobile sections must not use estimated intrinsic heights');
+const sw = fs.readFileSync('sw.js', 'utf8');
+assert.match(sw, /frifas-v24/, 'service worker cache version must be bumped with the fix');
+assert.match(sw, /isCode/, 'css/js must be network-first so old CSS never mixes with new HTML');
+for (const page of ['index.html','noticias.html','loja-misteriosa-free-fire-furia-das-neves-dezembro-2026.html']) {
+  const html = fs.readFileSync(page, 'utf8');
+  assert.doesNotMatch(html, /capa-especial-frifas/, page + ' must not use the generic Especial cover');
+  assert.match(html, /site-design\.css\?v=20261225-v24/, page + ' must load the v24 stylesheet');
+}
+
 console.log('Mobile layout checks passed: responsive breakpoints, safe areas, sidebar and news pages.');
