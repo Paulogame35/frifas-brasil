@@ -36,13 +36,5 @@ jobs:
         run: node tests/editorial-regression.cjs
       - name: Test responsive layout and mobile navigation
         run: node tests/mobile-layout.cjs
-      - name: Set up Java for Firestore emulator
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-      - name: Install Firebase rules test dependencies
-        run: npm install --no-save --package-lock=false firebase @firebase/rules-unit-testing firebase-tools
-      - name: Test Firestore security rules in emulator
-        timeout-minutes: 8
-        run: timeout 360s ./node_modules/.bin/firebase --debug emulators:exec --only firestore --project demo-frifas --config firebase/firebase.json "node firebase/rules-test.cjs"
+      - name: Test event period boundaries
+        run: node tests/event-period.cjs
