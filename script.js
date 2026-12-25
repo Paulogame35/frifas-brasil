@@ -1,8 +1,8 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261225-v25'],
-    ['data-mobile-ux','/mobile-ux.css?v=20261225-v25']
+    ['data-site-design','/site-design.css?v=20261225-v26'],
+    ['data-mobile-ux','/mobile-ux.css?v=20261225-v26']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261225-v25';
+    css.href='/app-sidebar.css?v=20261225-v26';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -390,11 +390,11 @@ document.querySelectorAll('img').forEach(img=>{
   if(window.__FRIFAS_HELPER__||!document.body)return;
   window.__FRIFAS_HELPER__=true;
   const answers={
-    ultimas:'As matérias mais recentes ficam no topo da <a href="/noticias.html">página de notícias</a>, em ordem cronológica. A mais nova agora é <a href="/queda-livre-pro-natal-free-fire-dezembro-2026.html">Queda Livre pro Natal</a>.',
+    ultimas:'As mais novas ficam no topo da <a href="/noticias.html">página de notícias</a>. A última que saiu foi a <a href="/virada-suprema-ruinas-da-alvorada-free-fire-dezembro-2026.html">Virada Suprema com o Conjunto Ruínas da Alvorada</a>, no Natal.',
     ob56:'A atualização OB56 está explicada em <a href="/free-fire-ob56-notas-atualizacao-dezembro-2026.html">Free Fire OB56: veja as principais novidades</a>, com as mudanças em Bermuda e os ajustes de personagens.',
     passe:'O Passe Booyah de dezembro é a <a href="/passe-booyah-fruit-frenzy-feira-fatal-dezembro-2026.html">Feira Fatal</a>, com Banan Ana e Melan Silvio, até 31 de dezembro de 2026.',
-    oficial:'Cada matéria mostra o selo <strong>ANÚNCIO OFICIAL</strong> quando a informação veio da Garena, ou <strong>INFORMAÇÃO REPORTADA</strong> quando veio de fonte especializada. Veja a <a href="/politica-editorial.html">política editorial</a>.',
-    contato:'Para correções, sugestões e dúvidas, use a <a href="/contato.html">página de contato</a>. O FRIFAS BRASIL é independente e não tem afiliação oficial com a Garena.'
+    oficial:'Olha o selo na matéria: <strong>Anúncio oficial</strong> é quando veio da Garena. <strong>Informação reportada</strong> é quando veio de site especializado, e a fonte tá citada no texto. Tem mais detalhe na <a href="/politica-editorial.html">política editorial</a>.',
+    contato:'Manda pela <a href="/contato.html">página de contato</a>, que tem o Instagram do site. Se for erro numa matéria, manda o link junto.'
   };
   const btn=document.createElement('button');
   btn.type='button';btn.className='frifasHelperBtn';btn.textContent='Ajuda rápida';
@@ -403,7 +403,7 @@ document.querySelectorAll('img').forEach(img=>{
   panel.className='frifasHelper';panel.hidden=true;panel.setAttribute('role','dialog');
   panel.setAttribute('aria-label','Ajudante FRIFAS, perguntas frequentes do site');
   panel.innerHTML='<button type="button" class="frifasHelperClose" aria-label="Fechar ajudante">×</button>'
-    +'<h2>Como posso ajudar?</h2><p>Sou o ajudante do FRIFAS: respondo as dúvidas mais comuns e te levo direto pra matéria certa. Sem cadastro e sem enviar seus dados pra ninguém.</p>'
+    + '<h2>Dúvidas rápidas</h2><p>Toca numa pergunta que eu te levo direto pra resposta.</p>'
     +'<div class="frifasHelperQs">'
     +'<button type="button" data-q="ultimas">Quais são as notícias mais novas?</button>'
     +'<button type="button" data-q="ob56">O que mudou na OB56?</button>'
