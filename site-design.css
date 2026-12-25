@@ -367,3 +367,67 @@ body{font-size:16px;line-height:1.55}
 .pickTitle{flex:1;font-weight:700;line-height:1.35}
 .shareWhats{background:#1faa55!important;border-color:#1faa55!important;color:#fff!important;font-weight:800}
 @media(max-width:760px){.countdownStrip{grid-template-columns:1fr}.editorPicks .portalCat{display:none}.catBtn{padding:8px 13px;font-size:.84rem}}
+
+/* v24 — correção mobile 25/12/2026: sobreposição no rodapé e "Leia também".
+   Causa: a regra global antiga `nav{position:absolute;top:68px}` do style.css
+   (mobile) atingia também as colunas <nav class="footerCol"> do rodapé,
+   empilhando todas no mesmo ponto; e o mobile-ux.css sobrescrevia o card de
+   "Leia também" para flex com imagem gigante. Esta camada final reseta isso. */
+.siteHeader{background:#0a0c10!important;z-index:1000}
+.siteHeader .headerInner{justify-content:flex-start}
+.siteHeader .brand{margin-right:auto}
+.footerGrid>.footerCol,
+nav.footerCol{
+  position:static!important;
+  top:auto!important;left:auto!important;right:auto!important;
+  display:grid!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  max-height:none!important;
+  overflow:visible!important;
+  width:auto!important;
+}
+.footerGrid{min-width:0}
+.footerCol a{overflow-wrap:anywhere}
+.relatedGrid a{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.relatedGrid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.relatedGrid span{padding:14px}
+@media(max-width:760px){
+  /* Sem estimativa de altura: content-visibility fazia seções pularem e
+     texto vazar sobre o rodapé/cabeçalho ao rolar em celular modesto. */
+  .section,.aboutSection,.newsCard,.newsItem,.compactNews,.eventFeature,.upcomingCard,.articleMedia{
+    content-visibility:visible!important;
+    contain-intrinsic-size:auto!important;
+  }
+  .relatedGrid{grid-template-columns:1fr}
+  .relatedGrid a{display:grid!important;grid-template-columns:104px minmax(0,1fr);align-items:stretch;min-height:0;padding:0!important}
+  .relatedGrid img{width:104px;height:100%;min-height:76px;aspect-ratio:auto;object-fit:cover}
+  .relatedGrid span{display:flex;align-items:center;padding:12px;font-size:.92rem;line-height:1.4}
+  .portalHome{padding-bottom:40px}
+  .siteFooter{padding-bottom:88px}
+  footer{margin-top:36px}
+  .footerGrid{grid-template-columns:1fr 1fr}
+  .footerBrand{grid-column:1/-1}
+}
+@media(max-width:420px){
+  .footerGrid{grid-template-columns:1fr}
+  .relatedGrid a{grid-template-columns:92px minmax(0,1fr)}
+  .relatedGrid img{width:92px}
+}
+
+/* Virada de ano novo 2026→2027: contagem regressiva na home */
+.nySection{padding-top:clamp(28px,4vw,44px)}
+.nyCard{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;padding:22px 24px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;background:var(--bg-soft)}
+.nyText{flex:1 1 260px;min-width:0}
+.nyKicker{margin:0 0 6px;color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.nyText h2{margin:0;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:850;letter-spacing:-.02em}
+.nyWhen{margin:6px 0 0;color:var(--muted-soft);font-size:.92rem}
+.nyUnits{display:flex;gap:10px}
+.nyUnit{min-width:68px;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:center}
+.nyUnit b{display:block;font-size:1.7rem;font-weight:900;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.nyUnit span{display:block;margin-top:5px;color:var(--muted-soft);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.nyDone{flex:1 1 100%;margin:0;font-size:1.15rem;font-weight:800;color:var(--accent)}
+@media(max-width:640px){.nyCard{padding:18px}.nyUnits{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.nyUnit{min-width:0}.nyUnit b{font-size:1.35rem}}

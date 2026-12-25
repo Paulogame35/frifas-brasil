@@ -1,8 +1,8 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261221-v21'],
-    ['data-mobile-ux','/mobile-ux.css?v=20261216-v8']
+    ['data-site-design','/site-design.css?v=20261225-v24'],
+    ['data-mobile-ux','/mobile-ux.css?v=20261225-v24']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261221-v21';
+    css.href='/app-sidebar.css?v=20261225-v24';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -471,7 +471,7 @@ document.querySelectorAll('img').forEach(img=>{
 // só quando o navegador confirma que dá (sem botão morto).
 (function(){
  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').then(reg=>reg.update()).catch(()=>{});});
  }
  let deferred=null;
  window.addEventListener('beforeinstallprompt',event=>{
@@ -542,4 +542,28 @@ document.querySelectorAll('img').forEach(img=>{
   if(!share)return;
   const whats=share.querySelector('.shareWhats');
   if(whats){whats.textContent='Enviar no WhatsApp';const actions=share.querySelector('.shareActions');if(actions)actions.prepend(whats);}
+})();
+(function frifasNewYearCountdown(){
+  const section=document.querySelector('[data-ny-countdown]');
+  if(!section)return;
+  const target=Date.parse('2027-01-01T00:00:00-03:00');
+  const hideAfter=Date.parse('2027-01-02T00:00:00-03:00');
+  const units={d:section.querySelector('[data-ny="d"]'),h:section.querySelector('[data-ny="h"]'),m:section.querySelector('[data-ny="m"]'),s:section.querySelector('[data-ny="s"]')};
+  const box=section.querySelector('.nyUnits');
+  const done=section.querySelector('.nyDone');
+  const pad=n=>String(n).padStart(2,'0');
+  const tick=()=>{
+    const now=Date.now();
+    if(now>=hideAfter){section.hidden=true;return;}
+    if(now>=target){if(box)box.hidden=true;if(done)done.hidden=false;return;}
+    let rest=Math.floor((target-now)/1000);
+    const d=Math.floor(rest/86400);rest%=86400;
+    const h=Math.floor(rest/3600);rest%=3600;
+    const m=Math.floor(rest/60),s=rest%60;
+    if(units.d)units.d.textContent=d;
+    if(units.h)units.h.textContent=pad(h);
+    if(units.m)units.m.textContent=pad(m);
+    if(units.s)units.s.textContent=pad(s);
+  };
+  tick();setInterval(tick,1000);
 })();
