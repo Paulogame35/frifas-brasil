@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261226-v33';
+    css.href='/app-sidebar.css?v=20261226-v34';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -679,4 +679,73 @@ document.querySelectorAll('img').forEach(img=>{
     if(units.s)units.s.textContent=pad(s);
   };
   tick();setInterval(tick,1000);
+})();
+
+// Novidades v34: salvar matéria neste aparelho, leitura confortável
+// (A-/A+ lembrando a preferência) e voltar ao topo. Sem conta, sem login.
+(function frifasReaderTools(){
+  const KEY='frifas-salvos', FONT='frifas-fonte';
+  const readSaved=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(_){return[];}};
+  const writeSaved=list=>{try{localStorage.setItem(KEY,JSON.stringify(list.slice(0,60)));}catch(_){}};
+  // Lista de salvos em Notícias
+  const host=document.querySelector('[data-saved-list]');
+  if(host){
+    const render=()=>{
+      const list=readSaved();host.textContent='';
+      if(!list.length){const p=document.createElement('p');p.className='savedEmpty';p.textContent='Nenhuma matéria salva ainda. Abra uma notícia e toque em “Salvar”.';host.appendChild(p);return;}
+      list.forEach(item=>{
+        const row=document.createElement('div');row.className='savedItem';
+        const a=document.createElement('a');a.href=item.url;a.textContent=item.title;
+        const rm=document.createElement('button');rm.type='button';rm.textContent='Remover';rm.setAttribute('aria-label','Remover dos salvos: '+item.title);
+        rm.addEventListener('click',()=>{writeSaved(readSaved().filter(x=>x.url!==item.url));render();});
+        row.append(a,rm);host.appendChild(row);
+      });
+    };
+    render();
+  }
+  // Ferramentas no artigo
+  const article=document.querySelector('article.article');
+  if(article){
+    const body=article.querySelector('.articleBody')||article;
+    const steps=[0.92,1,1.1,1.22];
+    let step=1;try{const v=parseInt(localStorage.getItem(FONT),10);if(v>=0&&v<steps.length)step=v;}catch(_){}
+    const applyFont=()=>{body.style.setProperty('--reader-scale',steps[step]);try{localStorage.setItem(FONT,String(step));}catch(_){}};
+    applyFont();
+    const tools=document.createElement('div');tools.className='readerTools';tools.setAttribute('aria-label','Ferramentas de leitura');
+    const url=location.pathname.split('/').pop()||'index.html';
+    const title=(article.querySelector('h1')||{}).textContent||document.title;
+    const save=document.createElement('button');save.type='button';save.className='readerBtn readerSave';
+    const paintSave=()=>{const on=readSaved().some(x=>x.url===url);save.textContent=on?'Salva ✓':'Salvar';save.setAttribute('aria-pressed',String(on));};
+    save.addEventListener('click',()=>{
+      const list=readSaved();
+      if(list.some(x=>x.url===url))writeSaved(list.filter(x=>x.url!==url));
+      else writeSaved([{url,title:title.trim(),savedAt:Date.now()},...list]);
+      paintSave();
+    });
+    paintSave();
+    const smaller=document.createElement('button');smaller.type='button';smaller.className='readerBtn';smaller.textContent='A-';smaller.setAttribute('aria-label','Diminuir a letra');
+    smaller.addEventListener('click',()=>{step=Math.max(0,step-1);applyFont();});
+    const bigger=document.createElement('button');bigger.type='button';bigger.className='readerBtn';bigger.textContent='A+';bigger.setAttribute('aria-label','Aumentar a letra');
+    bigger.addEventListener('click',()=>{step=Math.min(steps.length-1,step+1);applyFont();});
+    const copy=document.createElement('button');copy.type='button';copy.className='readerBtn';copy.textContent='Copiar link';
+    copy.addEventListener('click',async()=>{
+      try{
+        if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(location.href);
+        else{const t=document.createElement('textarea');t.value=location.href;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+        copy.textContent='Link copiado';setTimeout(()=>{copy.textContent='Copiar link';},2000);
+      }catch(_){copy.textContent='Não consegui copiar';setTimeout(()=>{copy.textContent='Copiar link';},2000);}
+    });
+    const savedLink=document.createElement('a');savedLink.className='readerBtn readerSavedLink';savedLink.href='noticias.html#salvos';savedLink.textContent='Ver salvas';
+    const label=document.createElement('span');label.className='readerLabel';label.textContent='Leitura';
+    tools.append(label,save,smaller,bigger,copy,savedLink);
+    const lead=body.querySelector('.lead');
+    if(lead)lead.after(tools);else body.prepend(tools);
+  }
+  // Voltar ao topo, discreto, só depois de rolar
+  const top=document.createElement('button');top.type='button';top.className='backTop';top.textContent='↑ Topo';top.setAttribute('aria-label','Voltar ao topo');top.hidden=true;
+  top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.body.appendChild(top);
+  let ticking=false;
+  const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;top.hidden=window.scrollY<700;});};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
