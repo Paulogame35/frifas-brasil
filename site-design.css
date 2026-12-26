@@ -497,3 +497,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff
   .siteHeader .brand img{width:clamp(104px,34vw,128px)!important}
   .urgentBar{margin-top:0!important}
 }
+
+/* v29 — correção 26/12/2026: "Matéria anterior" cobrindo o topo da matéria.
+   Causa: o anterior/próxima é um <nav class="prevNext"> e herdava a regra
+   global antiga `nav{position:absolute;top:68px}` do style.css no mobile,
+   saindo do fim da matéria e caindo sobre selo/data/título. Reset estático,
+   no fluxo normal, depois do conteúdo e antes do "Leia também". */
+nav.prevNext{
+  position:static!important;
+  top:auto!important;left:auto!important;right:auto!important;
+  display:grid!important;
+  width:auto!important;
+  max-height:none!important;
+  margin:28px 0 8px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  z-index:auto!important;
+}
+@media(max-width:640px){
+  nav.prevNext{grid-template-columns:1fr!important;margin:22px 0 8px!important}
+}
