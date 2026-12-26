@@ -29,12 +29,12 @@ assert.match(design, /nav\.footerCol\{[\s\S]*?position:static!important/, 'foote
 assert.match(design, /\.relatedGrid a\{display:grid!important;grid-template-columns:104px/, 'related cards must stay compact on mobile');
 assert.match(design, /content-visibility:visible!important/, 'mobile sections must not use estimated intrinsic heights');
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert.match(sw, /frifas-v27/, 'service worker cache version must be bumped with the fix');
+assert.match(sw, /frifas-v28/, 'service worker cache version must be bumped with the fix');
 assert.match(sw, /isCode/, 'css/js must be network-first so old CSS never mixes with new HTML');
 for (const page of ['index.html','noticias.html','loja-misteriosa-free-fire-furia-das-neves-dezembro-2026.html']) {
   const html = fs.readFileSync(page, 'utf8');
   assert.doesNotMatch(html, /capa-especial-frifas/, page + ' must not use the generic Especial cover');
-  assert.match(html, /site-design\.css\?v=20261225-v27/, page + ' must load the v27 stylesheet');
+  assert.match(html, /site-design\.css\?v=20261226-v28/, page + ' must load the v28 stylesheet');
 }
 
 // Fogos da virada 2027: leves, com prévia e respeito a reduced-motion.
@@ -74,4 +74,19 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(nf, /virada-suprema-ruinas-da-alvorada/, '404 must link the latest article');
   const design2 = fs3.readFileSync('site-design.css', 'utf8');
   assert.match(design2, /:focus-visible/, 'visible keyboard focus required');
+}
+
+// Regressão 26/12/2026: logo do cabeçalho sobreposto à faixa "Últimas" no
+// celular (prints do Cesar). A camada v28 precisa manter o logo à esquerda,
+// dentro do cabeçalho opaco, e a faixa empilhada abaixo dele.
+{
+  const fs4 = require('fs');
+  const design4 = fs4.readFileSync('site-design.css', 'utf8');
+  assert.match(design4, /\.siteHeader \.headerInner>\.brand\{[^}]*order:0!important/, 'brand must stay first in the header, not centered over the strip');
+  assert.match(design4, /\.siteHeader \.headerInner>\.brand\{[^}]*margin:0 auto 0 0!important/, 'brand must hug the left edge of the header');
+  assert.match(design4, /\.siteHeader \.headerInner>\.brand\{[^}]*position:static!important/, 'brand must not be absolutely positioned over the strip');
+  assert.match(design4, /\.urgentBar\{\s*position:relative!important;\s*z-index:1!important/, 'latest strip must stack below the sticky header');
+  assert.match(design4, /\.siteHeader\{[^}]*background:#0a0c10!important/, 'header must be opaque so the strip never shows through');
+  const sw4 = fs4.readFileSync('sw.js', 'utf8');
+  assert.match(sw4, /frifas-v28/, 'service worker cache must be v28 with the header fix');
 }

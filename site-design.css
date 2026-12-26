@@ -449,3 +449,51 @@ nav.footerCol{
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:3px;border-radius:6px}
 .errorLatest{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
 .errorLatest a{display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;text-decoration:none}
+
+/* v28 — correção 26/12/2026: logo sobreposto à faixa "Últimas" no celular.
+   Causa: regras antigas do style.css punham a marca com order:2 e
+   margin-left:auto no mobile (pensado para o menu à esquerda), e outra
+   camada somava margin-right:auto — logo centralizado, fora do lugar, com
+   a faixa rolando atrás do cabeçalho. Esta camada final fixa o logo à
+   esquerda, dentro do cabeçalho opaco, e a faixa empilhada logo abaixo. */
+.siteHeader{
+  position:sticky!important;
+  top:0!important;
+  z-index:1000!important;
+  background:#0a0c10!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.siteHeader .headerInner{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  height:100%;
+  min-height:0!important;
+}
+.siteHeader .headerInner>.brand{
+  order:0!important;
+  position:static!important;
+  transform:none!important;
+  margin:0 auto 0 0!important;
+  display:flex!important;
+  align-items:center!important;
+  align-self:center!important;
+  flex:0 0 auto!important;
+}
+.siteHeader .brand img{
+  display:block!important;
+  height:auto!important;
+  max-height:36px!important;
+}
+.urgentBar{
+  position:relative!important;
+  z-index:1!important;
+  clear:both;
+}
+@media(max-width:760px){
+  .siteHeader{height:64px!important;min-height:64px!important}
+  .siteHeader .headerInner{height:64px!important;width:calc(100% - 32px)!important}
+  .siteHeader .brand img{width:clamp(104px,34vw,128px)!important}
+  .urgentBar{margin-top:0!important}
+}
