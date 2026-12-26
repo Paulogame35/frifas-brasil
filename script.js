@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261226-v29';
+    css.href='/app-sidebar.css?v=20261226-v33';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -130,11 +130,28 @@ function normalizeMenu(menu){
   const isMobile=()=>mobileQuery.matches;
   let isOpen=false;
 
+  /* Desktop (PC): menu no topo, ao lado do logo, igual à página 404.
+     Celular: menu dentro da gaveta lateral. O rail recolhido no desktop
+     ficava vazio/cortado, por isso não é mais usado acima de 760px. */
+  const placeNav=()=>{
+    if(isMobile()){
+      nav.classList.remove('headerNav');
+      nav.id='appSidebarNav';
+      if(nav.parentElement!==sidebar)sidebar.insertBefore(nav,footer);
+      toggle.hidden=false;
+    }else{
+      nav.classList.add('headerNav');
+      nav.id='headerNav';
+      if(nav.parentElement!==headerInner)headerInner.insertBefore(nav,toggle);
+      toggle.hidden=true;
+    }
+  };
+
   document.addEventListener('frifas:close-sidebar',()=>setOpen(false));
   const setOpen=(open,options={})=>{
     isOpen=Boolean(open);
-    document.body.classList.toggle('appSidebarOpen',isOpen);
-    document.body.classList.toggle('appSidebarCollapsed',!isOpen&&!isMobile());
+    document.body.classList.toggle('appSidebarOpen',isOpen&&isMobile());
+    document.body.classList.remove('appSidebarCollapsed');
     toggle.setAttribute('aria-expanded',String(isOpen));
     toggle.setAttribute('aria-label',isOpen?'Fechar menu principal':'Abrir menu principal');
     toggle.textContent=isOpen?'×':'☰';
@@ -171,8 +188,9 @@ function normalizeMenu(menu){
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
     }
   });
-  mobileQuery.addEventListener?.('change',()=>setOpen(false));
+  mobileQuery.addEventListener?.('change',()=>{placeNav();setOpen(false);});
   window.addEventListener('pageshow',()=>setOpen(false));
+  placeNav();
   setOpen(false);
   const currentPath=location.pathname.replace(/\/+$/,'')||'/';
   nav.querySelectorAll('a[href]').forEach(link=>{

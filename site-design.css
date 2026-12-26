@@ -50,3 +50,34 @@
 nav.homeChips{position:static!important;top:auto!important;left:auto!important;right:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;flex-direction:row!important}
 .siteHeader nav:not(.mobileNav){position:static!important;top:auto!important;left:auto!important;right:auto!important;display:flex!important;flex-wrap:wrap;gap:4px 18px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 .siteHeader nav:not(.mobileNav) a{padding:8px 0!important}
+
+/* v33 — desktop (PC) corrigido (26/12/2026): menu no topo ao lado do logo,
+   sem rail lateral vazio/cortado; selos sem esticar; grades e rodapé
+   comportados de 1024 a 1920px. Mobile (<=760px) intocado. */
+.homeLeadBadge,.portalCardBody .portalCat{justify-self:start;width:fit-content;max-width:100%}
+@media(min-width:761px){
+ .siteHeader .headerInner{width:min(var(--content),calc(100% - 48px));margin-inline:auto;gap:28px}
+ .siteHeader .brand{margin-right:0!important}
+ .siteHeader .brand img{width:148px;max-height:38px}
+ .siteHeader nav.headerNav{position:static!important;display:flex!important;flex-direction:row!important;align-items:center;gap:6px;margin-left:auto;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;width:auto!important;max-height:none!important;overflow:visible!important}
+ .siteHeader nav.headerNav a{padding:9px 14px!important;border-radius:999px;color:var(--muted-soft);font-size:.86rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+ .siteHeader nav.headerNav a:hover{color:#fff;background:var(--surface2)}
+ .siteHeader nav.headerNav a.active,.siteHeader nav.headerNav a[aria-current="page"]{color:#16100a;background:var(--accent)}
+ .urgentBar{width:100%}
+ .container,.pageHeroInner,.footerInner{width:min(var(--content),calc(100% - 48px));margin-inline:auto}
+ .footerGrid{grid-template-columns:minmax(220px,1.5fr) repeat(4,minmax(120px,1fr))}
+ .article{margin-inline:auto}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .portalLeadGrid{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}
+ .portalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .portalGridSmall{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footerGrid{grid-template-columns:1fr 1fr}
+ .footerBrand{grid-column:1/-1}
+}
+@media(min-width:1600px){
+ .portalMasthead h1{font-size:4.2rem}
+}
+html,body{overflow-x:clip}
+@media(min-width:761px){.siteHeader nav.headerNav a::after{content:none!important;display:none!important}}
+@media(min-width:761px){.siteHeader nav.headerNav a.active,.siteHeader nav.headerNav a[aria-current="page"]{color:#16100a!important;background:var(--accent)!important}}
