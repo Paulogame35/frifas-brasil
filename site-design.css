@@ -45,3 +45,8 @@
  .portalCardTitle{font-size:1.24rem}
  .portalSection{padding-top:42px}
 }
+
+/* Auditoria 26/12/2026 v32: nav.homeChips e menu da 404 fora da regra global antiga de nav */
+nav.homeChips{position:static!important;top:auto!important;left:auto!important;right:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;flex-direction:row!important}
+.siteHeader nav:not(.mobileNav){position:static!important;top:auto!important;left:auto!important;right:auto!important;display:flex!important;flex-wrap:wrap;gap:4px 18px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.siteHeader nav:not(.mobileNav) a{padding:8px 0!important}
