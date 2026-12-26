@@ -54,4 +54,12 @@ assert.match(sitemap, /free-fire-daybreak-anime-ccxp26-dezembro-2026\.html/, 'up
 assert.match(sitemap, /free-fire-ob56-notas-atualizacao-dezembro-2026\.html/, 'OB56 article must be discoverable');
 assert.match(sitemap, /free-fire-fim-de-ano-frifas-nova-alvorada-dezembro-2026\.html/, 'year-end article must be discoverable');
 assert.match(home, /FRIFAS BRASIL é um projeto independente/, 'homepage must retain independent-publisher identity');
+// RSS feed (26/12/2026): descoberta fora do Google, matérias mais novas.
+const feed = fs.readFileSync('feed.xml', 'utf8');
+assert.match(feed, /<rss version="2\.0"/, 'feed.xml must be RSS 2.0');
+assert.ok((feed.match(/<item>/g) || []).length >= 10, 'feed must list recent articles');
+assert.match(feed, /bazar-do-drop-bora-patinar-free-fire-dezembro-2026\.html/, 'feed must include the newest article');
+for (const page of ['index.html','noticias.html','sobre.html','bazar-do-drop-bora-patinar-free-fire-dezembro-2026.html']) {
+  assert.match(fs.readFileSync(page, 'utf8'), /application\/rss\+xml/, page + ' must link the RSS feed');
+}
 console.log('News-only portal regression checks passed: navigation, retired sections, latest verified stories and sitemap.');
