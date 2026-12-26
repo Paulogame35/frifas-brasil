@@ -1,11 +1,11 @@
 // FRIFAS BRASIL — service worker leve.
 // Matérias novas todo dia: navegação é network-first (sempre a versão fresca
 // quando há internet); cache só entra como reserva offline.
-const VERSION='frifas-v27-20261225';
+const VERSION='frifas-v28-20261226';
 const CORE=['/','/index.html','/noticias.html','/sobre.html','/contato.html',
- '/site-design.css?v=20261225-v27','/app-sidebar.css?v=20261225-v27',
- '/mobile-ux.css?v=20261225-v27','/style.css?v=20261225-v27',
- '/script.js?v=20261225-v27','/favicon.svg','/site.webmanifest',
+ '/site-design.css?v=20261226-v28','/app-sidebar.css?v=20261226-v28',
+ '/mobile-ux.css?v=20261226-v28','/style.css?v=20261226-v28',
+ '/script.js?v=20261226-v28','/favicon.svg','/site.webmanifest',
  '/assets/img/frifas-logo.svg','/assets/img/icon-192.svg','/assets/img/icon-512.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
