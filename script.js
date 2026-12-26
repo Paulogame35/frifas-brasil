@@ -1,8 +1,8 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261226-v28'],
-    ['data-mobile-ux','/mobile-ux.css?v=20261226-v28']
+    ['data-site-design','/site-design.css?v=20261226-v29'],
+    ['data-mobile-ux','/mobile-ux.css?v=20261226-v29']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261226-v28';
+    css.href='/app-sidebar.css?v=20261226-v29';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
