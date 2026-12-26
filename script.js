@@ -102,7 +102,7 @@ function normalizeMenu(menu){
   if(!document.querySelector('link[data-app-sidebar-css]')){
     const css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261226-v35';
+    css.href='/app-sidebar.css?v=20261226-v36';
     css.dataset.appSidebarCss='true';
     document.head.appendChild(css);
   }
@@ -748,4 +748,81 @@ document.querySelectorAll('img').forEach(img=>{
   let ticking=false;
   const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;top.hidden=window.scrollY<700;});};
   addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+
+/* v36: Terminando em breve + ouvir matéria + índice + reações (tudo no aparelho) */
+(function(){
+  var fmt=function(ms){if(ms<=0)return'Encerrado';var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d>0?('Faltam '+d+'d '+h+'h'):('Faltam '+h+'h '+m+'min');};
+  var items=[].slice.call(document.querySelectorAll('.endingItem'));
+  if(items.length){
+    items.sort(function(a,b){return new Date(a.dataset.end)-new Date(b.dataset.end);});
+    var list=items[0].parentNode;items.forEach(function(el){list.appendChild(el);});
+    var tick=function(){var now=Date.now();items.forEach(function(el){var end=new Date(el.dataset.end).getTime();el.style.display=end>now?'':'none';var t=el.querySelector('.endingTimer');if(t)t.textContent=fmt(end-now);});};
+    tick();setInterval(tick,30000);
+  }
+  var article=document.querySelector('article.article');if(!article)return;
+  var body=article.querySelector('.articleBody')||article;
+  var tools=body.querySelector('.readerTools');
+  /* Índice rápido */
+  var heads=[].slice.call(body.querySelectorAll('h2')).filter(function(x){return x.id!=='relatedTitle'&&x.textContent.trim();});
+  if(heads.length>=2){
+    var toc=document.createElement('nav');toc.className='articleToc';toc.setAttribute('aria-label','Índice da matéria');
+    var ol=document.createElement('ol');
+    heads.forEach(function(hd,i){if(!hd.id)hd.id='parte-'+(i+1);var li=document.createElement('li');var a=document.createElement('a');a.href='#'+hd.id;a.textContent=hd.textContent.trim();li.appendChild(a);ol.appendChild(li);});
+    toc.innerHTML='<strong>Nesta matéria</strong>';toc.appendChild(ol);
+    if(tools)tools.after(toc);else body.prepend(toc);
+  }
+  /* Ouvir a matéria */
+  if('speechSynthesis' in window){
+    var bar=document.createElement('div');bar.className='listenBar';
+    var play=document.createElement('button');play.type='button';play.className='listenBtn';play.textContent='Ouvir a matéria';
+    var pause=document.createElement('button');pause.type='button';pause.className='listenBtn secondary';pause.textContent='Pausar';pause.hidden=true;
+    var stop=document.createElement('button');stop.type='button';stop.className='listenBtn secondary';stop.textContent='Parar';stop.hidden=true;
+    var label=document.createElement('strong');label.textContent='Áudio';
+    bar.append(label,play,pause,stop);
+    var anchor=body.querySelector('.articleToc')||tools;
+    if(anchor)anchor.after(bar);else body.prepend(bar);
+    var speaking=false;
+    var reset=function(){speaking=false;play.textContent='Ouvir a matéria';pause.hidden=true;stop.hidden=true;pause.textContent='Pausar';};
+    play.addEventListener('click',function(){
+      if(speaking&&speechSynthesis.paused){speechSynthesis.resume();pause.textContent='Pausar';return;}
+      if(speaking)return;
+      var parts=[];
+      body.querySelectorAll('h1,h2,h3,p,li').forEach(function(n){
+        if(n.closest('.readerTools,.articleToc,.listenBar,.reactions'))return;
+        var t=n.textContent.replace(/\s+/g,' ').trim();if(t)parts.push(t);
+      });
+      var text=parts.join('. ');
+      var u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=1;
+      var v=speechSynthesis.getVoices().filter(function(x){return /^pt/i.test(x.lang);})[0];if(v)u.voice=v;
+      u.onend=reset;u.onerror=reset;
+      speechSynthesis.cancel();speechSynthesis.speak(u);speaking=true;
+      play.textContent='Ouvindo…';pause.hidden=false;stop.hidden=false;
+    });
+    pause.addEventListener('click',function(){
+      if(speechSynthesis.paused){speechSynthesis.resume();pause.textContent='Pausar';}
+      else{speechSynthesis.pause();pause.textContent='Continuar';}
+    });
+    stop.addEventListener('click',function(){speechSynthesis.cancel();reset();});
+    addEventListener('pagehide',function(){speechSynthesis.cancel();});
+  }
+  /* Reações no aparelho, sem contagem global inventada */
+  var key='frifas-reactions-v1';var url=location.pathname.split('/').pop()||'index.html';
+  var box=document.createElement('section');box.className='reactions';box.setAttribute('aria-label','Sua reação a esta matéria');
+  box.innerHTML='<strong>O que você achou?</strong>';
+  var row=document.createElement('div');row.className='reactionRow';
+  var opts=[['curti','Curti'],['quente','Tá quente'],['tanto-faz','Tanto faz']];
+  var read=function(){try{return JSON.parse(localStorage.getItem(key)||'{}');}catch(_){return{};}};
+  var paint=function(){var cur=read()[url];row.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.r===cur));});};
+  opts.forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='reactionBtn';b.dataset.r=o[0];b.textContent=o[1];b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){var all=read();if(all[url]===o[0])delete all[url];else all[url]=o[0];try{localStorage.setItem(key,JSON.stringify(all));}catch(_){}paint();});
+    row.appendChild(b);
+  });
+  box.appendChild(row);
+  var note=document.createElement('small');note.textContent='Sua reação fica salva só neste aparelho.';box.appendChild(note);
+  var related=body.querySelector('#relatedTitle');
+  if(related&&related.parentNode)related.parentNode.insertBefore(box,related);
+  else body.appendChild(box);
+  paint();
 })();
