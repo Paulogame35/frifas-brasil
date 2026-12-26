@@ -29,12 +29,12 @@ assert.match(design, /nav\.footerCol\{[\s\S]*?position:static!important/, 'foote
 assert.match(design, /\.relatedGrid a\{display:grid!important;grid-template-columns:104px/, 'related cards must stay compact on mobile');
 assert.match(design, /content-visibility:visible!important/, 'mobile sections must not use estimated intrinsic heights');
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert.match(sw, /frifas-v32/, 'service worker cache version must be bumped with the fix');
+assert.match(sw, /frifas-v33/, 'service worker cache version must be bumped with the fix');
 assert.match(sw, /isCode/, 'css/js must be network-first so old CSS never mixes with new HTML');
 for (const page of ['index.html','noticias.html','loja-misteriosa-free-fire-furia-das-neves-dezembro-2026.html']) {
   const html = fs.readFileSync(page, 'utf8');
   assert.doesNotMatch(html, /capa-especial-frifas/, page + ' must not use the generic Especial cover');
-  assert.match(html, /site-design\.css\?v=20261226-v32/, page + ' must load the v32 stylesheet');
+  assert.match(html, /site-design\.css\?v=20261226-v33/, page + ' must load the v33 stylesheet');
 }
 
 // Fogos da virada 2027: leves, com prévia e respeito a reduced-motion.
@@ -88,7 +88,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design4, /\.urgentBar\{\s*position:relative!important;\s*z-index:1!important/, 'latest strip must stack below the sticky header');
   assert.match(design4, /\.siteHeader\{[^}]*background:#0a0c10!important/, 'header must be opaque so the strip never shows through');
   const sw4 = fs4.readFileSync('sw.js', 'utf8');
-  assert.match(sw4, /frifas-v32/, 'service worker cache must be v32 with the header fix');
+  assert.match(sw4, /frifas-v33/, 'service worker cache must be v33 with the header fix');
 }
 
 // Regressão 26/12/2026 (2): "Matéria anterior" (nav.prevNext) herdava
@@ -99,10 +99,10 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design5, /nav\.prevNext\{\s*position:static!important/, 'prev/next nav must stay in flow at the end of the article');
   assert.match(design5, /nav\.prevNext\{[^}]*top:auto!important/, 'prev/next nav must not pin to the top of the page');
   const sw5 = fs5.readFileSync('sw.js', 'utf8');
-  assert.match(sw5, /frifas-v32/, 'service worker cache must be v32');
+  assert.match(sw5, /frifas-v33/, 'service worker cache must be v33');
 }
 
-// Regressão 26/12/2026 (3): home visivelmente nova (v32) — manchete do dia,
+// Regressão 26/12/2026 (3): home visivelmente nova (v31) — manchete do dia,
 // atalhos de categoria e destaques numerados não podem sumir.
 {
   const fs6 = require('fs');
@@ -115,10 +115,10 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design6, /counter\(sideRank\)/, 'side highlights must be numbered');
   assert.match(design6, /\.portalCard\{[^}]*border-top:4px solid var\(--accent\)/, 'cards must keep the orange top bar');
   const sw6 = fs6.readFileSync('sw.js', 'utf8');
-  assert.match(sw6, /frifas-v32/, 'service worker cache must be v32');
+  assert.match(sw6, /frifas-v33/, 'service worker cache must be v33');
 }
 
-// Regressão auditoria 26/12/2026 (v32): chips da home e menu da 404 são <nav>
+// Regressão auditoria 26/12/2026 (v32, mantida na v33): chips da home e menu da 404 são <nav>
 // e não podem herdar position:absolute/display:none da regra global antiga.
 {
   const fs7 = require('fs');
@@ -127,4 +127,27 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design7, /\.siteHeader nav:not\(\.mobileNav\)\{[^}]*display:flex!important/, '404 header nav must stay visible on mobile');
   const ob56 = fs7.readFileSync('ob56-servidor-avancado-previsao-novembro-2026.html', 'utf8');
   assert.equal((ob56.match(/<div\b/g) || []).length, (ob56.match(/<\/div>/g) || []).length, 'ob56 article divs must balance');
+}
+
+// Regressão desktop/PC 26/12/2026 (v33): no computador o rail lateral
+// recolhido ficava vazio e cortado (ícones nunca casavam com os hrefs) e
+// não havia menu no topo. Desktop: menu no cabeçalho, sem rail, sem
+// rolagem horizontal, container limitado, selos sem esticar.
+{
+  const fs8 = require('fs');
+  const sidebar8 = fs8.readFileSync('app-sidebar.css', 'utf8');
+  const design8 = fs8.readFileSync('site-design.css', 'utf8');
+  const runtime8 = fs8.readFileSync('script.js', 'utf8');
+  assert.match(sidebar8, /@media\(min-width:761px\)\{[\s\S]*?\.appSidebar,\.appSidebarToggle,\.appSidebarBackdrop\{display:none!important\}/, 'desktop must not show the broken sidebar rail');
+  assert.match(sidebar8, /@media\(min-width:761px\)\{[\s\S]*?padding-left:0!important/, 'desktop body must not reserve rail space');
+  assert.match(sidebar8, /a\[href\$="index\.html"\]::before/, 'sidebar icons must match relative hrefs');
+  assert.match(runtime8, /placeNav/, 'runtime must place nav by viewport');
+  assert.match(runtime8, /headerNav/, 'desktop nav must live in the header');
+  assert.match(design8, /nav\.headerNav\{[^}]*display:flex!important/, 'desktop header nav must be a visible row');
+  assert.match(design8, /nav\.headerNav a::after\{content:none!important/, 'active desktop nav text must not be covered by underline layer');
+  assert.match(design8, /\.homeLeadBadge,\.portalCardBody \.portalCat\{justify-self:start/, 'badges must not stretch full width in grids');
+  assert.match(design8, /html,body\{overflow-x:clip\}/, 'no horizontal scrolling on desktop');
+  assert.match(design8, /@media\(min-width:761px\) and \(max-width:1100px\)\{[\s\S]*?\.portalGrid\{grid-template-columns:repeat\(2/, 'card grid must breathe at 1024px');
+  const sw8 = fs8.readFileSync('sw.js', 'utf8');
+  assert.match(sw8, /frifas-v33/, 'service worker cache must be v33 with the desktop fix');
 }
