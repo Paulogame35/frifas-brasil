@@ -29,12 +29,12 @@ assert.match(design, /nav\.footerCol\{[\s\S]*?position:static!important/, 'foote
 assert.match(design, /\.relatedGrid a\{display:grid!important;grid-template-columns:104px/, 'related cards must stay compact on mobile');
 assert.match(design, /content-visibility:visible!important/, 'mobile sections must not use estimated intrinsic heights');
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert.match(sw, /frifas-v34/, 'service worker cache version must be bumped with the fix');
+assert.match(sw, /frifas-v35/, 'service worker cache version must be bumped with the fix');
 assert.match(sw, /isCode/, 'css/js must be network-first so old CSS never mixes with new HTML');
 for (const page of ['index.html','noticias.html','loja-misteriosa-free-fire-furia-das-neves-dezembro-2026.html']) {
   const html = fs.readFileSync(page, 'utf8');
   assert.doesNotMatch(html, /capa-especial-frifas/, page + ' must not use the generic Especial cover');
-  assert.match(html, /site-design\.css\?v=20261226-v34/, page + ' must load the v34 stylesheet');
+  assert.match(html, /site-design\.css\?v=20261226-v35/, page + ' must load the v35 stylesheet');
 }
 
 // Fogos da virada 2027: leves, com prévia e respeito a reduced-motion.
@@ -88,7 +88,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design4, /\.urgentBar\{\s*position:relative!important;\s*z-index:1!important/, 'latest strip must stack below the sticky header');
   assert.match(design4, /\.siteHeader\{[^}]*background:#0a0c10!important/, 'header must be opaque so the strip never shows through');
   const sw4 = fs4.readFileSync('sw.js', 'utf8');
-  assert.match(sw4, /frifas-v34/, 'service worker cache must be v33 with the header fix');
+  assert.match(sw4, /frifas-v35/, 'service worker cache must be v33 with the header fix');
 }
 
 // Regressão 26/12/2026 (2): "Matéria anterior" (nav.prevNext) herdava
@@ -99,7 +99,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design5, /nav\.prevNext\{\s*position:static!important/, 'prev/next nav must stay in flow at the end of the article');
   assert.match(design5, /nav\.prevNext\{[^}]*top:auto!important/, 'prev/next nav must not pin to the top of the page');
   const sw5 = fs5.readFileSync('sw.js', 'utf8');
-  assert.match(sw5, /frifas-v34/, 'service worker cache must be v33');
+  assert.match(sw5, /frifas-v35/, 'service worker cache must be v33');
 }
 
 // Regressão 26/12/2026 (3): home visivelmente nova (v31) — manchete do dia,
@@ -115,7 +115,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design6, /counter\(sideRank\)/, 'side highlights must be numbered');
   assert.match(design6, /\.portalCard\{[^}]*border-top:4px solid var\(--accent\)/, 'cards must keep the orange top bar');
   const sw6 = fs6.readFileSync('sw.js', 'utf8');
-  assert.match(sw6, /frifas-v34/, 'service worker cache must be v33');
+  assert.match(sw6, /frifas-v35/, 'service worker cache must be v33');
 }
 
 // Regressão auditoria 26/12/2026 (v32, mantida na v33): chips da home e menu da 404 são <nav>
@@ -149,7 +149,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design8, /html,body\{overflow-x:clip\}/, 'no horizontal scrolling on desktop');
   assert.match(design8, /@media\(min-width:761px\) and \(max-width:1100px\)\{[\s\S]*?\.portalGrid\{grid-template-columns:repeat\(2/, 'card grid must breathe at 1024px');
   const sw8 = fs8.readFileSync('sw.js', 'utf8');
-  assert.match(sw8, /frifas-v34/, 'service worker cache must be v33 with the desktop fix');
+  assert.match(sw8, /frifas-v35/, 'service worker cache must be v33 with the desktop fix');
 }
 
 // Novidades v34: prazos na home, salvos locais, fonte ajustável, topo.
@@ -164,3 +164,9 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(runtime,/backTop/,'back-to-top must exist');
   assert.match(runtime,/Copiar link/,'copy link must exist');
 }
+// v35 esports home
+const home35=fs.readFileSync('index.html','utf8');
+assert.match(home35,/esportsHome/,'home must use esports layout');
+assert.match(home35,/catRowTrack/,'home must show category rows');
+assert.match(home35,/Mais recentes/,'home must show recent editorial list');
+assert.match(home35,/Fique de olho nos prazos/,'deadlines preserved');
