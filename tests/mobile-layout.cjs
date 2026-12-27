@@ -207,3 +207,22 @@ console.log('v40 performance regressions ok');
   assert.match(sw41,/frifas-v41/,'SW v41');
 }
 console.log('v41 gemini-check regressions ok');
+
+// v42: auditoria de duplicacao/navegacao (home sem repetir materia entre secoes)
+{
+  const home42=fs.readFileSync('index.html','utf8');
+  const sec42=(id)=>{const i=home42.indexOf('id="'+id+'"');const s=home42.lastIndexOf('<section',i);const e=home42.indexOf('</section>',i);return home42.slice(s,e);};
+  const cards42=(s)=>[...s.matchAll(/<a class="portalCard"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+  const ult42=cards42(sec42('ultimasTitle'));
+  const atu42=cards42(sec42('atualizacoesTitle'));
+  assert.equal(new Set(ult42).size,ult42.length,'Ultimas sem card duplicado');
+  assert.ok(!ult42.includes('desafio-natalino-tickets-free-fire-dezembro-2026.html'),'manchete nao repete em Ultimas');
+  assert.ok(!ult42.includes('storm-arena-ffws-novembro-2026.html'),'materia fora do catalogo nao fica na home');
+  assert.ok(!atu42.some(h=>ult42.includes(h)),'Atualizacoes nao repete card de Ultimas');
+  assert.ok(!sec42('eventosTitle').includes('portalCard'),'Para nao perder nada e lista de prazos, sem card duplicado');
+  for (const f42 of ['guardioes-do-oeste-passe-booyah-outubro-2026.html','trilha-turbo-rock-lee-outubro-2026.html']) {
+    const ps42=[...fs.readFileSync(f42,'utf8').matchAll(/<p[^>]*>(.*?)<\/p>/gs)].map(m=>m[1].replace(/<[^>]+>/g,'').trim()).filter(p=>p.length>60);
+    assert.equal(new Set(ps42).size,ps42.length,f42+' sem paragrafo duplicado');
+  }
+}
+console.log('v42 dedupe regressions ok');
