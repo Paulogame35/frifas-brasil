@@ -29,12 +29,12 @@ assert.match(design, /nav\.footerCol\{[\s\S]*?position:static!important/, 'foote
 assert.match(design, /\.relatedGrid a\{display:grid!important;grid-template-columns:104px/, 'related cards must stay compact on mobile');
 assert.match(design, /content-visibility:visible!important/, 'mobile sections must not use estimated intrinsic heights');
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert.match(sw, /frifas-v43/, 'service worker cache version must be bumped with the fix');
+assert.match(sw, /frifas-v46/, 'service worker cache version must be bumped with the fix');
 assert.match(sw, /isCode/, 'css/js must be network-first so old CSS never mixes with new HTML');
 for (const page of ['index.html','noticias.html','loja-misteriosa-free-fire-furia-das-neves-dezembro-2026.html']) {
   const html = fs.readFileSync(page, 'utf8');
   assert.doesNotMatch(html, /capa-especial-frifas/, page + ' must not use the generic Especial cover');
-  assert.match(html, /site-design\.css\?v=20261227-v41/, page + ' must load the v40 stylesheet');
+  assert.match(html, /site-design\.css\?v=20261227-v46/, page + ' must load the v40 stylesheet');
 }
 
 // Fogos da virada 2027: leves, com prévia e respeito a reduced-motion.
@@ -88,7 +88,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design4, /\.urgentBar\{\s*position:relative!important;\s*z-index:1!important/, 'latest strip must stack below the sticky header');
   assert.match(design4, /\.siteHeader\{[^}]*background:#0a0c10!important/, 'header must be opaque so the strip never shows through');
   const sw4 = fs4.readFileSync('sw.js', 'utf8');
-  assert.match(sw4, /frifas-v43/, 'service worker cache must be v37 with the header fix');
+  assert.match(sw4, /frifas-v46/, 'service worker cache must be v37 with the header fix');
 }
 
 // Regressão 26/12/2026 (2): "Matéria anterior" (nav.prevNext) herdava
@@ -99,7 +99,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design5, /nav\.prevNext\{\s*position:static!important/, 'prev/next nav must stay in flow at the end of the article');
   assert.match(design5, /nav\.prevNext\{[^}]*top:auto!important/, 'prev/next nav must not pin to the top of the page');
   const sw5 = fs5.readFileSync('sw.js', 'utf8');
-  assert.match(sw5, /frifas-v43/, 'service worker cache must be v37');
+  assert.match(sw5, /frifas-v46/, 'service worker cache must be v37');
 }
 
 // Regressão 26/12/2026 (3): home visivelmente nova (v31) — manchete do dia,
@@ -115,7 +115,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design6, /counter\(sideRank\)/, 'side highlights must be numbered');
   assert.match(design6, /\.portalCard\{[^}]*border-top:4px solid var\(--accent\)/, 'cards must keep the orange top bar');
   const sw6 = fs6.readFileSync('sw.js', 'utf8');
-  assert.match(sw6, /frifas-v43/, 'service worker cache must be v37');
+  assert.match(sw6, /frifas-v46/, 'service worker cache must be v37');
 }
 
 // Regressão auditoria 26/12/2026 (v32, mantida na v33): chips da home e menu da 404 são <nav>
@@ -149,7 +149,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design8, /html,body\{overflow-x:clip\}/, 'no horizontal scrolling on desktop');
   assert.match(design8, /@media\(min-width:761px\) and \(max-width:1100px\)\{[\s\S]*?\.portalGrid\{grid-template-columns:repeat\(2/, 'card grid must breathe at 1024px');
   const sw8 = fs8.readFileSync('sw.js', 'utf8');
-  assert.match(sw8, /frifas-v43/, 'service worker cache must be v37 with the desktop fix');
+  assert.match(sw8, /frifas-v46/, 'service worker cache must be v37 with the desktop fix');
 }
 
 // Performance regressions (PageSpeed 2026-12-27: mobile LCP 4.9s).
@@ -161,18 +161,18 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(home,/<img loading="eager"[^>]*capa-desafio-natalino-640\.svg[^>]*srcset=/,'hero cover must be eager with srcset, never lazy');
   assert.doesNotMatch(home,/<script[^>]*adsbygoogle/,'AdSense must not load in the head');
   assert.match(runtime9,/loadAdsWhenIdle/,'AdSense loads when idle via script.js');
-  assert.match(runtime9,/site-design\.css\?v=20261227-v41/,'CSS fallback must use the current cache version');
+  assert.match(runtime9,/site-design\.css\?v=20261227-v46/,'CSS fallback must use the current cache version');
 }
 
 // v40 performance: sidebar CSS merged into site-design (one less blocking request)
 const home39=fs.readFileSync('index.html','utf8');
 assert.doesNotMatch(home39,/app-sidebar\.css/,'app-sidebar.css must be merged, not a blocking link');
 assert.match(home39,/rel="preconnect" href="https:\/\/pagead2\.googlesyndication\.com"/,'AdSense preconnect');
-assert.match(home39,/rel="preload" as="script" href="script\.js\?v=20261227-v41"/,'script preload');
+assert.match(home39,/rel="preload" as="script" href="script\.js\?v=20261227-v46"/,'script preload');
 const sw39=fs.readFileSync('sw.js','utf8');
-assert.match(sw39,/frifas-v43/,'SW v40');
+assert.match(sw39,/frifas-v46/,'SW v40');
 assert.match(sw39,/versioned/,'versioned CSS/JS cache-first');
-assert.match(sw39,/home-polish\.css\?v=20261227-v41/,'home-polish in SW core');
+assert.match(sw39,/home-polish\.css\?v=20261227-v46/,'home-polish in SW core');
 const design39=fs.readFileSync('site-design.css','utf8');
 assert.ok(design39.length>40000,'site-design carries merged sidebar rules');
 console.log('v40 performance regressions ok');
@@ -190,7 +190,7 @@ console.log('v40 performance regressions ok');
   assert.match(news40,/srcset="assets\/img\/capa-[\w-]+-640\.svg 640w/,'noticias cards must offer 640w covers');
   assert.ok(fs.existsSync('assets/img/capa-loja-misteriosa-neves-640.svg'),'640w cover file exists');
   const sw40=fs.readFileSync('sw.js','utf8');
-  assert.match(sw40,/frifas-v43/,'SW v40');
+  assert.match(sw40,/frifas-v46/,'SW v40');
   assert.doesNotMatch(sw40,/mobile-ux/,'SW core must not cache merged mobile-ux');
 }
 console.log('v40 performance regressions ok');
@@ -204,7 +204,7 @@ console.log('v40 performance regressions ok');
   assert.match(art41,/capa-desafio-natalino-realista\.svg"[^>]*loading="eager"[^>]*fetchpriority="high"/,'hero cover eager + fetchpriority high');
   assert.match(art41,/class="deadlineNote"[^<]*<strong>Prazo:<\/strong> encerra segunda-feira, 28\/12, às 3h59/,'deadline box under the title');
   const sw41=fs.readFileSync('sw.js','utf8');
-  assert.match(sw41,/frifas-v45/,'SW v45');
+  assert.match(sw41,/frifas-v46/,'SW v45');
 }
 console.log('v41 gemini-check regressions ok');
 
@@ -245,7 +245,7 @@ console.log('v42 dedupe regressions ok');
     assert.match(svg43,/#ffd23f/,f43+' logo novo amarelo');
   }
   const sw43=fs.readFileSync('sw.js','utf8');
-  assert.match(sw43,/frifas-v45/,'SW v45 com logo novo');
+  assert.match(sw43,/frifas-v46/,'SW v45 com logo novo');
   assert.match(sw43,/icon-maskable\.svg/,'maskable no cache do app');
 }
 console.log('v43 logo/app regressions ok');
@@ -258,6 +258,37 @@ console.log('v43 logo/app regressions ok');
   assert.ok(!home45.includes('Bem-vindo ao FRIFAS Brasil'),'sem frase de boas-vindas da abertura');
   assert.ok(!/\.abertura\{/.test(home45),'sem CSS da abertura');
   const sw45=fs.readFileSync('sw.js','utf8');
-  assert.match(sw45,/frifas-v45/,'SW v45 sem abertura');
+  assert.match(sw45,/frifas-v46/,'SW v45 sem abertura');
 }
 console.log('v45 sem-abertura regressions ok');
+
+// v46: auditoria 9 itens (ItemList, campeonato fora, selos, categoria, contato, encerrado, datas)
+{
+  const home46=fs.readFileSync('index.html','utf8');
+  const positions=[...home46.matchAll(/"position":(\d+)/g)].map(m=>Number(m[1]));
+  assert.deepEqual(positions,[1,2,3,4,5,6,7,8,9,10,11,12,13],'ItemList posicoes sequenciais');
+  assert.ok(home46.includes('codiguin-free-fire-como-resgatar-recompensas-gratis.html'),'ItemList com codiguin');
+  const sitemap46=fs.readFileSync('sitemap.xml','utf8');
+  const feed46=fs.readFileSync('feed.xml','utf8');
+  for (const slug46 of ['storm-arena-ffws','ffws-global-finals','fluxo-w7m']) {
+    assert.ok(!sitemap46.includes(slug46),'sitemap sem campeonato '+slug46);
+    assert.ok(!feed46.includes(slug46),'feed sem campeonato '+slug46);
+  }
+  for (const f46 of ['storm-arena-ffws-novembro-2026.html','ffws-global-finals-2026-bangkok-novembro.html','fluxo-w7m-campeao-ffws-brasil-2026-split-2.html']) {
+    assert.match(fs.readFileSync(f46,'utf8'),/name="robots" content="noindex,follow"/,f46+' noindex');
+  }
+  const noticias46=fs.readFileSync('noticias.html','utf8');
+  assert.match(noticias46,/data-category="geral" href="codiguin-/,'codiguin em Geral');
+  assert.ok(!noticias46.includes('Novidades do jogo'),'sem etiqueta dupla antiga');
+  const contato46=fs.readFileSync('contato.html','utf8');
+  assert.match(contato46,/href="https:\/\/www\.instagram\.com\/sants7\.x\/"/,'instagram clicavel');
+  assert.ok(!contato46.includes('equipe editorial'),'sem equipe inventada no contato');
+  const sobre46=fs.readFileSync('sobre.html','utf8');
+  assert.ok(sobre46.includes('Loja e passe e Geral'),'sobre cita todas as categorias');
+  const kelly46=fs.readFileSync('live-kelly-free-fire-drops-estilhacos-dezembro-2026.html','utf8');
+  assert.ok(kelly46.includes('Encerrado:</strong> o prazo desta matéria já passou'),'aviso encerrado live Kelly');
+  assert.ok(!kelly46.includes('Equipe FRIFAS'),'sem assinatura de equipe');
+  const sw46=fs.readFileSync('sw.js','utf8');
+  assert.match(sw46,/frifas-v46/,'SW v46');
+}
+console.log('v46 auditoria9 regressions ok');
