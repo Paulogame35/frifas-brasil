@@ -1,8 +1,8 @@
 /* FRIFAS BRASIL — navegação única, sem menus duplicados. */
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261226-v29'],
-    ['data-mobile-ux','/mobile-ux.css?v=20261226-v29']
+    ['data-site-design','/site-design.css?v=20261227-v38'],
+    ['data-mobile-ux','/mobile-ux.css?v=20261227-v38']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -679,4 +679,18 @@ document.querySelectorAll('img').forEach(img=>{
     if(units.s)units.s.textContent=pad(s);
   };
   tick();setInterval(tick,1000);
+})();
+
+// AdSense fora do caminho critico: carrega so com o navegador ocioso (home).
+(function loadAdsWhenIdle(){
+  if(!/(^\/|index\.html)$/.test(location.pathname))return;
+  const start=()=>{
+    if(document.querySelector('script[src*="adsbygoogle"]'))return;
+    const s=document.createElement('script');
+    s.async=true;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8862104314148474';
+    document.head.appendChild(s);
+  };
+  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:4000});
+  else window.addEventListener('load',()=>setTimeout(start,1500),{once:true});
 })();
