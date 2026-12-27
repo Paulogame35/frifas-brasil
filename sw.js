@@ -1,7 +1,7 @@
 // FRIFAS BRASIL — service worker leve.
 // Matérias novas todo dia: navegação é network-first (sempre a versão fresca
 // quando há internet); cache só entra como reserva offline.
-const VERSION='frifas-v44-20261227';
+const VERSION='frifas-v45-20261227';
 const CORE=['/','/index.html','/noticias.html','/sobre.html','/contato.html',
  '/site-design.css?v=20261227-v41','/home-polish.css?v=20261227-v41',
 '/style.css?v=20261227-v41',
