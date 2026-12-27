@@ -204,7 +204,7 @@ console.log('v40 performance regressions ok');
   assert.match(art41,/capa-desafio-natalino-realista\.svg"[^>]*loading="eager"[^>]*fetchpriority="high"/,'hero cover eager + fetchpriority high');
   assert.match(art41,/class="deadlineNote"[^<]*<strong>Prazo:<\/strong> encerra segunda-feira, 28\/12, às 3h59/,'deadline box under the title');
   const sw41=fs.readFileSync('sw.js','utf8');
-  assert.match(sw41,/frifas-v43/,'SW v41');
+  assert.match(sw41,/frifas-v44/,'SW v44');
 }
 console.log('v41 gemini-check regressions ok');
 
@@ -245,7 +245,23 @@ console.log('v42 dedupe regressions ok');
     assert.match(svg43,/#ffd23f/,f43+' logo novo amarelo');
   }
   const sw43=fs.readFileSync('sw.js','utf8');
-  assert.match(sw43,/frifas-v43/,'SW v43 com logo novo');
+  assert.match(sw43,/frifas-v44/,'SW v44 com logo novo');
   assert.match(sw43,/icon-maskable\.svg/,'maskable no cache do app');
 }
 console.log('v43 logo/app regressions ok');
+
+// v44: animacao de abertura (logo + boas-vindas, uma vez por sessao)
+{
+  const home44=fs.readFileSync('index.html','utf8');
+  assert.match(home44,/class="abertura" id="abertura"/,'tela de abertura na home');
+  assert.match(home44,/Bem-vindo ao FRIFAS Brasil/,'frase de boas-vindas');
+  assert.match(home44,/seu portal de notícias de Free Fire/,'frase do portal');
+  assert.match(home44,/assets\/img\/icon-512\.svg/,'logo novo na abertura');
+  assert.match(home44,/sessionStorage\.getItem\('frifas-abertura-v1'\)/,'uma vez por sessao');
+  assert.match(home44,/prefers-reduced-motion:reduce/,'respeita movimento reduzido');
+  assert.match(home44,/aberturaSai \.45s ease 1\.35s forwards/,'saida suave breve');
+  assert.match(home44,/addEventListener\('click'/,'toque pula a abertura');
+  const sw44=fs.readFileSync('sw.js','utf8');
+  assert.match(sw44,/frifas-v44/,'SW v44 com abertura');
+}
+console.log('v44 abertura regressions ok');
