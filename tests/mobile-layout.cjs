@@ -186,7 +186,7 @@ console.log('v40 performance regressions ok');
   assert.equal(cssLinks(news40),2,'noticias must have exactly 2 blocking stylesheets');
   assert.doesNotMatch(home40,/mobile-ux\.css/,'mobile-ux must be merged, not a blocking link');
   assert.ok(fs.statSync('style.css').size<80000,'style.css pruned of dead rules');
-  assert.match(home40,/capa-ruinas-da-alvorada-640\.svg 640w/,'home cards must offer 640w covers');
+  assert.match(home40,/capa-codiguin-recompensas-640\.svg 640w/,'home cards must offer 640w covers');
   assert.match(news40,/srcset="assets\/img\/capa-[\w-]+-640\.svg 640w/,'noticias cards must offer 640w covers');
   assert.ok(fs.existsSync('assets/img/capa-loja-misteriosa-neves-640.svg'),'640w cover file exists');
   const sw40=fs.readFileSync('sw.js','utf8');
