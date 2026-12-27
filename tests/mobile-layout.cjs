@@ -204,7 +204,7 @@ console.log('v40 performance regressions ok');
   assert.match(art41,/capa-desafio-natalino-realista\.svg"[^>]*loading="eager"[^>]*fetchpriority="high"/,'hero cover eager + fetchpriority high');
   assert.match(art41,/class="deadlineNote"[^<]*<strong>Prazo:<\/strong> encerra segunda-feira, 28\/12, às 3h59/,'deadline box under the title');
   const sw41=fs.readFileSync('sw.js','utf8');
-  assert.match(sw41,/frifas-v44/,'SW v44');
+  assert.match(sw41,/frifas-v45/,'SW v45');
 }
 console.log('v41 gemini-check regressions ok');
 
@@ -245,23 +245,19 @@ console.log('v42 dedupe regressions ok');
     assert.match(svg43,/#ffd23f/,f43+' logo novo amarelo');
   }
   const sw43=fs.readFileSync('sw.js','utf8');
-  assert.match(sw43,/frifas-v44/,'SW v44 com logo novo');
+  assert.match(sw43,/frifas-v45/,'SW v45 com logo novo');
   assert.match(sw43,/icon-maskable\.svg/,'maskable no cache do app');
 }
 console.log('v43 logo/app regressions ok');
 
-// v44: animacao de abertura (logo + boas-vindas, uma vez por sessao)
+// v45: animacao de abertura removida a pedido do Cesar (logo/app do v43 ficam)
 {
-  const home44=fs.readFileSync('index.html','utf8');
-  assert.match(home44,/class="abertura" id="abertura"/,'tela de abertura na home');
-  assert.match(home44,/Bem-vindo ao FRIFAS Brasil/,'frase de boas-vindas');
-  assert.match(home44,/seu portal de notícias de Free Fire/,'frase do portal');
-  assert.match(home44,/assets\/img\/icon-512\.svg/,'logo novo na abertura');
-  assert.match(home44,/sessionStorage\.getItem\('frifas-abertura-v1'\)/,'uma vez por sessao');
-  assert.match(home44,/prefers-reduced-motion:reduce/,'respeita movimento reduzido');
-  assert.match(home44,/aberturaSai \.45s ease 1\.35s forwards/,'saida suave breve');
-  assert.match(home44,/addEventListener\('click'/,'toque pula a abertura');
-  const sw44=fs.readFileSync('sw.js','utf8');
-  assert.match(sw44,/frifas-v44/,'SW v44 com abertura');
+  const home45=fs.readFileSync('index.html','utf8');
+  assert.ok(!home45.includes('class="abertura"'),'sem tela de abertura na home');
+  assert.ok(!home45.includes('frifas-abertura-v1'),'sem sessionStorage da abertura');
+  assert.ok(!home45.includes('Bem-vindo ao FRIFAS Brasil'),'sem frase de boas-vindas da abertura');
+  assert.ok(!/\.abertura\{/.test(home45),'sem CSS da abertura');
+  const sw45=fs.readFileSync('sw.js','utf8');
+  assert.match(sw45,/frifas-v45/,'SW v45 sem abertura');
 }
-console.log('v44 abertura regressions ok');
+console.log('v45 sem-abertura regressions ok');
