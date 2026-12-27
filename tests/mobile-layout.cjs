@@ -54,7 +54,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   for (const page of ['index.html', 'sobre.html', 'contato.html', 'noticias.html']) {
     const html = fs2.readFileSync(page, 'utf8');
     assert.ok(!html.includes('⚡') && !html.includes('◆'), page + ' must not use decorative bolt/diamond symbols');
-    assert.ok(html.includes('virada-suprema-ruinas-da-alvorada'), page + ' urgent strip/footer must include the latest article');
+    assert.ok(html.includes('codiguin-free-fire-como-resgatar-recompensas-gratis'), page + ' urgent strip/footer must include the latest article');
     assert.ok(!html.includes('INFORMAÇÃO REPORTADA'), page + ' badge must not shout in all caps');
   }
 }
@@ -71,7 +71,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.ok(!links.includes('noticias.html'), 'related must not use generic catalogue card');
   const nf = fs3.readFileSync('404.html', 'utf8');
   assert.match(nf, /errorLatest/, '404 must offer latest articles');
-  assert.match(nf, /virada-suprema-ruinas-da-alvorada/, '404 must link the latest article');
+  assert.match(nf, /codiguin-free-fire-como-resgatar-recompensas-gratis/, '404 must link the latest article');
   const design2 = fs3.readFileSync('site-design.css', 'utf8');
   assert.match(design2, /:focus-visible/, 'visible keyboard focus required');
 }
