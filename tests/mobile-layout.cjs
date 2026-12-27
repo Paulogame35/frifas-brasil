@@ -6,7 +6,7 @@ const sidebar = fs.readFileSync('app-sidebar.css', 'utf8');
 const runtime = fs.readFileSync('script.js', 'utf8');
 
 assert.match(runtime, /mobile-ux\.css/, 'shared navigation runtime must load the responsive stylesheet');
-assert.match(runtime, /app-sidebar\.css/, 'shared navigation runtime must load the sidebar stylesheet');
+assert.doesNotMatch(runtime, /app-sidebar\.css/, 'sidebar CSS is merged into site-design.css (v39)');
 assert.match(mobile, /@media\s*\(max-width:\s*760px\)/, 'mobile layout breakpoint must exist');
 assert.match(mobile, /env\(safe-area-inset-bottom/, 'mobile layout must respect device safe areas');
 assert.match(mobile, /font-size:\s*16px/, 'form controls must avoid mobile browser zoom on focus');
@@ -29,12 +29,12 @@ assert.match(design, /nav\.footerCol\{[\s\S]*?position:static!important/, 'foote
 assert.match(design, /\.relatedGrid a\{display:grid!important;grid-template-columns:104px/, 'related cards must stay compact on mobile');
 assert.match(design, /content-visibility:visible!important/, 'mobile sections must not use estimated intrinsic heights');
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert.match(sw, /frifas-v38/, 'service worker cache version must be bumped with the fix');
+assert.match(sw, /frifas-v39/, 'service worker cache version must be bumped with the fix');
 assert.match(sw, /isCode/, 'css/js must be network-first so old CSS never mixes with new HTML');
 for (const page of ['index.html','noticias.html','loja-misteriosa-free-fire-furia-das-neves-dezembro-2026.html']) {
   const html = fs.readFileSync(page, 'utf8');
   assert.doesNotMatch(html, /capa-especial-frifas/, page + ' must not use the generic Especial cover');
-  assert.match(html, /site-design\.css\?v=20261227-v38/, page + ' must load the v38 stylesheet');
+  assert.match(html, /site-design\.css\?v=20261227-v39/, page + ' must load the v39 stylesheet');
 }
 
 // Fogos da virada 2027: leves, com prévia e respeito a reduced-motion.
@@ -88,7 +88,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design4, /\.urgentBar\{\s*position:relative!important;\s*z-index:1!important/, 'latest strip must stack below the sticky header');
   assert.match(design4, /\.siteHeader\{[^}]*background:#0a0c10!important/, 'header must be opaque so the strip never shows through');
   const sw4 = fs4.readFileSync('sw.js', 'utf8');
-  assert.match(sw4, /frifas-v38/, 'service worker cache must be v37 with the header fix');
+  assert.match(sw4, /frifas-v39/, 'service worker cache must be v37 with the header fix');
 }
 
 // Regressão 26/12/2026 (2): "Matéria anterior" (nav.prevNext) herdava
@@ -99,7 +99,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design5, /nav\.prevNext\{\s*position:static!important/, 'prev/next nav must stay in flow at the end of the article');
   assert.match(design5, /nav\.prevNext\{[^}]*top:auto!important/, 'prev/next nav must not pin to the top of the page');
   const sw5 = fs5.readFileSync('sw.js', 'utf8');
-  assert.match(sw5, /frifas-v38/, 'service worker cache must be v37');
+  assert.match(sw5, /frifas-v39/, 'service worker cache must be v37');
 }
 
 // Regressão 26/12/2026 (3): home visivelmente nova (v31) — manchete do dia,
@@ -115,7 +115,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design6, /counter\(sideRank\)/, 'side highlights must be numbered');
   assert.match(design6, /\.portalCard\{[^}]*border-top:4px solid var\(--accent\)/, 'cards must keep the orange top bar');
   const sw6 = fs6.readFileSync('sw.js', 'utf8');
-  assert.match(sw6, /frifas-v38/, 'service worker cache must be v37');
+  assert.match(sw6, /frifas-v39/, 'service worker cache must be v37');
 }
 
 // Regressão auditoria 26/12/2026 (v32, mantida na v33): chips da home e menu da 404 são <nav>
@@ -149,7 +149,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(design8, /html,body\{overflow-x:clip\}/, 'no horizontal scrolling on desktop');
   assert.match(design8, /@media\(min-width:761px\) and \(max-width:1100px\)\{[\s\S]*?\.portalGrid\{grid-template-columns:repeat\(2/, 'card grid must breathe at 1024px');
   const sw8 = fs8.readFileSync('sw.js', 'utf8');
-  assert.match(sw8, /frifas-v38/, 'service worker cache must be v37 with the desktop fix');
+  assert.match(sw8, /frifas-v39/, 'service worker cache must be v37 with the desktop fix');
 }
 
 // Performance regressions (PageSpeed 2026-12-27: mobile LCP 4.9s).
@@ -161,5 +161,18 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(home,/<img loading="eager"[^>]*capa-bora-patinar-640\.svg[^>]*srcset=/,'hero cover must be eager with srcset, never lazy');
   assert.doesNotMatch(home,/<script[^>]*adsbygoogle/,'AdSense must not load in the head');
   assert.match(runtime9,/loadAdsWhenIdle/,'AdSense loads when idle via script.js');
-  assert.match(runtime9,/site-design\.css\?v=20261227-v38/,'CSS fallback must use the current cache version');
+  assert.match(runtime9,/site-design\.css\?v=20261227-v39/,'CSS fallback must use the current cache version');
 }
+
+// v39 performance: sidebar CSS merged into site-design (one less blocking request)
+const home39=fs.readFileSync('index.html','utf8');
+assert.doesNotMatch(home39,/app-sidebar\.css/,'app-sidebar.css must be merged, not a blocking link');
+assert.match(home39,/rel="preconnect" href="https:\/\/pagead2\.googlesyndication\.com"/,'AdSense preconnect');
+assert.match(home39,/rel="preload" as="script" href="script\.js\?v=20261227-v39"/,'script preload');
+const sw39=fs.readFileSync('sw.js','utf8');
+assert.match(sw39,/frifas-v39/,'SW v39');
+assert.match(sw39,/versioned/,'versioned CSS/JS cache-first');
+assert.match(sw39,/home-polish\.css\?v=20261227-v39/,'home-polish in SW core');
+const design39=fs.readFileSync('site-design.css','utf8');
+assert.ok(design39.length>40000,'site-design carries merged sidebar rules');
+console.log('v39 performance regressions ok');

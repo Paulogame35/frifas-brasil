@@ -1,8 +1,8 @@
-/* FRIFAS BRASIL — navegação única, sem menus duplicados. */
+
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261227-v38'],
-    ['data-mobile-ux','/mobile-ux.css?v=20261227-v38']
+    ['data-site-design','/site-design.css?v=20261227-v39'],
+    ['data-mobile-ux','/mobile-ux.css?v=20261227-v39']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -99,13 +99,6 @@ function normalizeMenu(menu){
   header.querySelectorAll('#menuBtn,.menuToggle').forEach(element=>element.remove());
   header.querySelectorAll('label[for="menuBtn"]').forEach(element=>element.remove());
 
-  if(!document.querySelector('link[data-app-sidebar-css]')){
-    const css=document.createElement('link');
-    css.rel='stylesheet';
-    css.href='/app-sidebar.css?v=20261226-v37';
-    css.dataset.appSidebarCss='true';
-    document.head.appendChild(css);
-  }
 
   const toggle=document.createElement('button');
   toggle.type='button';
@@ -130,9 +123,7 @@ function normalizeMenu(menu){
   const isMobile=()=>mobileQuery.matches;
   let isOpen=false;
 
-  /* Desktop (PC): menu no topo, ao lado do logo, igual à página 404.
-     Celular: menu dentro da gaveta lateral. O rail recolhido no desktop
-     ficava vazio/cortado, por isso não é mais usado acima de 760px. */
+  
   const placeNav=()=>{
     if(isMobile()){
       nav.classList.remove('headerNav');
@@ -216,7 +207,6 @@ async function shareArticle(){
 }
 document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 
-// Resiliência de imagens: evita ícone quebrado sem substituir conteúdo editorial por imagem incorreta.
 document.querySelectorAll('img').forEach(img=>{
   img.addEventListener('error',()=>{
     console.warn('Falha de imagem:',img.currentSrc||img.src);
@@ -226,8 +216,6 @@ document.querySelectorAll('img').forEach(img=>{
   },{once:true});
 });
 
-
-// FRIFAS BRASIL — identidade editorial centralizada
 (function frifasEditorialBrand(){
   const article=document.querySelector('article.article');
   if(!article)return;
@@ -250,13 +238,6 @@ document.querySelectorAll('img').forEach(img=>{
   }
 })();
 
-
-// A lista de leitura local é inicializada na própria página de notícias.
-
-
-
-/* FRIFAS BRASIL: preserva referências editoriais e normaliza links externos.
-   Fontes são parte importante da transparência jornalística: não remover links do conteúdo. */
 (function preserveEditorialSources(){
   document.querySelectorAll('a.sourceLink[href]').forEach(link=>{
     if(!/^https?:/i.test(link.href)) return;
@@ -271,8 +252,6 @@ document.querySelectorAll('img').forEach(img=>{
   });
 })();
 
-
-/* Matérias relacionadas e compartilhamento consistente. */
 (function frifasDiscoveryTools(){
   const article=document.querySelector('article.article');
   if(article){
@@ -322,8 +301,6 @@ document.querySelectorAll('img').forEach(img=>{
   }
 })();
 
-
-// Acessibilidade básica e proteção de links externos sem alterar o conteúdo editorial.
 (function improveAccessibilityAndLinkSafety(){
   if (document.body && !document.querySelector('.skip-link')) {
     const main = document.querySelector('main');
@@ -344,19 +321,14 @@ document.querySelectorAll('img').forEach(img=>{
   });
   document.querySelectorAll('img').forEach((img, index) => {
     if (!img.hasAttribute('decoding')) img.decoding = 'async';
-    // Preserva imagens iniciais importantes; adia apenas imagens posteriores abaixo da dobra.
     if (index > 1 && !img.hasAttribute('loading') && !img.closest('header, .siteHeader, .brand')) img.loading = 'lazy';
   });
 })();
 
-
-
-// FRIFAS BRASIL — padrão editorial próprio e apresentação consistente.
 (function standardizeArticlePresentation(){
   const main = document.querySelector('main, article, .articleContent, .materiaConteudo');
   if (!main) return;
 
-  // Evita chamadas duplicadas para compartilhar a mesma matéria.
   const shares = [...main.querySelectorAll('.share')];
   shares.slice(1).forEach(block => block.remove());
   const firstShare = shares[0];
@@ -369,8 +341,6 @@ document.querySelectorAll('img').forEach(img=>{
 
 })();
 
-
-/* Remove links clicáveis para domínios externos; preserva o texto editorial e integrações técnicas. */
 (function removeThirdPartyAnchors(){
   const ownHosts = new Set(['frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io']);
   function clean(root){
@@ -399,11 +369,6 @@ document.querySelectorAll('img').forEach(img=>{
   if(document.documentElement) observer.observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-
-
-
-/* Ajudante FRIFAS: respostas prontas do próprio site, sem chave, sem custo e sem enviar dados.
-   Não é uma IA generativa: é um ajudante de perguntas frequentes que indica matérias do portal. */
 (function frifasHelper(){
   if(window.__FRIFAS_HELPER__||!document.body)return;
   window.__FRIFAS_HELPER__=true;
@@ -441,7 +406,6 @@ document.querySelectorAll('img').forEach(img=>{
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){setOpen(false);btn.focus();}});
 })();
 
-/* Polimento v21: compartilhar útil e progresso de leitura leve. */
 (function frifasPolishV21(){
   const article=document.querySelector('article.article');
   if(!article)return;
@@ -485,8 +449,6 @@ document.querySelectorAll('img').forEach(img=>{
   actions.append(whatsapp,copy);share.append(actions,feedback);
 })();
 
-// Aplicativo instalável: registra o service worker e oferece instalar
-// só quando o navegador confirma que dá (sem botão morto).
 (function(){
  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').then(reg=>reg.update()).catch(()=>{});});
@@ -511,7 +473,6 @@ document.querySelectorAll('img').forEach(img=>{
  });
 })();
 
-// FRIFAS BRASIL — categorias, contagem regressiva e WhatsApp em destaque (v23)
 (function frifasCategories(){
   const bar=document.querySelector('.categoryFilter');
   if(!bar)return;
@@ -573,8 +534,6 @@ document.querySelectorAll('img').forEach(img=>{
   const pad=n=>String(n).padStart(2,'0');
   const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Fogos leves em canvas puro: sem biblioteca, partículas limitadas,
-  // para sozinho e respeita prefers-reduced-motion.
   let fireworksStop=null;
   const launchFireworks=durationMs=>{
     if(reducedMotion||fireworksStop)return;
@@ -661,8 +620,6 @@ document.querySelectorAll('img').forEach(img=>{
       if(previewBtn)previewBtn.hidden=true;
       if(!celebrated){
         celebrated=true;
-        // Quem já estava na página na virada vê a festa; quem abre no dia
-        // 1º vê uma vez por sessão, sem repetir a cada recarregamento.
         let seen=false;
         try{seen=sessionStorage.getItem('frifas-fogos-2027')==='1';sessionStorage.setItem('frifas-fogos-2027','1');}catch(e){}
         if(!seen)launchFireworks(20000);
@@ -681,7 +638,6 @@ document.querySelectorAll('img').forEach(img=>{
   tick();setInterval(tick,1000);
 })();
 
-// AdSense fora do caminho critico: carrega so com o navegador ocioso (home).
 (function loadAdsWhenIdle(){
   if(!/(^\/|index\.html)$/.test(location.pathname))return;
   const start=()=>{
