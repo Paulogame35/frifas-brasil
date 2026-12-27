@@ -58,7 +58,7 @@ assert.match(home, /FRIFAS BRASIL é um projeto independente/, 'homepage must re
 const feed = fs.readFileSync('feed.xml', 'utf8');
 assert.match(feed, /<rss version="2\.0"/, 'feed.xml must be RSS 2.0');
 assert.ok((feed.match(/<item>/g) || []).length >= 10, 'feed must list recent articles');
-assert.match(feed, /bazar-do-drop-bora-patinar-free-fire-dezembro-2026\.html/, 'feed must include the newest article');
+assert.match(feed, /codiguin-free-fire-como-resgatar-recompensas-gratis\.html/, 'feed must include the newest article');
 for (const page of ['index.html','noticias.html','sobre.html','bazar-do-drop-bora-patinar-free-fire-dezembro-2026.html']) {
   assert.match(fs.readFileSync(page, 'utf8'), /application\/rss\+xml/, page + ' must link the RSS feed');
 }

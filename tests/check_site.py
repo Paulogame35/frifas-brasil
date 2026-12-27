@@ -65,6 +65,10 @@ for path in public_html:
   if url.scheme in ('http','https') and url.netloc.lower() not in ('frifasbrasil.com.br','www.frifasbrasil.com.br'):
    errors.append(f'{path.name}: external image source {img["src"]}')
 
+# 2026-12-27: Cesar pediu as matérias mais pesquisadas no site; a matéria nova de
+# codiguin (codiguin-free-fire-como-resgatar-recompensas-gratis.html, categoria
+# eventos) é conteúdo editorial atual e permitido. A seção aposentada continua
+# proibida: codigos.html só redireciona (noindex) e o artigo antigo não volta.
 # Ensure the retired Codiguins section is removed; the old route only redirects and is noindex.
 if (ROOT/'codiguins-free-fire-outubro-2026.html').exists():
  errors.append('codiguins-free-fire-outubro-2026.html: retired article still exists')
