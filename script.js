@@ -1,8 +1,7 @@
 
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261227-v39'],
-    ['data-mobile-ux','/mobile-ux.css?v=20261227-v39']
+    ['data-site-design','/site-design.css?v=20261227-v40']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
