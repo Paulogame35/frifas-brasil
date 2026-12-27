@@ -1,7 +1,7 @@
 
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261227-v46']
+    ['data-site-design','/site-design.css?v=20261227-v47']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -648,4 +648,23 @@ document.querySelectorAll('img').forEach(img=>{
   };
   if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:4000});
   else window.addEventListener('load',()=>setTimeout(start,1500),{once:true});
+})();
+
+(function frifasShareTop(){
+  var article=document.querySelector('article.article');if(!article)return;
+  var body=article.querySelector('.articleBody');if(!body||body.querySelector('.shareTop'))return;
+  var h1=body.querySelector('h1');if(!h1)return;
+  var bar=document.createElement('div');bar.className='shareTop';
+  var label=document.createElement('span');label.textContent='Compartilhar:';
+  var whats=document.createElement('a');whats.className='shareTopWhats';whats.textContent='WhatsApp';
+  whats.href='https://wa.me/?text='+encodeURIComponent(document.title.replace(/ — FRIFAS BRASIL$/,'')+' — FRIFAS BRASIL: '+location.href);
+  whats.target='_blank';whats.rel='noopener';
+  var copy=document.createElement('button');copy.type='button';copy.textContent='Copiar link';
+  copy.addEventListener('click',async function(){
+    try{await navigator.clipboard.writeText(location.href);copy.textContent='Link copiado';}
+    catch(_){window.prompt('Copie o link da matéria:',location.href);}
+    setTimeout(function(){copy.textContent='Copiar link';},2500);
+  });
+  bar.append(label,whats,copy);
+  h1.insertAdjacentElement('afterend',bar);
 })();
