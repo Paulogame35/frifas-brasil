@@ -1,11 +1,11 @@
 // FRIFAS BRASIL — service worker leve.
 // Matérias novas todo dia: navegação é network-first (sempre a versão fresca
 // quando há internet); cache só entra como reserva offline.
-const VERSION='frifas-v38-20261227';
+const VERSION='frifas-v39-20261227';
 const CORE=['/','/index.html','/noticias.html','/sobre.html','/contato.html',
- '/site-design.css?v=20261227-v38','/app-sidebar.css?v=20261227-v38',
- '/mobile-ux.css?v=20261227-v38','/style.css?v=20261227-v38',
- '/script.js?v=20261227-v38','/feed.xml','/favicon.svg','/site.webmanifest',
+ '/site-design.css?v=20261227-v39','/home-polish.css?v=20261227-v39',
+ '/mobile-ux.css?v=20261227-v39','/style.css?v=20261227-v39',
+ '/script.js?v=20261227-v39','/feed.xml','/favicon.svg','/site.webmanifest',
  '/assets/img/frifas-logo.svg','/assets/img/icon-192.svg','/assets/img/icon-512.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
@@ -21,6 +21,16 @@ self.addEventListener('fetch',event=>{
  const url=new URL(req.url);
  if(url.origin!==self.location.origin)return; // anúncios/fontes externas: direto na rede
  const isCode=/\.(?:css|js)$/.test(url.pathname);
+ const versioned=isCode&&url.search.includes('v=');
+ if(versioned){
+  // CSS/JS com ?v= na URL: a versao muda a cada publicacao, entao cache
+  // primeiro nao serve codigo velho e evita baixar de novo a cada visita.
+  event.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(res=>{
+   if(res.ok){const copy=res.clone();caches.open(VERSION).then(cache=>cache.put(req,copy));}
+   return res;
+  })));
+  return;
+ }
  if(req.mode==='navigate'||isCode){
   event.respondWith(fetch(req).then(res=>{
    const copy=res.clone();
