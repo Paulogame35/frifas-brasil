@@ -157,8 +157,8 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   const fs9=require('fs');
   const home=fs9.readFileSync('index.html','utf8');
   const runtime9=fs9.readFileSync('script.js','utf8');
-  assert.match(home,/rel="preload" as="image"[^>]*capa-desafio-natalino-640\.svg[^>]*fetchpriority="high"/,'LCP cover must be preloaded');
-  assert.match(home,/<img loading="eager"[^>]*capa-desafio-natalino-640\.svg[^>]*srcset=/,'hero cover must be eager with srcset, never lazy');
+  assert.match(home,/rel="preload" as="image"[^>]*capa-free-fire-10-anos-bizon-640\.svg[^>]*fetchpriority="high"/,'LCP cover must be preloaded');
+  assert.match(home,/<img loading="eager"[^>]*capa-free-fire-10-anos-bizon-640\.svg[^>]*srcset=/,'hero cover must be eager with srcset, never lazy');
   assert.doesNotMatch(home,/<script[^>]*adsbygoogle/,'AdSense must not load in the head');
   assert.match(runtime9,/loadAdsWhenIdle/,'AdSense loads when idle via script.js');
   assert.match(runtime9,/site-design\.css\?v=20261227-v46/,'CSS fallback must use the current cache version');
@@ -266,7 +266,7 @@ console.log('v45 sem-abertura regressions ok');
 {
   const home46=fs.readFileSync('index.html','utf8');
   const positions=[...home46.matchAll(/"position":(\d+)/g)].map(m=>Number(m[1]));
-  assert.deepEqual(positions,[1,2,3,4,5,6,7,8,9,10,11,12,13],'ItemList posicoes sequenciais');
+  assert.deepEqual(positions,[1,2,3,4,5,6,7,8,9,10,11,12,13,14],'ItemList posicoes sequenciais');
   assert.ok(home46.includes('codiguin-free-fire-como-resgatar-recompensas-gratis.html'),'ItemList com codiguin');
   const sitemap46=fs.readFileSync('sitemap.xml','utf8');
   const feed46=fs.readFileSync('feed.xml','utf8');
