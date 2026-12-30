@@ -157,8 +157,8 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   const fs9=require('fs');
   const home=fs9.readFileSync('index.html','utf8');
   const runtime9=fs9.readFileSync('script.js','utf8');
-  assert.match(home,/rel="preload" as="image"[^>]*capa-free-fire-10-anos-bizon-640\.svg[^>]*fetchpriority="high"/,'LCP cover must be preloaded');
-  assert.match(home,/<img loading="eager"[^>]*capa-free-fire-10-anos-bizon-640\.svg[^>]*srcset=/,'hero cover must be eager with srcset, never lazy');
+  assert.match(home,/rel="preload" as="image"[^>]*capa-bazar-cavalo-rastro-alvorada-640\.svg[^>]*fetchpriority="high"/,'LCP cover must be preloaded');
+  assert.match(home,/<img loading="eager"[^>]*capa-bazar-cavalo-rastro-alvorada-640\.svg[^>]*srcset=/,'hero cover must be eager with srcset, never lazy');
   assert.doesNotMatch(home,/<script[^>]*adsbygoogle/,'AdSense must not load in the head');
   assert.match(runtime9,/loadAdsWhenIdle/,'AdSense loads when idle via script.js');
   assert.match(runtime9,/site-design\.css\?v=20261227-v46/,'CSS fallback must use the current cache version');
