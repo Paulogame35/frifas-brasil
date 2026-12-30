@@ -1,7 +1,7 @@
 
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261230-v48']
+    ['data-site-design','/site-design.css?v=20261230-v49']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -341,7 +341,7 @@ document.querySelectorAll('img').forEach(img=>{
 })();
 
 (function removeThirdPartyAnchors(){
-  const ownHosts = new Set(['frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io']);
+  const ownHosts = new Set(['frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','api.whatsapp.com','wa.me','www.instagram.com','instagram.com']);
   function clean(root){
     const anchors = [];
     if(root instanceof Element && root.matches('a[href]')) anchors.push(root);
@@ -427,9 +427,16 @@ document.querySelectorAll('img').forEach(img=>{
   const oldButton=share.querySelector('button');
   const actions=document.createElement('div');actions.className='shareActions';
   const whatsapp=document.createElement('button');whatsapp.type='button';whatsapp.className='shareWhats';whatsapp.textContent='WhatsApp';
-  whatsapp.addEventListener('click',()=>{
-    const text=encodeURIComponent(document.title+'\n'+location.href);
-    location.href='https://api.whatsapp.com/send?text='+text;
+  whatsapp.addEventListener('click',async()=>{
+    const data={title:document.title,text:'Veja esta matéria no FRIFAS BRASIL',url:location.href};
+    try{
+      if(navigator.share){await navigator.share(data);return;}
+      throw new Error('sem-share-nativo');
+    }catch(e){
+      if(e&&e.name==='AbortError')return;
+      const ok=await window.__frifasCopyLink(location.href);
+      feedback.textContent=ok?'Link copiado, cola no WhatsApp.':'Não consegui copiar. Copie o endereço da página e cola no WhatsApp.';
+    }
   });
   const copy=document.createElement('button');copy.type='button';copy.textContent='Copiar link';
   const feedback=document.createElement('span');feedback.className='shareFeedback';feedback.setAttribute('aria-live','polite');
@@ -648,4 +655,57 @@ document.querySelectorAll('img').forEach(img=>{
   };
   if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:4000});
   else window.addEventListener('load',()=>setTimeout(start,1500),{once:true});
+})();
+
+// Compartilhamento robusto: share NATIVO do celular primeiro (funciona no
+// navegador interno do WhatsApp e no PWA, onde link externo de share é
+// bloqueado/no-op). Sem share nativo: copia o link e mostra aviso visível.
+// O href api.whatsapp.com fica só como fallback sem JavaScript.
+window.__frifasCopyLink=async function(url){
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);return true;}
+  }catch(_){}
+  try{
+    const temp=document.createElement('textarea');temp.value=url;temp.setAttribute('readonly','');
+    temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);
+    temp.select();temp.setSelectionRange(0,url.length);
+    const ok=document.execCommand('copy');temp.remove();return !!ok;
+  }catch(_){return false;}
+};
+window.__frifasShareNative=async function(data,feedback){
+  try{
+    if(navigator.share){await navigator.share(data);return 'share';}
+    throw new Error('sem-share-nativo');
+  }catch(e){
+    if(e&&e.name==='AbortError')return 'abort';
+    const ok=await window.__frifasCopyLink(data.url);
+    if(feedback)feedback.textContent=ok?'Link copiado, cola no WhatsApp.':'Não consegui copiar. Copie este link e cola no WhatsApp: '+data.url;
+    return ok?'copied':'failed';
+  }
+};
+(function frifasShareBarNative(){
+  document.querySelectorAll('.shareBarWhats').forEach(anchor=>{
+    // Defesa extra: se algum limpador antigo removeu o href, restaura.
+    if(!anchor.getAttribute('href')){
+      anchor.setAttribute('href','https://api.whatsapp.com/send?text='+encodeURIComponent('FRIFAS BRASIL — notícias de Free Fire todo dia: https://frifasbrasil.com.br/'));
+      anchor.removeAttribute('data-third-party-link-removed');
+      anchor.removeAttribute('aria-disabled');
+    }
+    const bar=anchor.closest('.shareBar')||anchor.parentElement;
+    let feedback=bar?bar.querySelector('.shareBarFeedback'):null;
+    if(bar&&!feedback){
+      feedback=document.createElement('span');
+      feedback.className='shareBarFeedback';
+      feedback.setAttribute('aria-live','polite');
+      feedback.style.cssText='flex-basis:100%;color:#7ee2a8;font-weight:700;font-size:14px';
+      bar.appendChild(feedback);
+    }
+    anchor.addEventListener('click',event=>{
+      event.preventDefault();
+      window.__frifasShareNative(
+        {title:'FRIFAS BRASIL',text:'FRIFAS BRASIL — notícias de Free Fire todo dia',url:'https://frifasbrasil.com.br/'},
+        feedback
+      );
+    });
+  });
 })();
