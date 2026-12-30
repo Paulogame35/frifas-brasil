@@ -1,7 +1,7 @@
 
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261230-v47']
+    ['data-site-design','/site-design.css?v=20261230-v48']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -429,7 +429,7 @@ document.querySelectorAll('img').forEach(img=>{
   const whatsapp=document.createElement('button');whatsapp.type='button';whatsapp.className='shareWhats';whatsapp.textContent='WhatsApp';
   whatsapp.addEventListener('click',()=>{
     const text=encodeURIComponent(document.title+'\n'+location.href);
-    window.open('https://wa.me/?text='+text,'_blank','noopener,noreferrer');
+    location.href='https://api.whatsapp.com/send?text='+text;
   });
   const copy=document.createElement('button');copy.type='button';copy.textContent='Copiar link';
   const feedback=document.createElement('span');feedback.className='shareFeedback';feedback.setAttribute('aria-live','polite');
