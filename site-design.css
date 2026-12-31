@@ -12,3 +12,12 @@
 .videoFacade:focus-visible{outline:3px solid #ffb000;outline-offset:3px}
 .videoFacadeWrap figcaption{margin-top:8px;color:#9aa3b2;font-size:13px}
 .videoEmbed{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000}
+
+/* Prazos da home no mesmo padrão dos cards de matéria (31/12/2026). */
+.deadlineList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.deadlineNote{margin:0;padding:18px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.18);color:var(--muted);font-size:.92rem;line-height:1.62}
+.deadlineNote strong{color:var(--text);font-weight:800}
+.deadlineNote a{color:var(--text);font-weight:800;text-decoration:none}
+.deadlineNote a:hover,.deadlineNote a:focus-visible{color:var(--accent)}
+@media(max-width:1020px){.deadlineList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.deadlineList{grid-template-columns:1fr;gap:14px}.deadlineNote{padding:16px}}
