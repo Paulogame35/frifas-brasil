@@ -1,7 +1,7 @@
 
 (function loadSharedExperienceStyles(){
   const styles=[
-    ['data-site-design','/site-design.css?v=20261230-v49']
+    ['data-site-design','/site-design.css?v=20261230-v50']
   ];
   styles.forEach(([marker,href])=>{
     if(document.querySelector('link['+marker+']'))return;
@@ -341,7 +341,7 @@ document.querySelectorAll('img').forEach(img=>{
 })();
 
 (function removeThirdPartyAnchors(){
-  const ownHosts = new Set(['frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','api.whatsapp.com','wa.me','www.instagram.com','instagram.com']);
+  const ownHosts = new Set(['frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','api.whatsapp.com','wa.me','www.instagram.com','instagram.com','www.youtube.com','youtube.com','www.youtube-nocookie.com','youtube-nocookie.com']);
   function clean(root){
     const anchors = [];
     if(root instanceof Element && root.matches('a[href]')) anchors.push(root);
@@ -706,6 +706,25 @@ window.__frifasShareNative=async function(data,feedback){
         {title:'FRIFAS BRASIL',text:'FRIFAS BRASIL — notícias de Free Fire todo dia',url:'https://frifasbrasil.com.br/'},
         feedback
       );
+    });
+  });
+})();
+
+(function videoFacade(){
+  document.querySelectorAll('.videoFacade[data-youtube-id]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-youtube-id');
+      if(!/^[A-Za-z0-9_-]{6,20}$/.test(id||''))return;
+      var iframe=document.createElement('iframe');
+      iframe.className='videoEmbed';
+      iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
+      iframe.title=btn.getAttribute('data-video-title')||'Vídeo do YouTube';
+      iframe.loading='lazy';
+      iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy='strict-origin-when-cross-origin';
+      iframe.allowFullscreen=true;
+      btn.replaceWith(iframe);
+      iframe.focus();
     });
   });
 })();
