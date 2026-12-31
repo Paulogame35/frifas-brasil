@@ -58,7 +58,7 @@ for path in public_html:
  soup=BeautifulSoup(path.read_text(),'html.parser')
  for anchor in soup.find_all('a',href=True):
   url=urlsplit(anchor['href'])
-  if url.scheme in ('http','https') and url.netloc.lower() not in ('frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','www.instagram.com','api.whatsapp.com','www.youtube.com','www.youtube-nocookie.com'):
+  if url.scheme in ('http','https') and url.netloc.lower() not in ('frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','www.instagram.com','api.whatsapp.com','www.youtube.com','www.youtube-nocookie.com','adssettings.google.com'):
    errors.append(f'{path.name}: external clickable link {anchor["href"]}')
  for img in soup.find_all('img',src=True):
   url=urlsplit(img['src'])
@@ -118,7 +118,7 @@ for page in ROOT.rglob('*.html'):
    errors.append(f'{page.relative_to(ROOT)}: shared header has no global script.js')
   elif len(shared)!=1:
    errors.append(f'{page.relative_to(ROOT)}: shared header loads script.js more than once')
-  elif not any('20261231-v51' in src for src in shared):
+  elif not any('20261231-v52' in src for src in shared):
    errors.append(f'{page.relative_to(ROOT)}: stale global navigation cache key')
 
 manifest=json.loads((ROOT/'site.webmanifest').read_text())
