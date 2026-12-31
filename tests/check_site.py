@@ -58,7 +58,7 @@ for path in public_html:
  soup=BeautifulSoup(path.read_text(),'html.parser')
  for anchor in soup.find_all('a',href=True):
   url=urlsplit(anchor['href'])
-  if url.scheme in ('http','https') and url.netloc.lower() not in ('frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','www.instagram.com','api.whatsapp.com','www.youtube.com','www.youtube-nocookie.com'):
+  if url.scheme in ('http','https') and url.netloc.lower() not in ('frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','www.instagram.com','api.whatsapp.com','www.youtube.com','www.youtube-nocookie.com','adssettings.google.com'):
    errors.append(f'{path.name}: external clickable link {anchor["href"]}')
  for img in soup.find_all('img',src=True):
   url=urlsplit(img['src'])

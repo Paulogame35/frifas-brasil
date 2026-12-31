@@ -161,7 +161,7 @@ console.log('Mobile layout checks passed: responsive breakpoints, safe areas, si
   assert.match(home,/<img loading="eager"[^>]*capa-no-movimento-2027-picape-640\.svg[^>]*srcset=/,'hero cover must be eager with srcset, never lazy');
   assert.match(home,/<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-8862104314148474" crossorigin="anonymous"><\/script><\/head>/,'AdSense snippet must be in the head for site review');
   assert.match(runtime9,/loadAdsWhenIdle/,'AdSense loads when idle via script.js');
-  assert.match(home,/googletagmanager\.com\/gtm\.js\?id='+i\+dl[\s\S]*?'GTM-5J4HD9ZM'/,'GTM head snippet');
+  assert.match(home,/googletagmanager\.com\/gtm\.js\?id='\+i\+dl[\s\S]*?'GTM-5J4HD9ZM'/,'GTM head snippet');
   assert.match(home,/<body[^>]*><!-- Google Tag Manager \(noscript\) --><noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=GTM-5J4HD9ZM"/,'GTM noscript right after body');
   assert.match(runtime9,/site-design\.css\?v=20261231-v52/,'CSS fallback must use the current cache version');
 }

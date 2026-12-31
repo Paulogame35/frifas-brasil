@@ -341,7 +341,7 @@ document.querySelectorAll('img').forEach(img=>{
 })();
 
 (function removeThirdPartyAnchors(){
-  const ownHosts = new Set(['frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','api.whatsapp.com','wa.me','www.instagram.com','instagram.com','www.youtube.com','youtube.com','www.youtube-nocookie.com','youtube-nocookie.com']);
+  const ownHosts = new Set(['frifasbrasil.com.br','www.frifasbrasil.com.br','paulogame35.github.io','api.whatsapp.com','wa.me','www.instagram.com','instagram.com','www.youtube.com','youtube.com','www.youtube-nocookie.com','youtube-nocookie.com','adssettings.google.com']);
   function clean(root){
     const anchors = [];
     if(root instanceof Element && root.matches('a[href]')) anchors.push(root);
